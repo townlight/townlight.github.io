@@ -9,7 +9,7 @@ from pathlib import Path
 from content import GROUPS, PARKED, PRODUCTS
 
 SITE = Path(__file__).resolve().parent.parent
-VERSION = "1.9.3.2"
+VERSION = "1.11.0.1"
 TAG = f"townlight-windows-v{VERSION}"
 RELEASE = f"https://github.com/townlight/townlight/releases/tag/{TAG}"
 ASSETS = f"https://github.com/townlight/townlight/releases/download/{TAG}"
@@ -41,8 +41,7 @@ def page(title, description, route, guide, repository, main, nav=None):
     nav_html = "\n        ".join(link(label, url) for label, url in nav)
     release_notice = "" if any(route == f"/products/{slug}/" for slug in PARKED) else (
         f'<aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> '
-        f'Townlight for Windows {VERSION} is a signed public beta. Private Records staff attachment downloads verify expected file size and SHA-256 before saving; '
-        f'Station operator controls work through session renewal. Release acceptance defines tested workflows and limits; it does not claim every module was retested. '
+        f'Townlight for Windows {VERSION} is a signed public beta. The release acceptance identifies tested workflows and limits. '
         f'{link("Download MSI", MSI)} · {link("Release catalog", RELEASE)} · {link("SHA-256 checksums", CHECKSUMS)} · '
         f'{link("Acceptance and limits", ACCEPTANCE)} · {link("Versions", "/versions.html")}</p></aside>\n'
     )
@@ -138,7 +137,7 @@ def capabilities(features, heading, eyebrow):
 
 COMPONENT_VERSIONS = {
     "core": ("townlight-core", "1.3.0.dev2"),
-    "records": ("townlight-records", "1.8.0.dev4"),
+    "records": ("townlight-records", "1.8.0.dev7"),
     "meetings": ("townlight-meetings", "1.0.6"),
     "code": ("townlight-code", "1.0.9"),
     "zoning": ("townlight-zoning", "0.2.3"),
@@ -154,13 +153,16 @@ COMPONENT_VERSIONS = {
     "data": ("townlight-data", "0.2.0"),
     "budget": ("townlight-budget", "0.2.0"),
     "grants": ("townlight-grants", "0.3.0"),
+    "utility": ("civicutility", "0.2.0"),
+    "library": ("civiclibrary", "0.2.0"),
+    "elections": ("civicelections", "0.2.0"),
 }
 
 
 def release_notice(slug, summary):
     safe_slug = escape(slug)
     heading = f"candidate-{safe_slug}"
-    component_identity = '<p class="component-version">Townlight Windows 1.9.3.2 is the current signed public beta.</p>' if slug == "home" else ""
+    component_identity = '<p class="component-version">Townlight Windows 1.11.0.1 is the current signed public beta.</p>' if slug == "home" else ""
     edition_label = ""
     if slug != "home":
         distribution, component_version = COMPONENT_VERSIONS[slug]
@@ -184,7 +186,7 @@ def release_notice(slug, summary):
       <div class="eyebrow">Signed public beta · Windows {VERSION}{edition_label}</div>
       <h2 id="{heading}">Windows {VERSION}</h2>
       {component_identity}
-      <p class="section-intro">Private Records staff attachment downloads verify expected file size and SHA-256 before saving; Station operator controls work through session renewal. Release acceptance defines the tested workflows and limits; it does not claim every module was retested.</p>
+      <p class="section-intro">Townlight 1.11.0.1 includes Utilities, Library and Elections. See the release acceptance for hosted, two-PC, upgrade and uninstall coverage.</p>
       {links([(f"Windows {VERSION} installer", MSI), ("Release catalog", RELEASE), ("SHA-256 checksums", CHECKSUMS), ("Acceptance and limits", ACCEPTANCE)])}
     </div>
   </section>"""
@@ -237,6 +239,9 @@ def product_page(slug):
     ]
     if p.get("owner_manual"):
         technical_links.append(("Owner manual (Markdown)", p["owner_manual"]))
+    if p.get("downloads"):
+        pdf, word = p["downloads"]
+        technical_links.extend([("Printable manual (PDF)", pdf), ("Editable manual (Word)", word)])
     if p.get("staff_guide"):
         technical_links.append(("Windows staff workflow", p["staff_guide"]))
     technical_links.append(("Repository and contributions", repository))
