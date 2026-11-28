@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Townlight Utilities (parked foundation)</title>
-  <meta name="description" content="A parked foundation that helps customer service staff answer cited billing-policy questions and prepare service-request handoffs.">
+  <title>Townlight Utilities</title>
+  <meta name="description" content="Staff answer utility policy and payment-option questions from the original Townlight 311 request. Residents receive the approved reply and citation through their tracker and a matching notification.">
   <link rel="canonical" href="https://townlight.github.io/products/utility/">
-  <meta property="og:title" content="Townlight Utilities (parked foundation)">
-  <meta property="og:description" content="A parked foundation that helps customer service staff answer cited billing-policy questions and prepare service-request handoffs.">
+  <meta property="og:title" content="Townlight Utilities">
+  <meta property="og:description" content="Staff answer utility policy and payment-option questions from the original Townlight 311 request. Residents receive the approved reply and citation through their tracker and a matching notification.">
   <meta property="og:image" content="https://townlight.github.io/brand/png/townlight-hall-social-preview.png">
   <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/brand/png/townlight-hall-app-icon-180.png">
@@ -23,7 +23,8 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="/#products">Products</a>
-        <a href="/versions.html">Released suite</a>
+        <a href="/manuals/utility.html">Guide</a>
+        <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/Townlight-Windows-x64-1.11.0.1.msi">Download</a>
         <a href="https://github.com/townlight/utility">Source</a>
       </nav>
     </div>
@@ -33,56 +34,68 @@
     <div class="landing-wrap hero-layout">
       <div>
         <div class="eyebrow">Townlight Utilities / Utility customer service</div>
-        <h1 id="title">Utility customer service, kept safely above the billing system.</h1>
-        <p class="hero-copy">A parked foundation that helps customer service staff answer cited billing-policy questions and prepare service-request handoffs.</p>
-        <div class="actions"><a href="https://github.com/townlight/utility" class="button primary">View the source</a><a href="/versions.html" class="button">See the released Windows suite</a></div>
-        <p class="release-line">Parked foundation · Not in the Windows release · AGPL-3.0</p>
+        <h1 id="title">Reply to the original 311 request with approved policy</h1>
+        <p class="hero-copy">Staff answer utility policy and payment-option questions from the original Townlight 311 request. Residents receive the approved reply and citation through their tracker and a matching notification.</p>
+        <div class="actions"><a href="/manuals/utility.html" class="button primary">Read the operating guide</a><a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1" class="button">View Windows release</a></div>
+        <p class="release-line">Windows public beta · Townlight 1.11.0.1 · AGPL-3.0-only</p>
       </div>
       <figure class="workflow-sheet">
-      <figcaption><span class="eyebrow">Status</span>Parked foundation</figcaption>
+      <figcaption><span class="eyebrow">Workflow guide</span>From original 311 case to approved resident reply</figcaption>
       <ol>
-        <li><strong>Not a completed product</strong><span>The repository holds exploratory and support code.</span></li>
-        <li><strong>Outside the Windows suite</strong><span>The Townlight Windows installer does not install or support it.</span></li>
-        <li><strong>Open for review</strong><span>The source stays public under its open source license.</span></li>
+        <li><strong>Select the approved policy version</strong><span>Choose the city policy version from the original 311 payment-options case.</span></li>
+        <li><strong>Approve the cited answer</strong><span>Save and review the draft before sending the reply through the original resident tracker. A matching notification identifies the reply.</span></li>
+        <li><strong>Keep the case and its history together</strong><span>Private notes stay in the staff workpaper. Retry a pending approval using the existing case and its durable key.</span></li>
       </ol>
-      <p class="sheet-note">Status taken from the notice in the repository README</p>
+      <p class="sheet-note">Illustrated workflow · staff review at each decision</p>
     </figure>
+    </div>
+  </section>
+  <section class="landing-section landing-band" aria-labelledby="candidate-utility">
+    <div class="landing-wrap">
+      <div class="eyebrow">Signed public beta · Windows 1.11.0.1</div>
+      <h2 id="candidate-utility">Windows 1.11.0.1</h2>
+      <p class="component-version">Townlight Utilities v0.2.0 is packaged with Windows beta 1.11.0.1; distribution <code>civicutility</code>.</p>
+      <p class="section-intro">Townlight 1.11.0.1 includes Utilities, Library and Elections. See the release acceptance for hosted, two-PC, upgrade and uninstall coverage.</p>
+      <ul class="landing-link-list"><li><a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/Townlight-Windows-x64-1.11.0.1.msi">Windows 1.11.0.1 installer</a></li><li><a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1">Release catalog</a></li><li><a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/SHA256SUMS-Windows-1.11.0.1.txt">SHA-256 checksums</a></li><li><a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/ACCEPTANCE-Windows-1.11.0.1.md">Acceptance and limits</a></li></ul>
     </div>
   </section>
   <section class="landing-section" aria-labelledby="capabilities">
     <div class="landing-wrap">
-      <div class="eyebrow">Inside the repository</div>
-      <h2 id="capabilities">What the Utilities foundation contains</h2>
+      <div class="eyebrow">Inside the workflow</div>
+      <h2 id="capabilities">What Utilities supports</h2>
       <div class="capability-columns">
-        <article><h3>Policy answers</h3><p>Draft cited billing-policy answers and payment-arrangement language that a person reviews before use.</p></article>
-        <article><h3>Resident explanations</h3><p>Explain policy, payment options, conservation guidance and next steps for a service request.</p></article>
-        <article><h3>Handoffs and workpapers</h3><p>Prepare service-request handoffs and keep optional workpapers for review.</p></article>
+        <article><h3>Select the approved policy version</h3><p>Choose the city policy version from the original 311 payment-options case.</p></article>
+        <article><h3>Approve the cited answer</h3><p>Save and review the draft before sending the reply through the original resident tracker. A matching notification identifies the reply.</p></article>
+        <article><h3>Keep the case and its history together</h3><p>Private notes stay in the staff workpaper. Retry a pending approval using the existing case and its durable key.</p></article>
       </div>
     </div>
   </section>
-  <section class="landing-section landing-band" aria-labelledby="status">
+  <section class="landing-section landing-band" aria-labelledby="getting-started">
     <div class="landing-wrap landing-split">
       <div>
-        <div class="eyebrow">Current status</div>
-        <h2 id="status">Parked, and outside the released suite.</h2>
-        <p>Townlight Utilities is a parked foundation. It is not a completed Townlight product, and the Townlight Windows release does not install or support it. Examples and package names in the repository describe the foundation. Do not use them as suite installation instructions.</p>
-        <ul class="landing-link-list"><li><a href="/versions.html">Released Windows suite, current modules and limits</a></li><li><a href="/#products">Current Townlight products</a></li></ul>
+        <div class="eyebrow">Evaluate locally</div>
+        <h2 id="getting-started">Start with one real workflow.</h2>
+        <p>Open an original 311 request, select the approved municipal policy version, and save the draft and private notes before approval.</p>
+        <ul class="landing-link-list"><li><a href="/manuals/utility.html">Operating guide</a></li><li><a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1">Release and checksums</a></li></ul>
       </div>
       <div class="landing-panel">
-        <h3>What it does not do</h3>
-        <p>It does not process payments, approve arrangements, modify accounts, decide shutoffs or reconnects, dispatch crews, call live language models, or write back to billing systems.</p>
+        <h3>Scope of this beta</h3>
+        <p>Utility billing, bill changes, payment processing and account decisions remain with the city’s existing systems.</p>
+        <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/ACCEPTANCE-Windows-1.11.0.1.md">Read the installed acceptance</a>
       </div>
     </div>
   </section>
   <section class="landing-section" aria-labelledby="technical">
     <div class="landing-wrap">
       <div class="eyebrow">For technical teams</div>
-      <h2 id="technical">Inspect the foundation.</h2>
-      <p class="section-intro">Read the source and the parked notice in the repository. Code is AGPL-3.0. Documentation is CC BY 4.0.</p>
-      <ul class="landing-link-list"><li><a href="https://github.com/townlight/utility">Repository</a></li><li><a href="https://github.com/townlight/utility#readme">README and parked notice</a></li></ul>
+      <h2 id="technical">Inspect the implementation.</h2>
+      <p class="section-intro">Trace the workflow to the component source pinned by the Windows release. Use the reference for integration details and the repository to report an issue or contribute a change.</p>
+      <ul class="landing-link-list"><li><a href="https://github.com/townlight/utility/tree/5ee09fba3154c7d6a5e8b01f4a2ea73004afd682">Released component source</a></li><li><a href="/reference/index.html#release-11101">API reference</a></li><li><a href="https://github.com/townlight/utility/blob/main/USER-MANUAL.md">Owner manual (Markdown)</a></li><li><a href="/pdf/Townlight-Utilities-Manual-Windows-1.11.0.1.pdf">Printable manual (PDF)</a></li><li><a href="/docx/Townlight-Utilities-Manual-Windows-1.11.0.1.docx">Editable manual (Word)</a></li><li><a href="/manuals/windows-utilities-library-elections.html">Windows staff workflow</a></li><li><a href="https://github.com/townlight/utility">Repository and contributions</a></li></ul>
+
     </div>
   </section>
   </main>
+<aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> Townlight for Windows 1.11.0.1 is a signed public beta. The release acceptance identifies tested workflows and limits. <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/Townlight-Windows-x64-1.11.0.1.msi">Download MSI</a> · <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1">Release catalog</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/SHA256SUMS-Windows-1.11.0.1.txt">SHA-256 checksums</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/ACCEPTANCE-Windows-1.11.0.1.md">Acceptance and limits</a> · <a href="/versions.html">Versions</a></p></aside>
   <footer class="landing-footer">
     <div class="landing-wrap">
       <span>Townlight · Open source municipal software</span>

@@ -581,4 +581,117 @@ _PRODUCT_OVERRIDES = {
 }
 for _slug, _overrides in _PRODUCT_OVERRIDES.items():
     PRODUCTS[_slug].update(_overrides)
+PRODUCTS.update({'utility': {'name': 'Utilities',
+             'repo': 'utility',
+             'category': 'Utility customer service',
+             'headline': 'Reply to the original 311 request with approved policy',
+             'intro': 'Staff answer utility policy and payment-option questions from the original '
+                      'Townlight 311 request. Residents receive the approved reply and citation '
+                      'through their tracker and a matching notification.',
+             'short': 'Staff answer utility policy and payment-option questions from the original '
+                      'Townlight 311 request. Residents receive the approved reply and citation '
+                      'through their tracker and a matching notification.',
+             'setup': 'Open an original 311 request, select the approved municipal policy version, '
+                      'and save the draft and private notes before approval.',
+             'limits': 'Utility billing, bill changes, payment processing and account decisions '
+                       'remain with the city’s existing systems.',
+             'workflow': 'From original 311 case to approved resident reply',
+             'steps': [('Select the approved policy version',
+                        'Choose the city policy version from the original 311 payment-options case.'),
+                       ('Approve the cited answer',
+                        'Save and review the draft before sending the reply through the original '
+                        'resident tracker. A matching notification identifies the reply.'),
+                       ('Keep the case and its history together',
+                        'Private notes stay in the staff workpaper. Retry a pending approval using '
+                        'the existing case and its durable key.')],
+             'features': [('Select the approved policy version',
+                           'Choose the city policy version from the original 311 payment-options '
+                           'case.'),
+                          ('Approve the cited answer',
+                           'Save and review the draft before sending the reply through the original '
+                           'resident tracker. A matching notification identifies the reply.'),
+                          ('Keep the case and its history together',
+                           'Private notes stay in the staff workpaper. Retry a pending approval '
+                           'using the existing case and its durable key.')],
+             'api': '/reference/index.html#release-11101',
+             'owner_manual': 'https://github.com/townlight/utility/blob/main/USER-MANUAL.md',
+             'staff_guide': '/manuals/windows-utilities-library-elections.html',
+             'downloads': ('/pdf/Townlight-Utilities-Manual-Windows-1.11.0.1.pdf',
+                           '/docx/Townlight-Utilities-Manual-Windows-1.11.0.1.docx')},
+ 'library': {'name': 'Library',
+             'repo': 'library',
+             'category': 'Public library',
+             'headline': 'Publish approved library programs through Communications',
+             'intro': 'Library staff draft dated public program details and route the exact approved '
+                      'revision through Communications for publication, email and Records archiving.',
+             'short': 'Library staff draft dated public program details and route the exact approved '
+                      'revision through Communications for publication, email and Records archiving.',
+             'setup': 'Enter the program title, date, time, location and public description, then '
+                      'ask an authorized administrator to approve that revision.',
+             'limits': 'Patron accounts, registrations, circulation and integrated library system '
+                       'connectors are outside this workflow.',
+             'workflow': 'From program draft to archived publication',
+             'steps': [('Draft dated program details',
+                        'Save the title, date, time, location, and public description. Keep staff '
+                        'notes private.'),
+                       ('Approve the exact revision',
+                        'An authorized local administrator approves the saved revision. The handoff '
+                        'prepares a Communications draft for separate review.'),
+                       ('Schedule and archive',
+                        'Communications staff schedule the public article and email, then verify the '
+                        'published revision and Records archive.')],
+             'features': [('Draft dated program details',
+                           'Save the title, date, time, location, and public description. Keep staff '
+                           'notes private.'),
+                          ('Approve the exact revision',
+                           'An authorized local administrator approves the saved revision. The '
+                           'handoff prepares a Communications draft for separate review.'),
+                          ('Schedule and archive',
+                           'Communications staff schedule the public article and email, then verify '
+                           'the published revision and Records archive.')],
+             'api': '/reference/index.html#release-11101',
+             'owner_manual': 'https://github.com/townlight/library/blob/main/USER-MANUAL.md',
+             'staff_guide': '/manuals/windows-utilities-library-elections.html',
+             'downloads': ('/pdf/Townlight-Library-Manual-Windows-1.11.0.1.pdf',
+                           '/docx/Townlight-Library-Manual-Windows-1.11.0.1.docx')},
+ 'elections': {'name': 'Elections',
+               'repo': 'elections',
+               'category': 'Election information',
+               'headline': 'Publish cited election guidance with separate official approval',
+               'intro': 'A clerk drafts a checklist and cites an official HTTPS source and version. '
+                        'A separate designated official approves the exact revision before '
+                        'Communications publishes it.',
+               'short': 'A clerk drafts a checklist and cites an official HTTPS source and version. '
+                        'A separate designated official approves the exact revision before '
+                        'Communications publishes it.',
+               'setup': 'Designate an eligible official, save the cited checklist, and send the '
+                        'exact approved revision to Communications. For a correction, keep the '
+                        'article URL and archive each revision.',
+               'limits': 'Voting, voter registration, tabulation, certification and connectors to '
+                         'election systems are outside this workflow.',
+               'workflow': 'From cited checklist to corrected public guidance',
+               'steps': [('Draft citation and version',
+                          'The Elections clerk enters the jurisdiction, election, approved public '
+                          'text, official HTTPS citation and source version.'),
+                         ('Require separate official approval',
+                          'A designated official other than the author approves the exact revision. '
+                          'Edits require another approval.'),
+                         ('Publish, correct and archive',
+                          'Communications publishes the approved text. Corrections reuse the article '
+                          'URL, and Records preserves both published revisions.')],
+               'features': [('Draft citation and version',
+                             'The Elections clerk enters the jurisdiction, election, approved public '
+                             'text, official HTTPS citation and source version.'),
+                            ('Require separate official approval',
+                             'A designated official other than the author approves the exact '
+                             'revision. Edits require another approval.'),
+                            ('Publish, correct and archive',
+                             'Communications publishes the approved text. Corrections reuse the '
+                             'article URL, and Records preserves both published revisions.')],
+               'api': '/reference/index.html#release-11101',
+               'owner_manual': 'https://github.com/townlight/elections/blob/main/USER-MANUAL.md',
+               'staff_guide': '/manuals/windows-utilities-library-elections.html',
+               'downloads': ('/pdf/Townlight-Elections-Manual-Windows-1.11.0.1.pdf',
+                             '/docx/Townlight-Elections-Manual-Windows-1.11.0.1.docx')}})
+GROUPS.append(("Department workflows", ("utility", "library", "elections")))
 PARKED = {slug: p for slug, p in PARKED.items() if slug not in PRODUCTS}

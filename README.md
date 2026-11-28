@@ -5,12 +5,17 @@
   </picture>
 </p>
 
-[Signed Windows beta 1.10.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.10.0.1) · [Download signed MSI](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/Townlight-Windows-x64-1.10.0.1.msi) · [Checksums](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/SHA256SUMS-Windows-1.10.0.1.txt) · [Acceptance](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md) · [Public announcement](https://townlight.github.io/announcement.html) · [Support and feedback](https://townlight.github.io/support.html)
+[Signed Windows beta 1.11.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) · [Download signed MSI](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/Townlight-Windows-x64-1.11.0.1.msi) · [Checksums](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/SHA256SUMS-Windows-1.11.0.1.txt) · [Acceptance](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/ACCEPTANCE-Windows-1.11.0.1.md) · [Public announcement](https://townlight.github.io/announcement.html) · [Support and feedback](https://townlight.github.io/support.html)
 
-Windows 1.10.0.1 includes 311 resident requests, Communications publishing and Parks reservations, program enrollment and maintenance. See the [combined operator guide](https://townlight.github.io/manuals/windows-community-modules-candidate.html).
+Townlight for Windows 1.11.0.1 adds approved utility replies in 311, library program publication through Communications, and election guidance with separate official review and versioned Records archives.
+
+[Combined operator guide](https://townlight.github.io/manuals/windows-utilities-library-elections.html) · [Utilities manual](https://townlight.github.io/manuals/utility.html) · [Library manual](https://townlight.github.io/manuals/library.html) · [Elections manual](https://townlight.github.io/manuals/elections.html).
+
+The hosted fresh Windows workflow verified Utilities, Library, Elections and backup and restore. The two-PC lab verified Utilities and Library’s scheduled article, matching test email and Records archive after the desktop closed. Full two-PC acceptance, the Elections upgrade check and uninstall preservation remain incomplete. Configure the city portal and SMTP separately.
 
 ## Earlier Windows releases
 
+[Windows 1.10.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.10.0.1) added 311, Communications and Parks. The [Windows 1.10.0.1 operator guide](https://townlight.github.io/manuals/windows-community-modules-candidate.html) remains available.
 [Windows 1.9.3.2](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.3.2) added private Records staff attachment downloads and updated Station controls. [Windows 1.9.3.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.3.1) remains available in the release catalog.
 
 ### Windows 1.9.2.1
@@ -41,6 +46,9 @@ Windows 1.8.1.1 adds shared meeting imports for 31 source families, with 34 supp
 
 | Product | Manual | Source |
 |---|---|---|
+| [Elections](https://townlight.github.io/products/elections/) | [Manual](https://townlight.github.io/manuals/elections.html) | [Repository](https://github.com/townlight/elections) |
+| [Library](https://townlight.github.io/products/library/) | [Manual](https://townlight.github.io/manuals/library.html) | [Repository](https://github.com/townlight/library) |
+| [Utilities](https://townlight.github.io/products/utility/) | [Manual](https://townlight.github.io/manuals/utility.html) | [Repository](https://github.com/townlight/utility) |
 | Core | [Manual](https://townlight.github.io/manuals/core.html) | [Repository](https://github.com/townlight/core) |
 | Records | [Manual](https://townlight.github.io/manuals/records.html) | [Repository](https://github.com/townlight/sunshine) |
 | Meetings | [Manual](https://townlight.github.io/manuals/meetings.html) | [Repository](https://github.com/townlight/meetings) |

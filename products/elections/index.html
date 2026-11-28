@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Townlight Elections (parked foundation)</title>
-  <meta name="description" content="A parked foundation that helps clerks prepare voter guidance, filing checklists, training answers and canvass checklists.">
+  <title>Townlight Elections</title>
+  <meta name="description" content="A clerk drafts a checklist and cites an official HTTPS source and version. A separate designated official approves the exact revision before Communications publishes it.">
   <link rel="canonical" href="https://townlight.github.io/products/elections/">
-  <meta property="og:title" content="Townlight Elections (parked foundation)">
-  <meta property="og:description" content="A parked foundation that helps clerks prepare voter guidance, filing checklists, training answers and canvass checklists.">
+  <meta property="og:title" content="Townlight Elections">
+  <meta property="og:description" content="A clerk drafts a checklist and cites an official HTTPS source and version. A separate designated official approves the exact revision before Communications publishes it.">
   <meta property="og:image" content="https://townlight.github.io/brand/png/townlight-hall-social-preview.png">
   <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/brand/png/townlight-hall-app-icon-180.png">
@@ -23,7 +23,8 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="/#products">Products</a>
-        <a href="/versions.html">Released suite</a>
+        <a href="/manuals/elections.html">Guide</a>
+        <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/Townlight-Windows-x64-1.11.0.1.msi">Download</a>
         <a href="https://github.com/townlight/elections">Source</a>
       </nav>
     </div>
@@ -32,57 +33,69 @@
   <section class="landing-hero" aria-labelledby="title">
     <div class="landing-wrap hero-layout">
       <div>
-        <div class="eyebrow">Townlight Elections / Clerk operations</div>
-        <h1 id="title">Election support without touching voting systems.</h1>
-        <p class="hero-copy">A parked foundation that helps clerks prepare voter guidance, filing checklists, training answers and canvass checklists.</p>
-        <div class="actions"><a href="https://github.com/townlight/elections" class="button primary">View the source</a><a href="/versions.html" class="button">See the released Windows suite</a></div>
-        <p class="release-line">Parked foundation · Not in the Windows release · AGPL-3.0</p>
+        <div class="eyebrow">Townlight Elections / Election information</div>
+        <h1 id="title">Publish cited election guidance with separate official approval</h1>
+        <p class="hero-copy">A clerk drafts a checklist and cites an official HTTPS source and version. A separate designated official approves the exact revision before Communications publishes it.</p>
+        <div class="actions"><a href="/manuals/elections.html" class="button primary">Read the operating guide</a><a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1" class="button">View Windows release</a></div>
+        <p class="release-line">Windows public beta · Townlight 1.11.0.1 · AGPL-3.0-only</p>
       </div>
       <figure class="workflow-sheet">
-      <figcaption><span class="eyebrow">Status</span>Parked foundation</figcaption>
+      <figcaption><span class="eyebrow">Workflow guide</span>From cited checklist to corrected public guidance</figcaption>
       <ol>
-        <li><strong>Not a completed product</strong><span>The repository holds exploratory and support code.</span></li>
-        <li><strong>Outside the Windows suite</strong><span>The Townlight Windows installer does not install or support it.</span></li>
-        <li><strong>Open for review</strong><span>The source stays public under its open source license.</span></li>
+        <li><strong>Draft citation and version</strong><span>The Elections clerk enters the jurisdiction, election, approved public text, official HTTPS citation and source version.</span></li>
+        <li><strong>Require separate official approval</strong><span>A designated official other than the author approves the exact revision. Edits require another approval.</span></li>
+        <li><strong>Publish, correct and archive</strong><span>Communications publishes the approved text. Corrections reuse the article URL, and Records preserves both published revisions.</span></li>
       </ol>
-      <p class="sheet-note">Status taken from the notice in the repository README</p>
+      <p class="sheet-note">Illustrated workflow · staff review at each decision</p>
     </figure>
+    </div>
+  </section>
+  <section class="landing-section landing-band" aria-labelledby="candidate-elections">
+    <div class="landing-wrap">
+      <div class="eyebrow">Signed public beta · Windows 1.11.0.1</div>
+      <h2 id="candidate-elections">Windows 1.11.0.1</h2>
+      <p class="component-version">Townlight Elections v0.2.0 is packaged with Windows beta 1.11.0.1; distribution <code>civicelections</code>.</p>
+      <p class="section-intro">Townlight 1.11.0.1 includes Utilities, Library and Elections. See the release acceptance for hosted, two-PC, upgrade and uninstall coverage.</p>
+      <ul class="landing-link-list"><li><a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/Townlight-Windows-x64-1.11.0.1.msi">Windows 1.11.0.1 installer</a></li><li><a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1">Release catalog</a></li><li><a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/SHA256SUMS-Windows-1.11.0.1.txt">SHA-256 checksums</a></li><li><a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/ACCEPTANCE-Windows-1.11.0.1.md">Acceptance and limits</a></li></ul>
     </div>
   </section>
   <section class="landing-section" aria-labelledby="capabilities">
     <div class="landing-wrap">
-      <div class="eyebrow">Inside the repository</div>
-      <h2 id="capabilities">What the Elections foundation contains</h2>
+      <div class="eyebrow">Inside the workflow</div>
+      <h2 id="capabilities">What Elections supports</h2>
       <div class="capability-columns">
-        <article><h3>Clerk preparation</h3><p>Prepare voter guidance, filing checklists and training answers.</p></article>
-        <article><h3>Draft summaries</h3><p>Draft ballot summaries and campaign-finance summaries for official review.</p></article>
-        <article><h3>Canvass and accessibility</h3><p>Use canvass checklists, accessibility reviews and optional saved workpapers.</p></article>
+        <article><h3>Draft citation and version</h3><p>The Elections clerk enters the jurisdiction, election, approved public text, official HTTPS citation and source version.</p></article>
+        <article><h3>Require separate official approval</h3><p>A designated official other than the author approves the exact revision. Edits require another approval.</p></article>
+        <article><h3>Publish, correct and archive</h3><p>Communications publishes the approved text. Corrections reuse the article URL, and Records preserves both published revisions.</p></article>
       </div>
     </div>
   </section>
-  <section class="landing-section landing-band" aria-labelledby="status">
+  <section class="landing-section landing-band" aria-labelledby="getting-started">
     <div class="landing-wrap landing-split">
       <div>
-        <div class="eyebrow">Current status</div>
-        <h2 id="status">Parked, and outside the released suite.</h2>
-        <p>Townlight Elections is a parked foundation. It is not a completed Townlight product, and the Townlight Windows release does not install or support it. Examples and package names in the repository describe the foundation. Do not use them as suite installation instructions.</p>
-        <ul class="landing-link-list"><li><a href="/versions.html">Released Windows suite, current modules and limits</a></li><li><a href="/#products">Current Townlight products</a></li></ul>
+        <div class="eyebrow">Evaluate locally</div>
+        <h2 id="getting-started">Start with one real workflow.</h2>
+        <p>Designate an eligible official, save the cited checklist, and send the exact approved revision to Communications. For a correction, keep the article URL and archive each revision.</p>
+        <ul class="landing-link-list"><li><a href="/manuals/elections.html">Operating guide</a></li><li><a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1">Release and checksums</a></li></ul>
       </div>
       <div class="landing-panel">
-        <h3>What it does not do</h3>
-        <p>Election officials approve all public election information. It provides no voter registration, ballot marking, tabulation, election conduct automation, official certification, live language model calls or election-system connector.</p>
+        <h3>Scope of this beta</h3>
+        <p>Voting, voter registration, tabulation, certification and connectors to election systems are outside this workflow.</p>
+        <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/ACCEPTANCE-Windows-1.11.0.1.md">Read the installed acceptance</a>
       </div>
     </div>
   </section>
   <section class="landing-section" aria-labelledby="technical">
     <div class="landing-wrap">
       <div class="eyebrow">For technical teams</div>
-      <h2 id="technical">Inspect the foundation.</h2>
-      <p class="section-intro">Read the source and the parked notice in the repository. Code is AGPL-3.0. Documentation is CC BY 4.0.</p>
-      <ul class="landing-link-list"><li><a href="https://github.com/townlight/elections">Repository</a></li><li><a href="https://github.com/townlight/elections#readme">README and parked notice</a></li></ul>
+      <h2 id="technical">Inspect the implementation.</h2>
+      <p class="section-intro">Trace the workflow to the component source pinned by the Windows release. Use the reference for integration details and the repository to report an issue or contribute a change.</p>
+      <ul class="landing-link-list"><li><a href="https://github.com/townlight/elections/tree/54168e2158eb4e0f9356ed980916e2a5d43327d8">Released component source</a></li><li><a href="/reference/index.html#release-11101">API reference</a></li><li><a href="https://github.com/townlight/elections/blob/main/USER-MANUAL.md">Owner manual (Markdown)</a></li><li><a href="/pdf/Townlight-Elections-Manual-Windows-1.11.0.1.pdf">Printable manual (PDF)</a></li><li><a href="/docx/Townlight-Elections-Manual-Windows-1.11.0.1.docx">Editable manual (Word)</a></li><li><a href="/manuals/windows-utilities-library-elections.html">Windows staff workflow</a></li><li><a href="https://github.com/townlight/elections">Repository and contributions</a></li></ul>
+
     </div>
   </section>
   </main>
+<aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> Townlight for Windows 1.11.0.1 is a signed public beta. The release acceptance identifies tested workflows and limits. <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/Townlight-Windows-x64-1.11.0.1.msi">Download MSI</a> · <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1">Release catalog</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/SHA256SUMS-Windows-1.11.0.1.txt">SHA-256 checksums</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/ACCEPTANCE-Windows-1.11.0.1.md">Acceptance and limits</a> · <a href="/versions.html">Versions</a></p></aside>
   <footer class="landing-footer">
     <div class="landing-wrap">
       <span>Townlight · Open source municipal software</span>
