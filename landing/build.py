@@ -221,7 +221,7 @@ def product_page(slug):
     heading = hero(
         f"{product} / {p['category']}", p["headline"], p["intro"],
         ("Read the operating guide", guide), ("View Windows release", RELEASE),
-        p["workflow"], p["steps"], f"{status} · Townlight {VERSION} · AGPL-3.0-only",
+        p["workflow"], p["steps"], f"{status} · Townlight {VERSION} · Code: Apache-2.0 · Documents: CC BY 4.0",
     )
     release = release_notice(slug, p.get("release"))
     release_markup = f"\n{release}" if release else ""
@@ -295,7 +295,7 @@ def parked_page(slug):
         <h1 id="title">{escape(p['headline'])}</h1>
         <p class="hero-copy">{escape(p['intro'])}</p>
         {actions(("View the source", repository), ("See the released Windows suite", suite))}
-        <p class="release-line">Parked foundation · Not in the Windows release · AGPL-3.0</p>
+        <p class="release-line">Parked foundation · Not in the Windows release · Code: Apache-2.0 · Documents: CC BY 4.0</p>
       </div>
       {status}
     </div>
@@ -319,7 +319,7 @@ def parked_page(slug):
     <div class="landing-wrap">
       <div class="eyebrow">For technical teams</div>
       <h2 id="technical">Inspect the foundation.</h2>
-      <p class="section-intro">Read the source and the parked notice in the repository. Code is AGPL-3.0. Documentation is CC BY 4.0.</p>
+      <p class="section-intro">Read the source and the parked notice in the repository. Code is Apache-2.0. Documentation is CC BY 4.0.</p>
       {links([("Repository", repository), ("README and parked notice", f"{repository}#readme")])}
     </div>
   </section>"""
@@ -358,7 +358,7 @@ def home_page():
             ("Meetings → Station", "Pair the proceedings with a recording through the configured media service."),
             ("Station → Records", "Preserve the original recording with a verifiable file identity."),
         ],
-        "Signed Windows x64 installer · AGPL-3.0-only · Public beta",
+        "Signed Windows x64 installer · Code: Apache-2.0 · Documents: CC BY 4.0 · Public beta",
         ("Start a records request", "/manuals/records.html#daily-workflow"),
     )
     release = release_notice("home", None)
