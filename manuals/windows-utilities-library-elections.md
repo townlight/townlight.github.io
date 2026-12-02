@@ -25,7 +25,7 @@ Install the signed Windows MSI and finish the [Suite first-run steps](https://to
 
 ## Evidence and supported evaluation
 
-Hosted fresh Windows testing verified Utilities, Library and Elections workflows and recovery on the signed candidate. Two-PC testing verified Utilities and showed that Library’s article reached the portal, the matching test email arrived and the exact archive reached Records after the desktop closed. Full two-PC acceptance, the Elections upgrade check and the final uninstall preservation check remain incomplete. The release acceptance identifies evidence and limits for the exact installer.
+Hosted fresh Windows testing verified Utilities, Library and Elections workflows and recovery on the signed candidate. A follow-up on two physical Windows PCs passed Utilities, Library publication after desktop exit and readback after reopening, and Elections publication and correction. It also verified backup and restore and read the restored records from the workstation. A hosted run verified the signed upgrade from 1.10.0.1, including Elections, and uninstall preserved the tracked city data and configuration. See the [two-PC acceptance report](https://github.com/townlight/townlight/blob/main/release/ACCEPTANCE-Windows-1.11.0.1-two-pc.md) and the [hosted upgrade and uninstall results](https://github.com/townlight/townlight/blob/main/release/ACCEPTANCE-Windows-1.11.0.1-hosted-upgrade.md). The release acceptance identifies evidence and limits for the exact installer.
 
 ## Integration references
 
