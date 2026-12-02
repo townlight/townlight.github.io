@@ -82,7 +82,7 @@ the repository root; `.nojekyll` preserves the portable file layout. `products/`
 contains the product landing pages, `manuals/` the operating guides, `api/` exact protocol/schema
 references, `pdf/` and `docx/` printable/editable editions, and `reference/`
 version/provenance/workflow evidence. `terms.html` includes terms and the full
-license; current owned content is AGPL-3.0-only.
+license; current owned code is Apache-2.0 and documentation is CC BY 4.0.
 
 Preview with a loopback-only static server. Check relative links, headings, the
 first keyboard skip link, visible focus, reduced-motion behavior, image loading,
