@@ -9,7 +9,7 @@ from pathlib import Path
 from content import GROUPS, PARKED, PRODUCTS
 
 SITE = Path(__file__).resolve().parent.parent
-VERSION = "1.11.0.1"
+VERSION = "1.12.0.1"
 TAG = f"townlight-windows-v{VERSION}"
 RELEASE = f"https://github.com/townlight/townlight/releases/tag/{TAG}"
 ASSETS = f"https://github.com/townlight/townlight/releases/download/{TAG}"
@@ -136,7 +136,7 @@ def capabilities(features, heading, eyebrow):
 
 
 COMPONENT_VERSIONS = {
-    "core": ("townlight-core", "1.3.0.dev2"),
+    "core": ("townlight-core", "1.3.0.dev3"),
     "records": ("townlight-records", "1.8.0.dev7"),
     "meetings": ("townlight-meetings", "1.0.6"),
     "code": ("townlight-code", "1.0.9"),
@@ -162,7 +162,7 @@ COMPONENT_VERSIONS = {
 def release_notice(slug, summary):
     safe_slug = escape(slug)
     heading = f"candidate-{safe_slug}"
-    component_identity = '<p class="component-version">Townlight Windows 1.11.0.1 is the current signed public beta.</p>' if slug == "home" else ""
+    component_identity = f'<p class="component-version">Townlight Windows {VERSION} is the current signed public beta.</p>' if slug == "home" else ""
     edition_label = ""
     if slug != "home":
         distribution, component_version = COMPONENT_VERSIONS[slug]
@@ -186,7 +186,7 @@ def release_notice(slug, summary):
       <div class="eyebrow">Signed public beta · Windows {VERSION}{edition_label}</div>
       <h2 id="{heading}">Windows {VERSION}</h2>
       {component_identity}
-      <p class="section-intro">Townlight 1.11.0.1 includes Utilities, Library and Elections. See the release acceptance for hosted, two-PC, upgrade and uninstall coverage.</p>
+      <p class="section-intro">Townlight {VERSION} keeps Utilities, Library and Elections records and staff sign-in sessions in the city's PostgreSQL database and can sign website publications. Upgrade from 1.11.0.1 and two-PC use were not checked for this release; see the release acceptance.</p>
       {links([(f"Windows {VERSION} installer", MSI), ("Release catalog", RELEASE), ("SHA-256 checksums", CHECKSUMS), ("Acceptance and limits", ACCEPTANCE)])}
     </div>
   </section>"""

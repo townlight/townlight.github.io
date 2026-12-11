@@ -2,6 +2,8 @@
 
 **Edition:** Townlight for Windows 1.11.0.1 public beta.
 
+**Windows 1.12.0.1:** the workflows in this guide have the same features in the current release. Utilities, Library, and Elections records, their handoffs to other products, and staff sign-in sessions are now kept in the city's PostgreSQL database. See the [1.12.0.1 acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md).
+
 [Signed Windows MSI](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/Townlight-Windows-x64-1.11.0.1.msi) · [Windows release catalog](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) · [Installed acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/ACCEPTANCE-Windows-1.11.0.1.md)
 
 ## Before using the workflows
