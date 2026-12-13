@@ -126,6 +126,10 @@
 .landing .landing-footer { margin-top: 0; padding: 1.7rem 0; }
 .landing-footer .landing-wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem 2rem; }
 .landing-footer .landing-link-list { margin: 0; }
+.app-screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; align-items: start; margin-top: 1.5rem; }
+.app-screens figure { margin: 0; }
+.app-screens img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--sheet); }
+.app-screens figcaption { margin-top: .5rem; color: var(--muted); }
 @media (max-width: 800px) {
   .hero-layout, .landing-split { grid-template-columns: 1fr; }
   .workflow-sheet { max-width: 620px; }
