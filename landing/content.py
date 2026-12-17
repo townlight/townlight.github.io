@@ -588,9 +588,7 @@ PRODUCTS.update({'utility': {'name': 'Utilities',
              'intro': 'Staff answer utility policy and payment-option questions from the original '
                       'Townlight 311 request. Residents receive the approved reply and citation '
                       'through their tracker and a matching notification.',
-             'short': 'Staff answer utility policy and payment-option questions from the original '
-                      'Townlight 311 request. Residents receive the approved reply and citation '
-                      'through their tracker and a matching notification.',
+             'short': 'Choose the city policy version from the original 311 payment-options case.',
              'setup': 'Open an original 311 request, select the approved municipal policy version, '
                       'and save the draft and private notes before approval.',
              'limits': 'Utility billing, bill changes, payment processing and account decisions '
@@ -624,8 +622,7 @@ PRODUCTS.update({'utility': {'name': 'Utilities',
              'headline': 'Publish approved library programs through Communications',
              'intro': 'Library staff draft dated public program details and route the exact approved '
                       'revision through Communications for publication, email and Records archiving.',
-             'short': 'Library staff draft dated public program details and route the exact approved '
-                      'revision through Communications for publication, email and Records archiving.',
+             'short': 'Save the title, date, time, location, and public description. Keep staff notes private.',
              'setup': 'Enter the program title, date, time, location and public description, then '
                       'ask an authorized administrator to approve that revision.',
              'limits': 'Patron accounts, registrations, circulation and integrated library system '
@@ -661,9 +658,7 @@ PRODUCTS.update({'utility': {'name': 'Utilities',
                'intro': 'A clerk drafts a checklist and cites an official HTTPS source and version. '
                         'A separate designated official approves the exact revision before '
                         'Communications publishes it.',
-               'short': 'A clerk drafts a checklist and cites an official HTTPS source and version. '
-                        'A separate designated official approves the exact revision before '
-                        'Communications publishes it.',
+               'short': 'The Elections clerk enters the jurisdiction, election, approved public text, official HTTPS citation and source version.',
                'setup': 'Designate an eligible official, save the cited checklist, and send the '
                         'exact approved revision to Communications. For a correction, keep the '
                         'article URL and archive each revision.',
@@ -694,4 +689,12 @@ PRODUCTS.update({'utility': {'name': 'Utilities',
                'downloads': ('/pdf/Townlight-Elections-Manual-Windows-1.11.0.1.pdf',
                              '/docx/Townlight-Elections-Manual-Windows-1.11.0.1.docx')}})
 GROUPS.append(("Department workflows", ("utility", "library", "elections")))
-PARKED = {slug: p for slug, p in PARKED.items() if slug not in PRODUCTS}
+GROUPS.append(("Community modules", ("311", "comms", "parks")))
+# Community modules publish their own product pages and manuals outside landing/build.py.
+# Only their home page directory entries are rendered here.
+COMMUNITY = {
+    "311": {"name": "311", "repo": "311", "short": "Intake, status tracking and resident comments."},
+    "comms": {"name": "Communications", "repo": "comms", "short": "Scheduled public articles, email and Records archives."},
+    "parks": {"name": "Parks", "repo": "parks", "short": "Reservations, enrollment and maintenance."},
+}
+PARKED = {slug: p for slug, p in PARKED.items() if slug not in PRODUCTS and slug not in COMMUNITY}

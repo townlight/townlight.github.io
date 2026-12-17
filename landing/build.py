@@ -6,7 +6,7 @@ import re
 from html import escape
 from pathlib import Path
 
-from content import GROUPS, PARKED, PRODUCTS
+from content import COMMUNITY, GROUPS, PARKED, PRODUCTS
 
 SITE = Path(__file__).resolve().parent.parent
 VERSION = "1.12.0.1"
@@ -39,12 +39,22 @@ def actions(primary, secondary):
 def page(title, description, route, guide, repository, main, nav=None):
     nav = nav or [("Products", "/#products"), ("Guide", guide), ("Download", MSI), ("Source", repository)]
     nav_html = "\n        ".join(link(label, url) for label, url in nav)
-    release_notice = "" if any(route == f"/products/{slug}/" for slug in PARKED) else (
-        f'<aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> '
-        f'Townlight for Windows {VERSION} is a signed public beta. The release acceptance identifies tested workflows and limits. '
-        f'{link("Download MSI", MSI)} · {link("Release catalog", RELEASE)} · {link("SHA-256 checksums", CHECKSUMS)} · '
-        f'{link("Acceptance and limits", ACCEPTANCE)} · {link("Versions", "/versions.html")}</p></aside>\n'
-    )
+    if any(route == f"/products/{slug}/" for slug in PARKED):
+        release_notice = ""
+    elif route == "/":
+        release_notice = (
+            f'<aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> '
+            f'Townlight for Windows {VERSION}. {link(f"Download signed Windows {VERSION} MSI", MSI)} · '
+            f'{link("Release catalog", RELEASE)} · {link("SHA-256 checksums", CHECKSUMS)} · '
+            f'{link("Acceptance and limits", ACCEPTANCE)}.</p></aside>\n'
+        )
+    else:
+        release_notice = (
+            f'<aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> '
+            f'Townlight for Windows {VERSION} is a signed public beta. The release acceptance identifies tested workflows and limits. '
+            f'{link("Download MSI", MSI)} · {link("Release catalog", RELEASE)} · {link("SHA-256 checksums", CHECKSUMS)} · '
+            f'{link("Acceptance and limits", ACCEPTANCE)} · {link("Versions", "/versions.html")}</p></aside>\n'
+        )
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -180,12 +190,26 @@ def release_notice(slug, summary):
             '<a href="https://github.com/townlight/budget/blob/main/docs/release-recovery-status.md">Release recovery status</a>. '
             'This package statement does not imply production readiness.</p>')
         )
+    if slug == "home":
+        section_intro = (
+            f"Townlight for Windows {VERSION} keeps Utilities, Library and Elections records, their handoffs to other products, "
+            "and staff sign-in sessions in the city's PostgreSQL database. Website publications are queued for the portal in "
+            "the same database and can carry a signature. The department workflows have the same features as in 1.11.0.1. "
+            "An upgrade from 1.11.0.1 and two-PC use were not checked for this release. Station needs a fast PC: it records "
+            "1080p video on the processor only."
+        )
+    else:
+        section_intro = (
+            f"Townlight {VERSION} keeps Utilities, Library and Elections records and staff sign-in sessions in the city's "
+            "PostgreSQL database and can sign website publications. Upgrade from 1.11.0.1 and two-PC use were not checked "
+            "for this release; see the release acceptance."
+        )
     current = f"""  <section class="landing-section landing-band" aria-labelledby="{heading}">
     <div class="landing-wrap">
       <div class="eyebrow">Signed public beta · Windows {VERSION}{edition_label}</div>
       <h2 id="{heading}">Windows {VERSION}</h2>
       {component_identity}
-      <p class="section-intro">Townlight {VERSION} keeps Utilities, Library and Elections records and staff sign-in sessions in the city's PostgreSQL database and can sign website publications. Upgrade from 1.11.0.1 and two-PC use were not checked for this release; see the release acceptance.</p>
+      <p class="section-intro">{section_intro}</p>
       {links([(f"Windows {VERSION} installer", MSI), ("Release catalog", RELEASE), ("SHA-256 checksums", CHECKSUMS), ("Acceptance and limits", ACCEPTANCE)])}
     </div>
   </section>"""
@@ -328,15 +352,21 @@ def parked_page(slug):
     return page(f"{product} (parked foundation)", p["intro"], f"/products/{slug}/", suite, repository, body, nav)
 
 
+# Published directory entries in these groups separate the link and description with a space.
+DIRECTORY_SPACED = {"utility", "library", "elections", "311", "comms", "parks"}
+
+
 def directory():
+    entries = {**PARKED, **COMMUNITY, **PRODUCTS}
     groups = []
     for label, slugs in GROUPS:
         items = []
         for slug in slugs:
-            product = PRODUCTS[slug]
+            product = entries[slug]
             status = f' <span class="status">{escape(product["status"])}</span>' if "status" in product else ""
+            space = " " if slug in DIRECTORY_SPACED else ""
             items.append(
-                f'<li>{link(product["name"], f"/products/{slug}/")}{status}'
+                f'<li>{link(product["name"], f"/products/{slug}/")}{status}{space}'
                 f'<p>{escape(product["short"])}</p></li>'
             )
         groups.append(
@@ -370,13 +400,24 @@ def home_page():
     ]
     body = f"""{heading}
 {release}
+  <section class="landing-section" aria-labelledby="inside">
+    <div class="landing-wrap">
+      <div class="eyebrow">Inside the Windows app</div>
+      <h2 id="inside">What staff see.</h2>
+      <p class="section-intro">Real screens from the Windows app interface, filled with demo data for a fictional town.</p>
+      <div class="app-screens">
+        <figure><a href="/assets/screens/staff-home.jpg"><img src="/assets/screens/staff-home.jpg" width="1200" height="1566" loading="lazy" alt="Staff home after sign-in, with the module list in the sidebar and the local AI model readiness panel"></a><figcaption>Staff workspace (demo data)</figcaption></figure>
+        <figure><a href="/assets/screens/records-request.jpg"><img src="/assets/screens/records-request.jpg" width="1200" height="1486" loading="lazy" alt="A records request marked fulfilled, showing its messages, cited document, exemption decision, release package and status updates"></a><figcaption>One records request from intake to release (demo data)</figcaption></figure>
+        <figure><a href="/assets/screens/system-health.jpg"><img src="/assets/screens/system-health.jpg" width="1200" height="1566" loading="lazy" alt="System Health with backup and restore buttons and a status card for each local service"></a><figcaption>System Health: backup, restore and service status (demo data)</figcaption></figure>
+      </div>
+    </div>
+  </section>
   <section class="landing-section" id="products" aria-labelledby="product-title">
     <div class="landing-wrap">
       <div class="eyebrow">Product directory</div>
       <h2 id="product-title">Workspaces built around city work.</h2>
       <p class="section-intro">Explore the shipped workflows, operating guides and source for each component of the Windows beta.</p>
-      {directory()}
-      <p>Module status is tracked in the <a href="/versions.html#candidate-1.12.0.1">Windows 1.12.0.1 module inventory</a>; see the <a href="{ACCEPTANCE}">acceptance record</a>.</p>
+      {directory()}      <p>Module status is tracked in the <a href="/versions.html#candidate-{VERSION}">Windows {VERSION} module inventory</a>; see the <a href="{ACCEPTANCE}">acceptance record</a>.</p><p><a href="/manuals/windows-utilities-library-elections.html">Utilities, Library and Elections operating guide</a> · <a href="/manuals/utility.html">Utilities</a> · <a href="/manuals/library.html">Library</a> · <a href="/manuals/elections.html">Elections</a>.</p>      <p>See the <a href="/manuals/windows-community-modules-candidate.html">combined operator and administrator guide</a> and module manuals with downloads: <a href="/manuals/311.html">311</a> (<a href="/pdf/Townlight-311-Manual-Beta-1.pdf">PDF</a> · <a href="/docx/Townlight-311-Manual-Beta-1.docx">Word</a>), <a href="/manuals/communications.html">Communications</a> (<a href="/pdf/Townlight-Communications-Manual-Beta-1.pdf">PDF</a> · <a href="/docx/Townlight-Communications-Manual-Beta-1.docx">Word</a>), and <a href="/manuals/parks.html">Parks</a> (<a href="/pdf/Townlight-Parks-Manual-Beta-1.pdf">PDF</a> · <a href="/docx/Townlight-Parks-Manual-Beta-1.docx">Word</a>). Resident portal, SMTP and payment processor integrations are separately configured where applicable; they are not included or preconfigured by the modules.</p>
     </div>
   </section>
   <div class="landing-band">
