@@ -2,13 +2,13 @@
 
 ## Status and scope
 
-**Release** Windows `1.10.0.1`, runtime `0.4.0`.
+**Release** Windows `1.12.0.1`, runtime `0.5.0`.
 
 This guide covers setup and daily use of Townlight 311, Communications and Parks on Windows.
 
-[Download the signed Windows installer](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/Townlight-Windows-x64-1.10.0.1.msi).
+[Download the signed Windows installer](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/Townlight-Windows-x64-1.12.0.1.msi).
 
-See the [Windows acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md) for hosted Windows and two-PC results.
+See the [Windows 1.12.0.1 acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md) for the current release scope and limits.
 
 - Existing staff authentication and native session proof remain the access model.
 - The manuals and source tree are the source of truth. Where a UI label, endpoint, or command is not present in the supplied material, this guide describes it as a configuration reference or integration question.
@@ -561,7 +561,11 @@ Restore preserves the relationship between durable command identities, ledger en
 
 ## 9. Acceptance and factual notes
 
-- The signed Windows 1.10.0.1 installer passed hosted and two-PC acceptance. See the [Windows acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md).
+Current release: [Windows 1.12.0.1 acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md).
+
+### Historical Windows 1.10.0.1 acceptance
+
+- The signed Windows 1.10.0.1 installer passed hosted and two-PC acceptance. See the [Windows 1.10.0.1 acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md).
 - The tested upgrade preserved the existing profile when upgrading from Windows 1.9.3.2.
 
 - **No automatic website or SMTP claim:** The Windows application does not automatically publish a website and does not configure SMTP. The public portal is a separate configured deployment.

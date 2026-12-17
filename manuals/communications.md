@@ -1,8 +1,8 @@
-# Townlight Communications 0.2.0 User Manual
+# Townlight Communications 0.2.1 User Manual
 
 ## Status and scope
 
-Townlight Communications 0.2.0 is included in Townlight for Windows 1.10.0.1. [Download the signed Windows installer](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/Townlight-Windows-x64-1.10.0.1.msi). The package is `townlight-comms`, imported as `townlight_comms`, with Townlight Core 1.3.0.dev2.
+Townlight Communications 0.2.1 is included in Townlight for Windows 1.12.0.1. [Download the signed Windows 1.12.0.1 installer](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/Townlight-Windows-x64-1.12.0.1.msi). The package is `townlight-comms`, imported as `townlight_comms`, with Townlight Core 1.3.0.dev3.
 
 The canonical application is the Communications workspace in the Townlight Windows staff shell with existing roles: local-admin and city-staff have all active profile-module capabilities plus Records; clerk has Meetings, Notice, Access, 311, Communications and Parks workflow access, but not Records, Code or Data; records-staff has Records only; code-staff has Code only. Aggregate Data approval uses local-admin. Records archive handoff and retrieval use the separate Records permission. The standalone `main.py` in this repository remains a prototype for draft helpers; it is not a secured workflow server or production deployment procedure.
 
@@ -27,7 +27,9 @@ The Records archive stores the actual published bytes, source references, attach
 
 ## Acceptance status
 
-On the signed Windows release, a scheduled article reached the portal after the desktop closed. The test mailbox accepted its email, and Records returned the same article revision and content hash. See the [Windows acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md).
+See the [Windows 1.12.0.1 acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md) for the current release checks and limits.
+
+Historical Windows 1.10.0.1 verification: on that signed Windows release, a scheduled article reached the portal after the desktop closed. The test mailbox accepted its email, and Records returned the same article revision and content hash. See the [Windows 1.10.0.1 acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md).
 
 ## Technical architecture
 

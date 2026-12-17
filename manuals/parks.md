@@ -1,12 +1,12 @@
 # Townlight Parks 0.2.0 — User Manual
 
-Townlight Parks 0.2.0 is included in Townlight for Windows 1.10.0.1. [Download the signed Windows installer](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/Townlight-Windows-x64-1.10.0.1.msi).
+Townlight Parks 0.2.0 is included in Townlight for Windows 1.12.0.1. [Download the signed Windows 1.12.0.1 installer](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/Townlight-Windows-x64-1.12.0.1.msi).
 
 The Windows acceptance checks covered resident Parks workflows, maintenance and Records archiving. Payment processing through a live Stripe account is outside those checks.
 
 - Package: `townlight-parks==0.2.0`
 - Import: `townlight_parks`
-- Core target: `townlight-core==1.3.0.dev2`
+- Core target: `townlight-core==1.3.0.dev3`
 - Target platform: Windows, Python `>=3.11`
 - Database schema: `townlight_parks` (production bootstrap `False`; explicit migrations only)
 
@@ -257,7 +257,9 @@ Use the Parks workspace in the installed Windows suite for ordinary staff operat
 
 ## 16. Acceptance status
 
-The [Windows acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md) covers Parks reservations, enrollment, maintenance and private Records archiving.
+See the [Windows 1.12.0.1 acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md) for the current release checks and limits.
+
+Historical Windows 1.10.0.1 acceptance: the [Windows 1.10.0.1 acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md) covers Parks reservations, enrollment, maintenance and private Records archiving.
 
 
 - The optional hosted Stripe adapter requires configuration. Release acceptance did not use a live charge.

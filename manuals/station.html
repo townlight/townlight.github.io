@@ -15,12 +15,22 @@ header .brand{display:inline-flex;align-items:center;max-width:100%;flex-shrink:
 <nav aria-label="Main"><a href="../manuals/suite.html">Suite manual</a>
 <a href="../versions.html">Versions and Windows release</a>
 <a href="../terms.html">Terms and license</a></nav></header>
-<main id="main" class="reading wrap"><h2 id="windows-1.10.0.1-current-release">Windows 1.10.0.1 release</h2>
-<p>Townlight for Windows 1.10.0.1 was a signed public beta. <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/Townlight-Windows-x64-1.10.0.1.msi">Download the signed Windows 1.10.0.1 installer</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md">Release acceptance</a>.</p>
+<main id="main" class="reading wrap"><h2 id="windows-1.12.0.1-current-release">Windows 1.12.0.1 current
+release</h2>
+<p>Townlight for Windows 1.12.0.1 is the current signed public beta. See
+the <a
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1">release
+notes</a> and <a
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md">acceptance
+record</a>.</p>
+<p>This module is released as part of the Townlight Windows suite. For
+the current release, see <a
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1">Townlight
+Windows 1.12.0.1</a>.</p>
 <p>For an existing city, make and verify a backup, close Townlight, run
-the signed Windows 1.10.0.1 MSI, then reopen Townlight under the same
-Windows account and existing profile. Direct upgrade is tested from
-1.9.3.1; earlier paths have separate prior evidence.</p>
+the signed Windows 1.12.0.1 MSI, then reopen Townlight under the same
+Windows account and existing profile. An upgrade from 1.11.0.1 was not
+checked before release; use an isolated copy for evaluation.</p>
 <p>The Station renewal fix keeps controls available while session
 renewal completes.</p>
 <p>Authorized Records staff signed into the shared Windows workstation
@@ -30,9 +40,25 @@ attachment</strong>, then choose a new destination file or cancel.
 Townlight compares the byte count and SHA-256 before saving and reports
 the destination, count, and hash; protect the workstation copy as
 private Records evidence, with review and publication kept separate.</p>
-<h2 id="windows-1.9.3.2-meeting-recorder">Windows 1.9.3.2 meeting
-recorder</h2>
-<p><strong>Station needs a fast PC.</strong> Station records meetings at 1080p and 30 frames per second and encodes the video on the processor; it does not use a graphics card. On GitHub's standard Windows test machine, which has no graphics card, live recording fell behind and Station stopped the recording. Run Station on a faster PC with more processor cores, and make a test recording of at least a few minutes before you rely on it for a meeting.</p>
+<h2 id="windows-1.9.2.1-historical-shared-staff-release">Windows 1.9.2.1
+historical shared staff release</h2>
+<p>Station capture remains on the city host. That Suite release
+supported verified handoff of recording copies to Records for separately
+approved portal delivery; it does not introduce a standalone Station
+release.</p>
+<p>Acceptance used synthetic data and a test portal on the physical
+Windows host with a clean Windows Sandbox guest on the same PC. It does
+not establish two physical PCs, recovery on another computer or account,
+production portal or city network operation, direct MSI upgrade from an
+earlier version, new hardware or broadcast acceptance, or PDF/UA and
+full assistive-technology review.</p>
+<p><a
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.2.1">Release
+and downloads</a> · <a
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.2.1/ACCEPTANCE-Windows-1.9.2.1.md">Acceptance
+and limits</a> · <a
+href="https://townlight.github.io/manuals/windows-staff-workflows.html">Windows
+staff workflow guide</a></p>
 <h3 id="clerk-and-operator">Clerk and operator</h3>
 <ol type="1">
 <li>Install Townlight and complete normal first-run setup with the full
@@ -108,15 +134,24 @@ included Station backup separately.</p>
     Recorder --&gt; Private[Private Station database and recording]
     Private --&gt;|Explicit hash-verified attachment| Records[Records managed copy]
     Records --&gt; Review[Separate review and release decision]</code></pre>
-<p>Windows 1.9.1.1 improves the clerk workflows for Records, Meetings,
-and Code, adds Open Hall icons, and fixes the ten-second Station
-preview.</p>
 <p><a
-href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.1.1">Release
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.2.1">Release
 and downloads</a> · <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.1.1/ACCEPTANCE-Windows-1.9.1.1.md">Acceptance
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.2.1/ACCEPTANCE-Windows-1.9.2.1.md">Acceptance
 and limits</a>.</p>
-<p>Windows x64 Beta 1 · MSI 1.10.0.1</p>
+<p>Acceptance used synthetic data and a test portal on the physical
+Windows host with a clean Windows Sandbox guest on the same PC. It does
+not establish two physical PCs, recovery on another computer or account,
+production portal or city network operation, direct MSI upgrade from an
+earlier version, new hardware or broadcast acceptance, or PDF/UA and
+full assistive-technology review.</p>
+<p>Save the selected camera and microphone, then select <strong>Record
+10-second input test</strong>. Station starts timing once it captures
+media, so the first use can take longer than ten seconds. Play the clip
+and confirm picture and sound before recording the meeting. <a
+href="https://townlight.github.io/manuals/station.html">Station
+manual</a>.</p>
+<p>Windows x64 Beta 1 · MSI 1.12.0.1</p>
 <p>Windows 1.8.1.1 adds shared meeting imports for 31 source families,
 with 34 supported source/format pairs. Installed Windows Sandbox checks
 exercised preview, save and durable readback using public captures and
@@ -182,10 +217,9 @@ href="https://townlight.github.io/manuals/meeting-imports.html">All 31
 sources, formats and handoffs</a> · <a
 href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.8.1.1/ACCEPTANCE-Windows-1.8.1.1.md">Installed
 acceptance</a>.</p>
-<p>Windows 1.9.1.1 contains Station 0.4.4, Records 1.8.0.dev4, Townlight
-Runtime 0.3.3 and Meetings 1.0.6. The release acceptance summary
-identifies the verified workflows and the builds that produced the
-evidence.</p>
+<p>The release acceptance summary and corresponding-source archive
+identify the exact packaged component sources, artifact hashes and
+installed evidence for Windows 1.12.0.1.</p>
 <p>Windows 1.8.1.1 adds shared meeting imports for 31 source families,
 with 34 supported source/format pairs. Installed Windows Sandbox checks
 exercised preview, save and durable readback using public captures and
@@ -226,15 +260,15 @@ included with the same documentation companion.</p>
 </tr>
 <tr>
 <td>Intended installer</td>
-<td>1.9.3.2</td>
+<td>1.12.0.1</td>
 </tr>
 <tr>
 <td>Desktop source</td>
-<td>1.9.3-2</td>
+<td>1.12.0-1</td>
 </tr>
 <tr>
 <td>Runtime distribution</td>
-<td>townlight-runtime 0.3.4</td>
+<td>townlight-runtime 0.5.0</td>
 </tr>
 <tr>
 <td>Station distribution/import</td>
@@ -242,20 +276,21 @@ included with the same documentation companion.</p>
 </tr>
 <tr>
 <td>Acceptance composition</td>
-<td>Signed 1.9.3.2 setup, backup/restore, uninstall, and adjacent
-upgrade verified.</td>
+<td>Hosted fresh setup and upgrade from 1.10.0.1 with backup and
+recovery passed on a signed pre-release build; upgrade from 1.11.0.1 and
+uninstall preservation were not checked for 1.12.0.1.</td>
 </tr>
 <tr>
 <td>Published hashes/signature</td>
 <td><a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.3.2/SHA256SUMS-Windows-1.9.3.2.txt">SHA-256
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/SHA256SUMS-Windows-1.12.0.1.txt">SHA-256
 checksums</a> and <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.3.2/ACCEPTANCE-Windows-1.9.3.2.md">Windows
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md">Windows
 acceptance summary</a></td>
 </tr>
 <tr>
 <td>Owned software license</td>
-<td>Apache-2.0</td>
+<td>Apache-2.0 (code) · CC BY 4.0 (documents)</td>
 </tr>
 </tbody>
 </table>
@@ -264,18 +299,18 @@ Existing installations can use Settings → Modules → Townlight Station →
 Set up meeting recording.</p>
 <h2 id="first-run">First run</h2>
 <h3 id="fresh-installation">Fresh installation</h3>
-<p>For a new city, install the signed Townlight Windows 1.10.0.1 MSI and
+<p>For a new city, install the signed Townlight Windows 1.12.0.1 MSI and
 complete first-run under the intended named Windows account with an
 empty database and a new profile. Current release acceptance: <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.3.2/ACCEPTANCE-Windows-1.9.3.2.md">ACCEPTANCE-Windows-1.9.3.2.md</a>.</p>
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md">ACCEPTANCE-Windows-1.12.0.1.md</a>.</p>
 <ol type="1">
 <li>Download the signed MSI, matching source companion and checksums
 from the <a
-href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.3.2">public
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1">public
 Windows release</a>.</li>
 <li>Verify the MSI hash and Authenticode publisher before installation.
 See the <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.3.2/ACCEPTANCE-Windows-1.9.3.2.md">Windows
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md">Windows
 acceptance summary</a> for the tested setup.</li>
 <li>Launch Townlight under the intended Windows account and choose
 storage folders. On the setup screen, choose the full bundled profile
@@ -360,14 +395,6 @@ Townlight owns current session authority; Station owns its database,
 storage and media children. Standalone CivicCast remains separate, with
 no shared configuration, service, data directory or automatic updater
 fallback.</p>
-<h3 id="shared-windows-staff-1.9.3.2">Shared Windows staff —
-1.9.3.2</h3>
-<p>In 1.9.3.2, Station capture/setup is city host only. Authorized named
-shared Records staff can attach a completed private recording by ID and
-verified hash and download an attachment verifying bytes and SHA-256.
-Publication is separate. See the <a
-href="https://github.com/townlight/townlight/blob/main/docs/installer/windows-shared-staff.md">shared
-staff guide</a>.</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -549,13 +576,14 @@ paths in its OpenAPI download are not the full separate <code>/v1</code>
 service schema.</p>
 <h2 id="technical-specifications">Technical specifications</h2>
 <h3 id="runtime-and-storage">Runtime and storage</h3>
-<p>The Windows 1.9.1.1 package has physical Station camera and
-microphone acceptance. Its native shell uses <strong>Rust 2021, Tauri 2
-and Microsoft WebView2</strong>; browser assets are JavaScript built
-with <strong>Vite 8.1.6</strong>. This describes the native desktop
-frontend; Station has a separate React operator, specified below or in
-its product manual. Canonical business workflows use bundled
-<strong>CPython 3.13.5, FastAPI, Pydantic, SQLAlchemy and
+<p>The 1.9.1.1 physical Station camera and microphone test applies only
+to that historical release. Current Windows 1.12.0.1 acceptance is
+documented in the release summary. Its native shell uses <strong>Rust
+2021, Tauri 2 and Microsoft WebView2</strong>; browser assets are
+JavaScript built with <strong>Vite 8.1.6</strong>. This describes the
+native desktop frontend; Station has a separate React operator,
+specified below or in its product manual. Canonical business workflows
+use bundled <strong>CPython 3.13.5, FastAPI, Pydantic, SQLAlchemy and
 Alembic</strong>, with <strong>PostgreSQL 17 / PostGIS</strong> and
 managed original files. Bundled dependency versions are recorded with
 the release evidence. Package minimum Python requirements can differ
@@ -593,7 +621,7 @@ statements</h3>
 have a published benchmark for concurrent staff capacity, minimum
 RAM/CPU, large-source limits or a field SLA. Do not turn a developer
 machine’s specification into a supported minimum. Installer size is
-2,092,122,112 bytes before installation; allow additional disk for
+1,861,701,632 bytes before installation; allow additional disk for
 extracted runtime, database, originals, exports, media and backups.
 Select equipment/storage after sizing those actual workloads.</p>
 <p>The exact <a
@@ -1180,23 +1208,25 @@ agreement or paid service is created by these documents. A separate
 signed agreement, if any, governs services it actually provides.</p>
 <h3 id="software-license-and-rights">Software license and rights</h3>
 <p>Current Townlight-owned distributions identified in this candidate
-use <strong>Apache-2.0</strong>. The full license is supplied with
-this documentation and with the source companion. The license governs
-rights to run, copy, modify and convey the covered software; these
-operational terms do not add restrictions to those rights. Historical
-grants and dependency licenses retain their own terms. CivicCast remains
-a separate product and is not relicensed by this documentation work.</p>
+use <strong>Apache-2.0</strong> for code and <strong>CC BY 4.0</strong>
+for documents. The full license is supplied with this documentation and
+with the source companion. The license governs rights to run, copy,
+modify and convey the covered software; these operational terms do not
+add restrictions to those rights. Historical grants and dependency
+licenses retain their own terms. CivicCast remains a separate product
+and is not relicensed by this documentation work.</p>
 <p>When conveying covered software, retain applicable notices and
-give recipients a copy of the license. When you distribute a modified
-version, state the significant changes in the modified files. If the
-software includes a NOTICE file, include its attribution notices. The
-companion archive identifies the source for this candidate; a link to a
-different public branch is not a substitute for the matching source.
-Read the supplied license for the complete conditions. See the <a
-href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0 license
-reference</a> and <a
-href="https://www.apache.org/foundation/license-faq.html">Apache licensing
-FAQ</a>.</p>
+provide the corresponding source and installation/build information
+required by the license. For a modified version supporting remote
+network interaction, retain the NOTICE and attribution information
+required by Apache-2.0. The companion archive identifies the source for
+this candidate; a link to a different public branch is not a substitute
+for the matching source. Read the supplied license for the complete
+conditions. See the <a
+href="https://www.apache.org/licenses/LICENSE-2.0">Apache License
+2.0</a> and the <a
+href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+text.</p>
 <h3 id="data-ownership-and-access">Data ownership and access</h3>
 <p>Importing a document does not transfer its ownership or grant
 permission to publish it. The operating organization controls its
@@ -1228,12 +1258,12 @@ authority remains with the adopted source and responsible organization;
 imported amounts do not become a new authoritative calculation.</p>
 <h3 id="beta-operation-and-recovery">Beta operation and recovery</h3>
 <p>For an existing city, make and verify a backup, close Townlight, run
-the signed Windows 1.10.0.1 MSI, then reopen Townlight under the same
-Windows account and existing profile. Direct upgrade is tested from
-1.9.3.1; earlier paths have separate prior evidence.</p>
+the signed Windows 1.12.0.1 MSI, then reopen Townlight under the same
+Windows account and existing profile. An upgrade from 1.11.0.1 was not
+checked before release; use an isolated copy for evaluation.</p>
 <h3 id="warranty-and-liability">Warranty and liability</h3>
 <p>The covered software’s warranty and liability conditions are those in
-sections 7–8 of the supplied Apache-2.0 license and any applicable separate written
+the supplied Apache-2.0 license and any applicable separate written
 undertaking. This documentation creates no additional warranty or
 limitation beyond those terms. Third-party software is subject to its
 retained license notices. Nothing here removes rights that applicable
@@ -1251,10 +1281,11 @@ exercise and document changes</h3>
 <p>When an organization ends testing, it controls retention/export and
 removes access according to its policy. Uninstall may retain data; back
 up and inspect the selected removal options. Ending an exercise does not
-revoke rights already granted by the license. Later software/documentation
-versions must identify their changed candidate and scope; historical
-receipts retain their original identities. These terms do not claim that
-a city has accepted a contract merely by reading a manual.</p>
+revoke rights already granted by Apache-2.0. Later
+software/documentation versions must identify their changed candidate
+and scope; historical receipts retain their original identities. These
+terms do not claim that a city has accepted a contract merely by reading
+a manual.</p>
 <h2 id="glossary">Glossary</h2>
 <table>
 <colgroup>
@@ -1439,9 +1470,9 @@ href="https://townlight.github.io/manuals/station.html#take-a-live-override-and-
 a live override and return</a>.</li>
 </ul>
 <h2 id="source-and-document-control">Source and document control</h2>
-<p>This manual covers Station 0.4.4 bundled in Windows 1.9.3.2.
+<p>This manual covers Station 0.4.4 bundled in current Windows 1.12.0.1.
 See <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.3.2/ACCEPTANCE-Windows-1.9.3.2.md">ACCEPTANCE-Windows-1.9.3.2.md</a>
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md">ACCEPTANCE-Windows-1.12.0.1.md</a>
 for the exact current tests. Older hardware evidence is distinct from
 current signed synthetic tests.</p>
 <h3 id="workflow-subject-index">Workflow subject index</h3>
@@ -1482,7 +1513,8 @@ domain OpenAPI</a></p></li>
 <li><p><a
 href="https://townlight.github.io/reference/workflow-matrix.json">Workflow
 matrix</a></p></li>
-<li><p><a href="https://townlight.github.io/reference/APACHE-2.0.txt">Full
+<li><p><a
+href="https://townlight.github.io/reference/APACHE-2.0.txt">Full
 Apache-2.0 text</a></p></li>
 </ul>
 <h2
@@ -1491,10 +1523,10 @@ recordings on YouTube and live CivicCast coverage</h2>
 <p>This source extension adds only completed-recording YouTube uploads
 and a live Station-to-CivicCast feed. It is <strong>not in the published
 Beta 1 installer</strong>. Existing component versions are retained. New
-Station code is Apache-2.0. The pinned CivicCast source and
-third-party licenses remain unchanged. Standalone CivicCast is a
-separate product; no installer, account, database, service or default in
-it is changed by Station.</p>
+Station code is Apache-2.0. The pinned CivicCast source and third-party
+licenses remain unchanged. Standalone CivicCast is a separate product;
+no installer, account, database, service or default in it is changed by
+Station.</p>
 <h3 id="staff-workflow">Staff workflow</h3>
 <p>For live coverage, choose a meeting, its chamber input and the
 administrator’s <strong>CivicCast live feed</strong> option, then start

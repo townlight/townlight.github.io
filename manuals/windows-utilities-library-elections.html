@@ -7,11 +7,11 @@
 <link rel="apple-touch-icon" href="../brand/png/townlight-hall-app-icon-180.png">
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html"><img src="../brand/svg/townlight-hall-lockup.svg" alt="Townlight" width="217" height="45"></a>
-<span class="edition">Windows 1.11.0.1</span>
+<span class="edition">Windows 1.12.0.1</span>
 <nav aria-label="Main"><a href="../index.html#products">Products</a><a href="suite.html">Suite manual</a>
 <a href="../reference/index.html">Technical reference</a><a href="../versions.html">Versions and release</a></nav></header>
-<main id="main" class="reading wrap"><p class="edition">Windows 1.11.0.1</p>
-<p class="docmeta"><a href="../pdf/Townlight-Windows-Department-Workflows-1.11.0.1.pdf">Printable PDF</a> · <a href="../docx/Townlight-Windows-Department-Workflows-1.11.0.1.docx">Editable Word</a></p>
+<main id="main" class="reading wrap"><p class="edition">Windows 1.12.0.1</p>
+<p class="docmeta"><a href="../pdf/Townlight-Windows-Department-Workflows-1.11.0.1.pdf">Printable PDF (1.11.0.1 edition)</a> · <a href="../docx/Townlight-Windows-Department-Workflows-1.11.0.1.docx">Editable Word (1.11.0.1 edition)</a></p>
 <article class="docbody">
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -37,15 +37,15 @@ id="toc-integration-references">Integration references</a></li>
 </nav>
 <h1 id="townlight-windows-department-workflows">Townlight Windows
 Department Workflows</h1>
-<p><strong>Edition:</strong> Townlight for Windows 1.11.0.1 public
+<p><strong>Edition:</strong> Townlight for Windows 1.12.0.1 public
 beta.</p>
 <p><strong>Windows 1.12.0.1:</strong> the workflows in this guide have the same features in the current release. Utilities, Library, and Elections records, their handoffs to other products, and staff sign-in sessions are now kept in the city's PostgreSQL database. See the <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md">1.12.0.1 acceptance and limits</a>.</p>
 <p><a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/Townlight-Windows-x64-1.11.0.1.msi">Signed
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/Townlight-Windows-x64-1.12.0.1.msi">Signed
 Windows MSI</a> · <a
-href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1">Windows
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1">Windows
 release catalog</a> · <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/ACCEPTANCE-Windows-1.11.0.1.md">Installed
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md">Installed
 acceptance and limits</a></p>
 <h2 id="before-using-the-workflows">Before using the workflows</h2>
 <p>Install the signed Windows MSI and finish the <a
@@ -107,8 +107,7 @@ must be someone other than the author of the revision they approve.</li>
 <li>Keep internal notes in staff-only fields. Review public text and
 citations before approving. Verify the public page and archive after
 delivery.</li>
-<li>Use the existing host backup for full Data and config, including the
-module SQLite files and associated 311, Communications and Records data.
+<li>Use the existing host backup for full data and configuration, including the PostgreSQL database and associated 311, Communications and Records data.
 Stop writers before copying data through the host-supported
 workflow.</li>
 <li>After restart or restore, reopen original IDs. Check case workpapers
@@ -117,8 +116,8 @@ compare their identities to expected receipts.</li>
 </ul>
 <h2 id="evidence-and-supported-evaluation">Evidence and supported
 evaluation</h2>
-<p>Hosted fresh Windows testing verified Utilities, Library and
-Elections workflows and recovery on the signed candidate. A follow-up on two physical Windows PCs passed Utilities, Library publication after desktop exit and readback after reopening, and Elections publication and correction. It also verified backup and restore and read the restored records from the workstation. A hosted run verified the signed upgrade from 1.10.0.1, including Elections, and uninstall preserved the tracked city data and configuration. See the <a href="https://github.com/townlight/townlight/blob/main/release/ACCEPTANCE-Windows-1.11.0.1-two-pc.md">two-PC acceptance report</a> and the <a href="https://github.com/townlight/townlight/blob/main/release/ACCEPTANCE-Windows-1.11.0.1-hosted-upgrade.md">hosted upgrade and uninstall results</a>. The
+<p>Historical Windows 1.11.0.1 evidence: hosted fresh Windows testing verified Utilities, Library and
+Elections workflows and recovery on the signed Windows 1.11.0.1 build. A follow-up on two physical Windows PCs passed Utilities, Library publication after desktop exit and readback after reopening, and Elections publication and correction. It also verified backup and restore and read the restored records from the workstation. A hosted run verified the signed upgrade from 1.10.0.1, including Elections, and uninstall preserved the tracked city data and configuration. See the <a href="https://github.com/townlight/townlight/blob/main/release/ACCEPTANCE-Windows-1.11.0.1-two-pc.md">two-PC acceptance report</a> and the <a href="https://github.com/townlight/townlight/blob/main/release/ACCEPTANCE-Windows-1.11.0.1-hosted-upgrade.md">hosted upgrade and uninstall results</a>. The
 release acceptance identifies evidence and limits for the exact
 installer.</p>
 <h2 id="integration-references">Integration references</h2>
@@ -132,7 +131,7 @@ href="https://townlight.github.io/manuals/portal.html">Resident
 portal</a> · <a
 href="https://townlight.github.io/manuals/windows-staff-workflows.html">Staff
 access</a> · <a
-href="https://townlight.github.io/reference/index.html#release-11101">Release
+href="https://townlight.github.io/reference/index.html#release-11201">Release
 source and API reference</a></p>
 </article></main>
 <footer>Townlight · Acceptance evidence applies only to its identified artifacts.<span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support</a></span></footer>

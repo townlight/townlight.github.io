@@ -1,10 +1,10 @@
 # Townlight Windows Department Workflows
 
-**Edition:** Townlight for Windows 1.11.0.1 public beta.
+**Edition:** Townlight for Windows 1.12.0.1 public beta.
 
 **Windows 1.12.0.1:** the workflows in this guide have the same features in the current release. Utilities, Library, and Elections records, their handoffs to other products, and staff sign-in sessions are now kept in the city's PostgreSQL database. See the [1.12.0.1 acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md).
 
-[Signed Windows MSI](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/Townlight-Windows-x64-1.11.0.1.msi) · [Windows release catalog](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) · [Installed acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.11.0.1/ACCEPTANCE-Windows-1.11.0.1.md)
+[Signed Windows MSI](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/Townlight-Windows-x64-1.12.0.1.msi) · [Windows release catalog](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1) · [Installed acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md)
 
 ## Before using the workflows
 
@@ -22,13 +22,13 @@ Install the signed Windows MSI and finish the [Suite first-run steps](https://to
 
 - Give approved staff the named module roles they need. Elections administrators designate eligible active staff. The designated official must be someone other than the author of the revision they approve.
 - Keep internal notes in staff-only fields. Review public text and citations before approving. Verify the public page and archive after delivery.
-- Use the existing host backup for full Data and config, including the module SQLite files and associated 311, Communications and Records data. Stop writers before copying data through the host-supported workflow.
+- Use the existing host backup for full data and configuration, including the PostgreSQL database and associated 311, Communications and Records data. Stop writers before copying data through the host-supported workflow.
 - After restart or restore, reopen original IDs. Check case workpapers and publication revisions, then read the exact Records attachments and compare their identities to expected receipts.
 
 ## Evidence and supported evaluation
 
-Hosted fresh Windows testing verified Utilities, Library and Elections workflows and recovery on the signed candidate. A follow-up on two physical Windows PCs passed Utilities, Library publication after desktop exit and readback after reopening, and Elections publication and correction. It also verified backup and restore and read the restored records from the workstation. A hosted run verified the signed upgrade from 1.10.0.1, including Elections, and uninstall preserved the tracked city data and configuration. See the [two-PC acceptance report](https://github.com/townlight/townlight/blob/main/release/ACCEPTANCE-Windows-1.11.0.1-two-pc.md) and the [hosted upgrade and uninstall results](https://github.com/townlight/townlight/blob/main/release/ACCEPTANCE-Windows-1.11.0.1-hosted-upgrade.md). The release acceptance identifies evidence and limits for the exact installer.
+Historical Windows 1.11.0.1 evidence: hosted fresh Windows testing verified Utilities, Library and Elections workflows and recovery on the signed Windows 1.11.0.1 build. A follow-up on two physical Windows PCs passed Utilities, Library publication after desktop exit and readback after reopening, and Elections publication and correction. It also verified backup and restore and read the restored records from the workstation. A hosted run verified the signed upgrade from 1.10.0.1, including Elections, and uninstall preserved the tracked city data and configuration. See the [two-PC acceptance report](https://github.com/townlight/townlight/blob/main/release/ACCEPTANCE-Windows-1.11.0.1-two-pc.md) and the [hosted upgrade and uninstall results](https://github.com/townlight/townlight/blob/main/release/ACCEPTANCE-Windows-1.11.0.1-hosted-upgrade.md). The release acceptance identifies evidence and limits for the exact installer.
 
 ## Integration references
 
-[311 tracker guide](https://townlight.github.io/manuals/311.html) · [Communications publishing](https://townlight.github.io/manuals/communications.html) · [Records archives](https://townlight.github.io/manuals/records.html) · [Resident portal](https://townlight.github.io/manuals/portal.html) · [Staff access](https://townlight.github.io/manuals/windows-staff-workflows.html) · [Release source and API reference](https://townlight.github.io/reference/index.html#release-11101)
+[311 tracker guide](https://townlight.github.io/manuals/311.html) · [Communications publishing](https://townlight.github.io/manuals/communications.html) · [Records archives](https://townlight.github.io/manuals/records.html) · [Resident portal](https://townlight.github.io/manuals/portal.html) · [Staff access](https://townlight.github.io/manuals/windows-staff-workflows.html) · [Release source and API reference](https://townlight.github.io/reference/index.html#release-11201)

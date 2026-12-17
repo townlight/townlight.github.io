@@ -176,10 +176,9 @@ def release_notice(slug, summary):
         component_identity += '<p class="component-version">No live CKAN publication.</p>'
     if slug == "budget":
         component_identity = (
-            '<p class="component-version"><strong>v0.2.0 packaged with Windows beta 1.9.3.2.</strong> '
-            f'Townlight Budget v0.2.0 is packaged with Windows beta {VERSION}. Recovery status: '
-            '<a href="https://github.com/townlight/budget/blob/main/docs/release-recovery-status.md">'
-            'release-recovery-status.md</a>. This package statement does not imply production readiness.</p>'
+            (f'<p class="component-version">Townlight Budget v0.2.0 is packaged with Windows beta {VERSION}. '
+            '<a href="https://github.com/townlight/budget/blob/main/docs/release-recovery-status.md">Release recovery status</a>. '
+            'This package statement does not imply production readiness.</p>')
         )
     current = f"""  <section class="landing-section landing-band" aria-labelledby="{heading}">
     <div class="landing-wrap">
@@ -202,8 +201,8 @@ def release_notice(slug, summary):
     return current + f"""
   <section class="landing-section landing-band" aria-labelledby="{hist_heading}">
     <div class="landing-wrap">
-      <div class="eyebrow">Previous release</div>
-      <h2 id="{hist_heading}">Previous release: Windows {version}</h2>
+      <div class="eyebrow">Historical release</div>
+      <h2 id="{hist_heading}">Historical Windows {version} release</h2>
       <p class="section-intro">{escape(summary)}</p>
       {links([(f"Windows {version} acceptance", hist_acceptance), ("Release catalog", hist_release), ("Acceptance and limits", hist_acceptance)])}
     </div>
@@ -241,7 +240,9 @@ def product_page(slug):
         technical_links.append(("Owner manual (Markdown)", p["owner_manual"]))
     if p.get("downloads"):
         pdf, word = p["downloads"]
-        technical_links.extend([("Printable manual (PDF)", pdf), ("Editable manual (Word)", word)])
+        pdf_label = "Printable manual (PDF)" + (" (1.11.0.1 edition)" if "1.11.0.1" in pdf else "")
+        word_label = "Editable manual (Word)" + (" (1.11.0.1 edition)" if "1.11.0.1" in word else "")
+        technical_links.extend([(pdf_label, pdf), (word_label, word)])
     if p.get("staff_guide"):
         technical_links.append(("Windows staff workflow", p["staff_guide"]))
     technical_links.append(("Repository and contributions", repository))
@@ -375,7 +376,7 @@ def home_page():
       <h2 id="product-title">Workspaces built around city work.</h2>
       <p class="section-intro">Explore the shipped workflows, operating guides and source for each component of the Windows beta.</p>
       {directory()}
-      <p>Module status is tracked in the <a href="/versions.html#candidate-1.9.3.2">Windows 1.9.3.2 module inventory</a>; see the <a href="{ACCEPTANCE}">acceptance record</a>.</p>
+      <p>Module status is tracked in the <a href="/versions.html#candidate-1.12.0.1">Windows 1.12.0.1 module inventory</a>; see the <a href="{ACCEPTANCE}">acceptance record</a>.</p>
     </div>
   </section>
   <div class="landing-band">
