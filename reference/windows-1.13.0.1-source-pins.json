@@ -5,7 +5,7 @@
   "tested_installer": {
     "source_commit": "b8fd2c3049bf67ae479e8cc2a48d8c970cd6b53c",
     "sha256": "991f280645ab56e52791dec9a8da71b9c8cdc3f0e6d3fb669448d00849078441",
-    "signing_run": null
+    "signing_run": "50597268264"
   },
   "repositories": {
     "311": {
