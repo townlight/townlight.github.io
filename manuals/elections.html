@@ -19,83 +19,103 @@
 id="toc-townlight-elections-user-manual">Townlight Elections User
 Manual</a>
 <ul>
-<li><a href="#set-up-official-review"
-id="toc-set-up-official-review">Set up official review</a></li>
-<li><a href="#publish-and-correct-guidance"
-id="toc-publish-and-correct-guidance">Publish and correct
-guidance</a></li>
-<li><a href="#data-and-permissions" id="toc-data-and-permissions">Data
-and permissions</a></li>
-<li><a href="#related-guides" id="toc-related-guides">Related
-guides</a></li>
+<li><a href="#before-you-begin" id="toc-before-you-begin">Before you
+begin</a></li>
+<li><a href="#publish-and-correct-approved-election-guidance"
+id="toc-publish-and-correct-approved-election-guidance">Publish and
+correct approved election guidance</a></li>
+<li><a href="#data-and-recovery" id="toc-data-and-recovery">Data and
+recovery</a></li>
+<li><a href="#verification" id="toc-verification">Verification</a></li>
+<li><a href="#historical-standalone-helper-setup"
+id="toc-historical-standalone-helper-setup">Historical standalone helper
+setup</a></li>
 </ul></li>
 </ul>
 </nav>
+<p><a id="civicelections-user-manual"></a></p>
 <h1 id="townlight-elections-user-manual">Townlight Elections User
 Manual</h1>
-<p><strong>Edition:</strong> Townlight for Windows 1.13.0.1 public
-beta.</p>
+<p>Townlight Elections 0.2.0 is included in Townlight for Windows
+1.13.0.1. Separate official approval, an official citation, and an
+archive for each published revision provide a trace from draft to
+correction.</p>
 <p><a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Signed
-Windows MSI</a> · <a
-href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Windows
-release catalog</a> · <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Installed
-acceptance and limits</a></p>
-<h2 id="set-up-official-review">Set up official review</h2>
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Signed
+Windows beta 1.13.0.1</a> · <a
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Download
+signed MSI</a> · <a
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/SHA256SUMS-Windows-1.13.0.1.txt">Checksums</a>
+· <a
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Acceptance</a>
+· <a
+href="https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md">Townlight
+staff integration guide</a> · <a
+href="https://townlight.github.io/versions.html">Versions and
+modules</a></p>
+<p>This module is released as part of the Townlight Windows suite. For
+the current release, see <a
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Townlight
+for Windows 1.13.0.1</a>.</p>
+<h2 id="before-you-begin">Before you begin</h2>
+<p>Use an authorized staff account in Townlight Windows. A shared
+installation uses the Townlight staff host. Check configured module
+access and the resident portal before a publication or resident
+delivery.</p>
+<h2 id="publish-and-correct-approved-election-guidance">Publish and
+correct approved election guidance</h2>
 <ol type="1">
-<li>An administrator opens Elections settings and designates an eligible
-active clerk or city-staff official. Select another person.</li>
-<li>The author enters the jurisdiction, election, title, public
-checklist text, official HTTPS citation and source version. Save any
-private notes in the private field.</li>
-<li>The designated official other than the author reviews and approves
-the exact saved revision. Missing citation or version prevents approval.
-Editing the public source requires another source approval.</li>
+<li>An administrator designates another eligible active clerk or
+city-staff user as the election official.</li>
+<li>A clerk drafts the public checklist with jurisdiction, election,
+title, text, official HTTPS source, and source version. Save private
+notes separately.</li>
+<li>A designated official other than the author confirms and approves
+the exact saved revision. Missing citations or versions block approval.
+Editing resets source approval.</li>
+<li>Send the approved revision to Communications and complete its
+review, approval, and schedule. Archive the exact published version in
+Records and verify its link.</li>
+<li>For a correction, keep the public v1 article at its existing URL
+until v2 receives separate official and Communications approvals.
+Publish the correction to that same URL, then verify both immutable
+Records versions.</li>
 </ol>
-<h2 id="publish-and-correct-guidance">Publish and correct guidance</h2>
-<ol type="1">
-<li>Hand the approved revision to Communications. Review the public
-checklist and citation together. Use the Communications approval and
-scheduling steps to publish from the approved source.</li>
-<li>Verify that the article and citation are readable in the configured
-resident portal. Preserve a Records archive of the published revision
-and verify the linked article and archive.</li>
-<li>For a correction, update the Elections source, send it through
-separate official approval again and choose the existing linked
-Communications article. Preserve the published first revision until the
-corrected revision has cleared Communications review. The correction
-reuses the public article URL.</li>
-<li>Read back each archived revision in Records. Verify the prior
-article and archive links before linking the correction. If the original
-revision lacks its link, attach it before attempting the
-correction.</li>
-</ol>
-<h2 id="data-and-permissions">Data and permissions</h2>
-<p>Private notes belong in the staff workpaper. The official source,
-version and approved public text reach Communications and Records. Keep
-election and jurisdiction decisions with authorized city officials. This
-is an information publication workflow. Voting, registration,
-tabulation, certification and connections to systems handling those
-activities remain outside its scope.</p>
-<p>Recovery uses the host backup for Data and config. Reopen the same
-source and article after recovery and verify each archived publication
-separately.</p>
-<p><a
-href="https://townlight.github.io/manuals/communications.html">Communications
-user manual</a> · <a
-href="https://townlight.github.io/manuals/records.html">Records user
-manual</a> · <a
-href="https://github.com/townlight/elections/blob/main/USER-MANUAL.md">Elections
-source documentation</a></p>
-<h2 id="related-guides">Related guides</h2>
-<p><a
-href="https://townlight.github.io/manuals/windows-utilities-library-elections.html">Combined
-department operating guide</a> · <a
-href="https://townlight.github.io/manuals/suite.html">Suite manual</a> ·
-<a href="https://townlight.github.io/manuals/suite.html#first-run">First
-run</a> · <a href="https://townlight.github.io/support.html">Help and
-feedback</a></p>
+<p>Keep official election decisions and voting operations with the
+responsible election authority. Registration, ballot marking,
+tabulation, and certification remain outside this workflow.</p>
+<h2 id="data-and-recovery">Data and recovery</h2>
+<p>The shared Windows host keeps <code>elections.sqlite3</code> in its
+authoritative data root. Follow the Suite backup instructions to
+preserve the full Data and configuration with writers stopped. After
+recovery, reopen the original IDs and compare the saved revisions and
+receipts.</p>
+<h2 id="verification">Verification</h2>
+<p>Townlight for Windows 1.13.0.1 was tested on the exact signed
+installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and
+1.12.0.1 passed, and uninstall kept every city data file unchanged.
+These tests use synthetic data and a test portal, not real city
+data.</p>
+<h2 id="historical-standalone-helper-setup">Historical standalone helper
+setup</h2>
+<p>Install the historical standalone prototype with
+<code>python -m pip install -e ".[dev]"</code> and run with
+<code>python -m uvicorn civicelections.main:app --host 127.0.0.1 --port 8141</code>.
+Depends on <code>townlight-core==1.3.0.dev4</code>. New host data in
+<code>data/elections.sqlite3</code> with the existing common backup
+stores versioned checklist/publication drafts, approvals, and verified
+article/archive links; it does not store old candidate filing or canvass
+prototype workpapers. Those historical standalone helpers still use the
+optional <code>CIVICELECTIONS_WORKPAPER_DB_URL</code> SQLAlchemy
+setting; leaving it unset makes only those old helpers stateless and
+never affects new Windows drafts. No voting, registration, ballot,
+certification, or other election-system connectors are included.</p>
+<figure>
+<img src="https://raw.githubusercontent.com/townlight/elections/HEAD/docs/architecture-civicelections.svg"
+alt="Townlight Elections architecture" />
+<figcaption aria-hidden="true">Townlight Elections
+architecture</figcaption>
+</figure>
 </article></main>
 <footer>Townlight · Acceptance evidence applies only to its identified artifacts.<span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support</a></span></footer>
 </body></html>

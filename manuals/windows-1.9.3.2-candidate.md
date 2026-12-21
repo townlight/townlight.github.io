@@ -1,6 +1,6 @@
 # Townlight Windows 1.9.3.2 release notes
 
-> **Historical release.** This page describes Windows 1.9.3.2. The current release is Windows 1.12.0.1. See the [current release](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1).
+> **Historical release.** This page describes Windows 1.9.3.2. The current release is Windows 1.13.0.1. See the [current release](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1).
 
 Windows 1.9.3.2 was a signed public beta, published 2026-11-24T05:50:39Z. The signed MSI passed direct-upgrade, lifecycle, and fresh exact-artifact acceptance checks.
 

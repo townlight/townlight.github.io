@@ -19,79 +19,123 @@
 id="toc-townlight-utilities-user-manual">Townlight Utilities User
 Manual</a>
 <ul>
-<li><a href="#staff-workflow" id="toc-staff-workflow">Staff
-workflow</a></li>
-<li><a href="#administrator-and-support-tasks"
-id="toc-administrator-and-support-tasks">Administrator and support
-tasks</a></li>
-<li><a href="#workflow-boundary" id="toc-workflow-boundary">Workflow
-boundary</a></li>
-<li><a href="#related-guides" id="toc-related-guides">Related
-guides</a></li>
+<li><a href="#before-you-begin" id="toc-before-you-begin">Before you
+begin</a></li>
+<li><a href="#cited-policy-replies-on-the-original-311-request"
+id="toc-cited-policy-replies-on-the-original-311-request">Cited policy
+replies on the original 311 request</a></li>
+<li><a href="#data-and-recovery" id="toc-data-and-recovery">Data and
+recovery</a></li>
+<li><a href="#verification" id="toc-verification">Verification</a></li>
+<li><a href="#historical-standalone-helper-setup"
+id="toc-historical-standalone-helper-setup">Historical standalone helper
+setup</a></li>
+<li><a href="#architecture" id="toc-architecture">Architecture</a></li>
 </ul></li>
 </ul>
 </nav>
+<p><a id="civicutility-user-manual"></a></p>
 <h1 id="townlight-utilities-user-manual">Townlight Utilities User
 Manual</h1>
-<p><strong>Edition:</strong> Townlight for Windows 1.13.0.1 public
-beta.</p>
+<p>Townlight Utilities 0.2.0 is included in Townlight for Windows
+1.13.0.1. The resident tracker and matching email carry the public reply
+and citation. Staff workpaper notes stay private.</p>
 <p><a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Signed
-Windows MSI</a> · <a
-href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Windows
-release catalog</a> · <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Installed
-acceptance and limits</a></p>
-<h2 id="staff-workflow">Staff workflow</h2>
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Signed
+Windows beta 1.13.0.1</a> · <a
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Download
+signed MSI</a> · <a
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/SHA256SUMS-Windows-1.13.0.1.txt">Checksums</a>
+· <a
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Acceptance</a>
+· <a
+href="https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md">Townlight
+staff integration guide</a> · <a
+href="https://townlight.github.io/versions.html">Versions and
+modules</a></p>
+<p>This module is released as part of the Townlight Windows suite. For
+the current release, see <a
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Townlight
+for Windows 1.13.0.1</a>.</p>
+<h2 id="before-you-begin">Before you begin</h2>
+<p>Use an authorized staff account in Townlight Windows. A shared
+installation uses the Townlight staff host. Check configured module
+access and the resident portal before a publication or resident
+delivery.</p>
+<h2 id="cited-policy-replies-on-the-original-311-request">Cited policy
+replies on the original 311 request</h2>
 <ol type="1">
-<li>Sign in using the city’s authorized staff account. Open the original
-311 request that asks about payment options. Keep that case ID so the
-resident’s existing link and history stay intact.</li>
-<li>Select the exact approved city policy version. If the correct policy
-has not been registered, ask an administrator to register it before
-preparing a reply.</li>
-<li>Save the draft and any internal notes. Review the public text and
-citation before approving the reply. Only the public text and policy
-citation belong in the resident response.</li>
-<li>Reopen the original request and check its public thread, approved
-revision, notification and durable reply information. The resident
-receives the matching notification under the city’s configured SMTP
-settings.</li>
+<li>An administrator registers the approved city policy and immutable
+version.</li>
+<li>As the assigned clerk, open the original 311 request and select the
+applicable approved policy version.</li>
+<li>Write the resident reply and save any private workpaper notes in
+their own field.</li>
+<li>Review the citation and confirm approval. Check the original tracker
+for the cited reply and the corresponding notification.</li>
+<li>If delivery is pending, reopen the original request and retry the
+same approved reply. The durable retry key preserves one tracker reply
+and matching notification.</li>
 </ol>
-<h2 id="administrator-and-support-tasks">Administrator and support
-tasks</h2>
+<p>Utilities works with city policy and an existing 311 case. Billing,
+account changes, payment processing, arrangement approval, and shutoff
+or reconnect decisions remain outside this workflow.</p>
+<h2 id="data-and-recovery">Data and recovery</h2>
+<p>The shared Windows host keeps <code>utilities.sqlite3</code> in its
+authoritative data root. Follow the Suite backup instructions to
+preserve the full Data and configuration with writers stopped. After
+recovery, reopen the original IDs and compare the saved revisions and
+receipts.</p>
+<h2 id="verification">Verification</h2>
+<p>Townlight for Windows 1.13.0.1 was tested on the exact signed
+installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and
+1.12.0.1 passed, and uninstall kept every city data file unchanged.
+These tests use synthetic data and a test portal, not real city
+data.</p>
+<h2 id="historical-standalone-helper-setup">Historical standalone helper
+setup</h2>
+<p>Install with:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-e</span> <span class="st">&quot;.[dev]&quot;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> uvicorn civicutility.main:app <span class="at">--host</span> 127.0.0.1 <span class="at">--port</span> 8142</span></code></pre></div>
+<p>The Windows component depends on
+<code>townlight-core==1.3.0.dev4</code>. The historical 0.1.1 foundation
+used <code>civiccore==0.3.0</code>. The <code>GET /health</code>
+response preserves the existing <code>civiccore_version</code> field
+name for compatibility.</p>
+<p>Primary endpoints:</p>
 <ul>
-<li>Register approved public policy with its identifier and version
-before it is offered to staff. Verify that the version the clerk selects
-has the correct municipal source.</li>
-<li>Keep the Utilities module limited to authorized staff. Configure the
-311 resident tracker and SMTP separately for a testing or production
-environment.</li>
-<li>For a pending approved reply, reopen the original case and retry
-with its existing stable key. Check the resident thread and notification
-record before creating any new work. Use the same case across
-application restart.</li>
-<li>Use the authorized host backup and restore workflow for the profile
-and its Data/config directories. Confirm availability after recovery by
-reopening the original case and verifying the policy version and
-citation.</li>
+<li><code>GET /health</code> - service and Townlight Core version.</li>
+<li><code>GET /civicutility</code> - public sample UI.</li>
+<li><code>POST /api/v1/civicutility/policy-answer</code> - cited policy
+answer draft.</li>
+<li><code>POST /api/v1/civicutility/account-context</code> - read-only
+CSR-safe account context.</li>
+<li><code>GET /api/v1/civicutility/account-context/{snapshot_id}</code>
+- persisted account context retrieval when configured.</li>
+<li><code>POST /api/v1/civicutility/payment-arrangement-draft</code> -
+staff-review arrangement draft.</li>
+<li><code>POST /api/v1/civicutility/service-request-intake</code> -
+Townlight 311 handoff-ready intake draft.</li>
+<li><code>GET /api/v1/civicutility/service-request-intake/{intake_id}</code>
+- persisted service-request intake retrieval when configured.</li>
 </ul>
-<h2 id="workflow-boundary">Workflow boundary</h2>
-<p>This workflow covers staff review of responses to existing 311
-requests. Billing, payment processing, account changes, shutoff and
-reconnect decisions remain in the relevant city systems.</p>
-<p><a href="https://townlight.github.io/manuals/311.html">311 user
-manual</a> · <a
-href="https://github.com/townlight/utility/blob/main/USER-MANUAL.md">Utilities
-source documentation</a></p>
-<h2 id="related-guides">Related guides</h2>
-<p><a
-href="https://townlight.github.io/manuals/windows-utilities-library-elections.html">Combined
-department operating guide</a> · <a
-href="https://townlight.github.io/manuals/suite.html">Suite manual</a> ·
-<a href="https://townlight.github.io/manuals/suite.html#first-run">First
-run</a> · <a href="https://townlight.github.io/support.html">Help and
-feedback</a></p>
+<p>Optional persistence is controlled by
+<code>CIVICUTILITY_WORKPAPER_DB_URL</code>. Use it only for CSR-safe
+account snapshots and service-request intake drafts. Townlight Utilities
+still does not write to billing systems, process payments, approve
+arrangements, dispatch crews, or write back to Townlight 311.</p>
+<h2 id="architecture">Architecture</h2>
+<figure>
+<img src="https://raw.githubusercontent.com/townlight/utility/HEAD/docs/architecture-civicutility.svg"
+alt="Townlight Utilities architecture" />
+<figcaption aria-hidden="true">Townlight Utilities
+architecture</figcaption>
+</figure>
+<p>Townlight Utilities is a module on top of Townlight Core. v0.1.1 is
+deterministic and local with optional workpaper persistence: no live
+billing connector, live LLM call, account write, payment processing, or
+Townlight 311 write-back is shipped.</p>
 </article></main>
 <footer>Townlight · Acceptance evidence applies only to its identified artifacts.<span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support</a></span></footer>
 </body></html>
