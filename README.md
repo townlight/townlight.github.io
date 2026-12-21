@@ -13,7 +13,7 @@ Townlight for Windows 1.13.0.1 moves the suite to Townlight Core 1.3.0.dev4, whi
 
 Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data. Back up and verify city data before an upgrade.
 
-**Station needs a fast PC.** Station records meetings at 1080p and 30 frames per second and encodes the video on the processor; it does not use a graphics card. On GitHub's standard Windows test machine, which has no graphics card, live recording fell behind and Station stopped the recording. Run Station on a faster PC with more processor cores, and make a test recording of at least a few minutes before you rely on it for a meeting.
+**Station needs a fast PC.** It records 1080p at 30 frames per second on the processor only (no graphics-card encoder). Make a test recording of a few minutes before relying on it.
 
 [Tested installer and component source pins](https://townlight.github.io/reference/windows-1.13.0.1-source-pins.json). Configure the city portal and SMTP separately.
 

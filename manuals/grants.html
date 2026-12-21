@@ -15,7 +15,17 @@ header .brand{display:inline-flex;align-items:center;max-width:100%;flex-shrink:
 <nav aria-label="Main"><a href="../manuals/suite.html">Suite manual</a>
 <a href="../versions.html">Versions and Windows release</a>
 <a href="../terms.html">Terms and license</a></nav></header>
-<main id="main" class="reading wrap"><h2 id="windows-1.13.0.1-current-release">Windows 1.13.0.1 current
+<main id="main" class="reading wrap"><p><a id="civicgrants-user-manual"></a></p>
+<h1 id="townlight-grants-user-manual">Townlight Grants User Manual</h1>
+<p>Townlight Grants 0.3.0 is packaged with Windows beta 1.13.0.1. Staff
+can draft an opportunity, assign it to a named staff member, review it
+against an adopted Budget revision, a signed Contract and a Records
+request, then record the award, complete its reporting and download a
+verified closeout archive. The standalone API provides advisory staff
+working notes and retains its original routes and settings. See the <a
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">GitHub
+release</a>.</p>
+<h2 id="windows-1.13.0.1-current-release">Windows 1.13.0.1 current
 release</h2>
 <p>Townlight for Windows 1.13.0.1 is the current signed public beta. See
 the <a
@@ -35,16 +45,6 @@ installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and
 1.12.0.1 passed, and uninstall kept every city data file unchanged.
 These tests use synthetic data and a test portal, not real city
 data.</p>
-<p><a id="civicgrants-user-manual"></a></p>
-<h1 id="townlight-grants-user-manual">Townlight Grants User Manual</h1>
-<p>Townlight Grants 0.3.0 is packaged with Windows beta 1.13.0.1. Staff
-can draft an opportunity, assign it to a named staff member, review it
-against an adopted Budget revision, a signed Contract and a Records
-request, then record the award, complete its reporting and download a
-verified closeout archive. The standalone API provides advisory
-workpapers and retains its original routes and settings. See the <a
-href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">GitHub
-release</a>.</p>
 <h2 id="for-non-technical-users">For Non-Technical Users</h2>
 <p>Townlight Grants helps city staff keep grant opportunities,
 eligibility notes, application outlines, reporting dates, staff review
@@ -91,7 +91,7 @@ routes. Staff routes require:</p>
 </ul>
 <p>Run:</p>
 <div class="sourceCode" id="cb1"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="st">&quot;townlight-core @ git+https://github.com/townlight/core.git@c1e2bbc9d27ca725f900e447ac6ac61ac5776135&quot;</span></span>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="st">&quot;townlight-core @ git+https://github.com/townlight/core.git@v1.3.0.dev4&quot;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-e</span> <span class="st">&quot;.[dev]&quot;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest <span class="at">-q</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/verify-release.sh</span></code></pre></div>
@@ -105,6 +105,6 @@ alt="Architecture — diagram 1" />
 depend on Townlight Grants. Townlight Grants v0.3.0 uses deterministic
 sample data plus optional staff-gated persistence, review-required
 context packets for CivicRecords/grant-file references, staff review
-queue records, and adversarial local mocks for integration-depth
-validation.</p>
+queue records, and local integration checks that reject spoofed or
+out-of-scope requests.</p>
 </main><aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> Townlight for Windows 1.13.0.1. <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Download signed Windows 1.13.0.1 MSI</a> · <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Release catalog</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/SHA256SUMS-Windows-1.13.0.1.txt">SHA-256 checksums</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Acceptance and limits</a>.</p></aside><footer>Townlight · Code: Apache-2.0 · Documents: CC BY 4.0 · Acceptance evidence applies only to its identified artifacts.<span><a href="../brand/">Brand package</a></span><span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support and feedback</a></span></footer></body></html>

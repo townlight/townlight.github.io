@@ -15,7 +15,10 @@ header .brand{display:inline-flex;align-items:center;max-width:100%;flex-shrink:
 <nav aria-label="Main"><a href="../manuals/suite.html">Suite manual</a>
 <a href="../versions.html">Versions and Windows release</a>
 <a href="../terms.html">Terms and license</a></nav></header>
-<main id="main" class="reading wrap"><h2 id="windows-1.13.0.1-current-release">Windows 1.13.0.1 current
+<main id="main" class="reading wrap"><p><a id="townlight_contracts-user-manual"></a></p>
+<h1 id="townlight-contracts-user-manual">Townlight Contracts User
+Manual</h1>
+<h2 id="windows-1.13.0.1-current-release">Windows 1.13.0.1 current
 release</h2>
 <p>Townlight for Windows 1.13.0.1 is the current signed public beta. See
 the <a
@@ -52,9 +55,6 @@ href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9
 and downloads</a> · <a
 href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.1.1/ACCEPTANCE-Windows-1.9.1.1.md">Acceptance
 and limits</a>.</p>
-<p><a id="townlight_contracts-user-manual"></a></p>
-<h1 id="townlight-contracts-user-manual">Townlight Contracts User
-Manual</h1>
 <h2 id="shared-meeting-imports-windows-1.8.1.1">Shared meeting imports ·
 Windows 1.8.1.1</h2>
 <p>Windows 1.8.1.1 added shared meeting imports for 31 source families,
@@ -145,9 +145,8 @@ require no schema rename.</p>
 class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span>;</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">SCHEMA</span> civiccontracts <span class="kw">RENAME</span> <span class="kw">TO</span> townlight_contracts;</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span>;</span></code></pre></div>
-<h2
-id="standalone-staff-api-authentication-unreleased-source-correction">Standalone
-staff API authentication — unreleased source correction</h2>
+<h2 id="standalone-staff-api-authentication">Standalone staff API
+authentication</h2>
 <p>The standalone <code>/api/v1/townlight_contracts/</code> endpoints
 require <code>X-Townlight-Contracts-Role: staff</code> and
 <code>X-Townlight-Contracts-Staff-Key: &lt;configured secret&gt;</code>.
@@ -158,7 +157,5 @@ return 403. Health and the deterministic sample page remain public. This
 reuses Core’s staff-key contract and is not individual staff-account
 administration.</p>
 <p>The installed Windows suite uses its existing named staff sessions
-and role checks through <code>municipal_staff.py</code>, rather than
-this standalone API. This source correction is not present in the
-unchanged Windows 1.8.1.1 MSI.</p>
+and role checks, rather than this standalone API.</p>
 </main><aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> Townlight for Windows 1.13.0.1. <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Download signed Windows 1.13.0.1 MSI</a> · <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Release catalog</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/SHA256SUMS-Windows-1.13.0.1.txt">SHA-256 checksums</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Acceptance and limits</a>.</p></aside><footer>Townlight · Code: Apache-2.0 · Documents: CC BY 4.0 · Acceptance evidence applies only to its identified artifacts.<span><a href="../brand/">Brand package</a></span><span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support and feedback</a></span></footer></body></html>

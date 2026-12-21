@@ -23,6 +23,9 @@ href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.1
 notes</a> and <a
 href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">acceptance
 record</a>.</p>
+<p>Station needs a fast PC: it records 1080p at 30 frames per second on
+the processor only (no graphics-card encoder). Make a test recording of
+a few minutes before relying on it.</p>
 <p>This module is released as part of the Townlight Windows suite. For
 the current release, see <a
 href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Townlight
@@ -268,7 +271,7 @@ included with the same documentation companion.</p>
 <td>Townlight Beta 1</td>
 </tr>
 <tr>
-<td>Intended installer</td>
+<td>Installer</td>
 <td>1.13.0.1</td>
 </tr>
 <tr>
@@ -326,9 +329,10 @@ acceptance summary</a> for the tested setup.</li>
 <li>Launch Townlight under the intended Windows account and choose
 storage folders. On the setup screen, choose the full bundled profile
 labeled <strong>Townlight Inspections candidate</strong>; it includes
-Records, Meetings, Code, Access, Notice, Zoning, Planning, Permitting,
-Inspections, Boards &amp; Commissions, Contracts, Procurement, Data,
-Budget, and Grants.</li>
+all 22 modules: Core, Records, Meetings, Code, Access, Notice, Zoning,
+Planning, Permitting, Inspections, Boards &amp; Commissions, Contracts,
+Procurement, Data, Budget, Grants, 311, Communications, Parks,
+Utilities, Library and Elections.</li>
 <li>Enter the city profile, time zone and contacts. Create the first
 named local administrator, sign in and choose protected backup storage.
 <strong>Continue without local AI</strong> is valid for the
@@ -1051,8 +1055,8 @@ class="sourceCode json"><code class="sourceCode json"><span id="cb15-1"><a href=
 does not create a Townlight record or bypass its review/Records handoff.
 The exact optional adapter tool signatures are supplied in the <a
 href="https://townlight.github.io/reference/mcp.html">MCP source
-reference</a>. Station meeting capture does not become live speech
-recognition because this optional donor adapter exists.</p>
+reference</a>. This optional transcription adapter does not turn Station
+meeting capture into live speech recognition.</p>
 <h2 id="security-and-permissions">Security and permissions</h2>
 <p>Use your own named account and save before leaving a screen. A saved
 draft is durable; unsaved form text may not be. If a write has an
@@ -1095,7 +1099,7 @@ start</strong>, use <strong>Start</strong>, then <strong>Check</strong>,
 and reopen a known record. Do not repeat restore merely because services
 need to start. The prior accepted profile exercise verified
 request/marker recovery for its identified artifact. Repeat the required
-recovery proof for this changed signed candidate before calling it
+recovery proof for the signed Windows 1.13.0.1 MSI before calling it
 accepted.</p>
 <p>Keep Station’s dedicated database and media evidence together in its
 own backup. Core’s native-profile backup must not be assumed to include
@@ -1218,20 +1222,20 @@ uptime commitment, support response time, indemnity, data-processing
 agreement or paid service is created by these documents. A separate
 signed agreement, if any, governs services it actually provides.</p>
 <h3 id="software-license-and-rights">Software license and rights</h3>
-<p>Current Townlight-owned distributions identified in this candidate
-use <strong>Apache-2.0</strong> for code and <strong>CC BY 4.0</strong>
-for documents. The full license is supplied with this documentation and
-with the source companion. The license governs rights to run, copy,
-modify and convey the covered software; these operational terms do not
-add restrictions to those rights. Historical grants and dependency
-licenses retain their own terms. CivicCast remains a separate product
-and is not relicensed by this documentation work.</p>
+<p>Current Townlight-owned distributions identified in this release use
+<strong>Apache-2.0</strong> for code and <strong>CC BY 4.0</strong> for
+documents. The full license is supplied with this documentation and with
+the source companion. The license governs rights to run, copy, modify
+and convey the covered software; these operational terms do not add
+restrictions to those rights. Historical grants and dependency licenses
+retain their own terms. CivicCast remains a separate product and is not
+relicensed by this documentation work.</p>
 <p>When conveying covered software, retain applicable notices and
 provide the corresponding source and installation/build information
 required by the license. For a modified version supporting remote
 network interaction, retain the NOTICE and attribution information
 required by Apache-2.0. The companion archive identifies the source for
-this candidate; a link to a different public branch is not a substitute
+this release; a link to a different public branch is not a substitute
 for the matching source. Read the supplied license for the complete
 conditions. See the <a
 href="https://www.apache.org/licenses/LICENSE-2.0">Apache License
@@ -1755,9 +1759,9 @@ TypeScript compilation also apply.</p>
 dependencies:</p>
 <div class="sourceCode" id="cb20"><pre
 class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">PYTHONPATH</span> <span class="op">=</span> <span class="op">(</span><span class="fu">Resolve-Path</span> <span class="op">./</span>beta-1<span class="op">).</span><span class="fu">Path</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">STATION_TEST_PG_BIN</span> <span class="op">=</span> <span class="st">&#39;C:/test-tools/postgres/bin&#39;</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">STATION_TEST_MEDIA_RUNTIME</span> <span class="op">=</span> <span class="st">&#39;C:/test-tools/station-media-runtime&#39;</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>B <span class="op">./</span>beta-1<span class="op">/</span>tests<span class="op">/</span>accept_deliveries<span class="op">.</span><span class="fu">py</span> C<span class="op">:/</span>test-output<span class="op">/</span>station-deliveries-new</span></code></pre></div>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">STATION_TEST_PG_BIN</span> <span class="op">=</span> <span class="st">&#39;&lt;postgres-bin&gt;&#39;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">STATION_TEST_MEDIA_RUNTIME</span> <span class="op">=</span> <span class="st">&#39;&lt;station-media-runtime&gt;&#39;</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>B <span class="op">./</span>beta-1<span class="op">/</span>tests<span class="op">/</span>accept_deliveries<span class="op">.</span><span class="fu">py</span> <span class="op">&lt;</span>new-output-dir<span class="op">&gt;</span></span></code></pre></div>
 <p>Use a <strong>new</strong> output directory; the script starts/stops
 only its owned disposable cluster and children. See the task’s retained
 acceptance receipts for actual results. This evidence establishes the

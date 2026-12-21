@@ -26,7 +26,9 @@ id="toc-cited-policy-replies-on-the-original-311-request">Cited policy
 replies on the original 311 request</a></li>
 <li><a href="#data-and-recovery" id="toc-data-and-recovery">Data and
 recovery</a></li>
-<li><a href="#verification" id="toc-verification">Verification</a></li>
+<li><a href="#windows-1.13.0.1-current-release"
+id="toc-windows-1.13.0.1-current-release">Windows 1.13.0.1 current
+release</a></li>
 <li><a href="#historical-standalone-helper-setup"
 id="toc-historical-standalone-helper-setup">Historical standalone helper
 setup</a></li>
@@ -39,7 +41,7 @@ setup</a></li>
 Manual</h1>
 <p>Townlight Utilities 0.2.0 is included in Townlight for Windows
 1.13.0.1. The resident tracker and matching email carry the public reply
-and citation. Staff workpaper notes stay private.</p>
+and citation. Staff working notes stay private.</p>
 <p><a
 href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Signed
 Windows beta 1.13.0.1</a> · <a
@@ -69,7 +71,7 @@ replies on the original 311 request</h2>
 version.</li>
 <li>As the assigned clerk, open the original 311 request and select the
 applicable approved policy version.</li>
-<li>Write the resident reply and save any private workpaper notes in
+<li>Write the resident reply and save any private staff working notes in
 their own field.</li>
 <li>Review the citation and confirm approval. Check the original tracker
 for the cited reply and the corresponding notification.</li>
@@ -86,7 +88,14 @@ authoritative data root. Follow the Suite backup instructions to
 preserve the full Data and configuration with writers stopped. After
 recovery, reopen the original IDs and compare the saved revisions and
 receipts.</p>
-<h2 id="verification">Verification</h2>
+<h2 id="windows-1.13.0.1-current-release">Windows 1.13.0.1 current
+release</h2>
+<p>Townlight for Windows 1.13.0.1 is the current signed public beta. See
+the <a
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">release
+notes</a> and <a
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">acceptance
+record</a>.</p>
 <p>Townlight for Windows 1.13.0.1 was tested on the exact signed
 installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and
 1.12.0.1 passed, and uninstall kept every city data file unchanged.
@@ -127,13 +136,14 @@ still does not write to billing systems, process payments, approve
 arrangements, dispatch crews, or write back to Townlight 311.</p>
 <h2 id="architecture">Architecture</h2>
 <figure>
-<img src="https://raw.githubusercontent.com/townlight/utility/HEAD/docs/architecture-civicutility.svg"
+<img
+src="https://raw.githubusercontent.com/townlight/utility/HEAD/docs/architecture-civicutility.svg"
 alt="Townlight Utilities architecture" />
 <figcaption aria-hidden="true">Townlight Utilities
 architecture</figcaption>
 </figure>
 <p>Townlight Utilities is a module on top of Townlight Core. v0.1.1 is
-deterministic and local with optional workpaper persistence: no live
+deterministic and local with optional staff-note persistence: no live
 billing connector, live LLM call, account write, payment processing, or
 Townlight 311 write-back is shipped.</p>
 </article></main>
