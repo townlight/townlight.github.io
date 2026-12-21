@@ -175,19 +175,24 @@ def release_notice(slug, summary):
     component_identity = f'<p class="component-version">Townlight for Windows {VERSION} is the current signed public beta.</p>' if slug == "home" else ""
     edition_label = ""
     if slug != "home":
-        distribution, component_version = COMPONENT_VERSIONS[slug]
+        _distribution, component_version = COMPONENT_VERSIONS[slug]
         edition_label = " · Townlight Beta 1" if slug in {"code", "meetings", "planning", "permitting", "inspections"} else ""
-        component_identity = (
-            f'<p class="component-version">Townlight {escape(PRODUCTS[slug]["name"])} '
-            f'v{escape(component_version)} is packaged with Windows beta {VERSION}; '
-            f'distribution <code>{escape(distribution)}</code>.</p>'
-        )
+        if "dev" in component_version:
+            component_identity = (
+                f'<p class="component-version">Townlight {escape(PRODUCTS[slug]["name"])} '
+                f'is packaged with Windows beta {VERSION}.</p>'
+            )
+        else:
+            component_identity = (
+                f'<p class="component-version">Townlight {escape(PRODUCTS[slug]["name"])} '
+                f'v{escape(component_version)} is packaged with Windows beta {VERSION}.</p>'
+            )
     if slug == "data":
         component_identity += '<p class="component-version">No live CKAN publication.</p>'
     if slug == "budget":
         component_identity = (
             (f'<p class="component-version">Townlight Budget v0.2.0 is packaged with Windows beta {VERSION}. '
-            '<a href="https://github.com/townlight/budget/blob/main/docs/release-recovery-status.md">Release recovery status</a>. '
+            '<a href="https://github.com/townlight/budget/blob/main/docs/release-recovery-status.md">Release status</a>. '
             'This package statement does not imply production readiness.</p>')
         )
     if slug == "home":
@@ -202,10 +207,10 @@ def release_notice(slug, summary):
         )
     else:
         section_intro = (
-            f"Townlight for Windows {VERSION} moves the suite to Townlight Core 1.3.0.dev4, which adds SharePoint and Microsoft 365 "
-            "mail source types and a catalog import that does not depend on database collation. It ships Townlight Records 1.8.3, "
-            "Townlight Meetings 1.0.9 and Townlight Code 1.0.11. All other modules are re-pinned to Core 1.3.0.dev4 with no "
-            "version change. The Utilities, Library and Elections workflows are the same as in 1.12.0.1. "
+            f"Townlight for Windows {VERSION} is the current signed public beta. It ships Townlight Records 1.8.3, "
+            "Townlight Meetings 1.0.9 and Townlight Code 1.0.11; the other modules are re-pinned to Core 1.3.0.dev4 with no "
+            "version change. The Utilities, Library and Elections workflows are the same as in 1.12.0.1. See the release "
+            "catalog for what changed. "
             f"Townlight for Windows {VERSION} was tested on the exact signed installer: a fresh installation and upgrades from "
             "1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic "
             "data and a test portal, not real city data."
@@ -282,7 +287,7 @@ def product_page(slug):
     <div class="landing-wrap landing-split">
       <div>
         <div class="eyebrow">Evaluate locally</div>
-        <h2 id="getting-started">Start with one real workflow.</h2>
+        <h2 id="getting-started">Start with one synthetic workflow.</h2>
         <p>{escape(p['setup'])}</p>
         {links([("Operating guide", guide), ("Release and checksums", RELEASE)])}
       </div>
@@ -440,7 +445,7 @@ def home_page():
       <div class="landing-panel">
         <h3>Release identity and evidence</h3>
         <p>Windows {VERSION} is the current public beta. See the release, checksums and acceptance record for current scope and limits.</p>
-        {links([("Windows x64 MSI", MSI), ("Release and source catalog", RELEASE), ("SHA-256 checksums", CHECKSUMS), ("Acceptance and limits", ACCEPTANCE), ("Suite API", "/api/suite.html")])}
+        {links([("Windows x64 MSI", MSI), ("Release and source catalog", RELEASE), ("SHA-256 checksums", CHECKSUMS), ("Acceptance and limits", ACCEPTANCE)])}
       </div>
     </div>
   </section>

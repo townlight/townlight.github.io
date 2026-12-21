@@ -77,15 +77,11 @@ SQLAlchemy-backed CKAN package draft and publication-plan records. Set
 before exposing persisted retrieval. Leave the database variable unset
 for deterministic stateless operation.</p>
 <h3 id="architecture">Architecture</h3>
-<pre class="mermaid"><code>flowchart LR
-  A[Source schema export] --&gt; B[CivicData normalization]
-  B --&gt; C[Data dictionary draft]
-  B --&gt; D[PII/exemption preflight]
-  C --&gt; E[CKAN package metadata draft]
-  D --&gt; E
-  E --&gt; F[Staff approval]
-  F --&gt; G[Future CKAN handoff]
-  B --&gt; H[Archive bundle checklist]</code></pre>
+<figure>
+<img src="../assets/diagrams/owner/data-1.svg"
+alt="Architecture — diagram 1" />
+<figcaption aria-hidden="true">Architecture — diagram 1</figcaption>
+</figure>
 <h3 id="endpoints">Endpoints</h3>
 <p>The public endpoints are listed in <code>README.md</code>. All v0.2.0
 endpoints are deterministic and local. They do not perform live

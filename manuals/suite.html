@@ -330,14 +330,9 @@ Settings → Modules → Townlight Station → Set up meeting recording.
 Configure vision explicitly only if automatic photo drafting is
 selected.</li>
 </ol>
-<p><strong>Station needs a fast PC.</strong> Station records meetings at
-1080p and 30 frames per second, and it encodes the video on the
-processor; it does not use a graphics card. On GitHub’s standard Windows
-test machine, which has no graphics card, live recording fell behind
-within about 30 seconds in 3 of 4 runs, and Station stopped the
-recording. Run Station on a faster PC with more processor cores, and
-make a test recording of at least a few minutes before you rely on it
-for a meeting.</p>
+<p><strong>Station needs a fast PC:</strong> it records 1080p at 30
+frames per second on the processor only (no graphics-card encoder). Make
+a test recording of a few minutes before relying on it.</p>
 <h3 id="existing-installation">Existing installation</h3>
 <p><strong>Evaluating an upgrade.</strong> For an existing city, make
 and verify a backup before testing an upgrade. Townlight for Windows
@@ -931,6 +926,8 @@ href="https://github.com/townlight/townlight/releases/download/townlight-windows
 and limits</a>.</p>
 <h3 id="historical-shared-meeting-imports-windows-1.8.1.1">Historical
 shared meeting imports · Windows 1.8.1.1</h3>
+<p>Shared meeting imports were introduced in 1.8.1.1 and remain
+available in 1.13.0.1; earlier test scope is version-specific.</p>
 <p>Windows 1.8.1.1 added shared meeting imports for 31 source families,
 with 34 supported source/format pairs. Installed Windows Sandbox checks
 exercised preview, save and durable readback using public captures and
@@ -1414,13 +1411,12 @@ afterward. A Suite backup includes a coherent Station backup when
 paired; it does not copy the running Station database or its secrets.
 Suite restore preserves that live private directory and applies the
 included Station backup separately.</p>
-<pre class="mermaid"><code>flowchart LR
-    Staff[Existing Townlight staff authority] --&gt; Operator[Station operator]
-    Camera[Camera and microphone or UDP feed] --&gt; Recorder[Per-user background recorder]
-    Operator --&gt; Recorder
-    Recorder --&gt; Private[Private Station database and recording]
-    Private --&gt;|Explicit hash-verified attachment| Records[Records managed copy]
-    Records --&gt; Review[Separate review and release decision]</code></pre>
+<figure>
+<img src="../assets/diagrams/owner/suite-1.svg"
+alt="Administrator and recovery — diagram 1" />
+<figcaption aria-hidden="true">Administrator and recovery — diagram
+1</figcaption>
+</figure>
 <h2 id="station-live-and-recorded-delivery">Station live and recorded
 delivery</h2>
 <p>Station now offers two explicit delivery paths. During a live

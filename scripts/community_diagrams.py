@@ -44,8 +44,14 @@ def _render(
     stem: str,
     cli: str,
     browser: str | None,
+    formats: tuple[str, ...] = ("svg", "png"),
 ) -> tuple[Path, Path]:
-    for out in (svg, png):
+    if not cli:
+        raise RuntimeError(
+            "Mermaid CLI is required; install mmdc or pass --mermaid-cli"
+        )
+    outputs = [path for path, fmt in ((svg, "svg"), (png, "png")) if fmt in formats]
+    for out in outputs:
         try:
             out.unlink()
         except FileNotFoundError:
@@ -71,7 +77,7 @@ def _render(
         _write(browser_path, json.dumps({"executablePath": browser}))
 
     base = [shutil.which("node") or "node", cli] if cli.endswith(".js") else [cli]
-    for out in (svg, png):
+    for out in outputs:
         args = base + [
             "-i", str(mmd),
             "-o", str(out),
@@ -181,3 +187,158 @@ def prepare_diagrams(
     if ordinal == 0:
         return markdown, markdown, []
     return "".join(html_out), "".join(word_out), generated
+
+
+def _sanitize_mermaid(source: str) -> str:
+    """Rewrite spaced node ids as underscore ids so older diagram sources render."""
+    collect = re.compile(
+        r"(?<![\w\"'])([A-Za-z][A-Za-z0-9]*(?:[ \t]+[A-Za-z][A-Za-z0-9]*)+)(?=[ \t]*(?:\[|\(|\{))"
+    )
+    keywords = {"subgraph", "direction", "style", "class", "click", "linkstyle", "classdef"}
+    ids: list[str] = []
+    for match in collect.finditer(source):
+        ident = match.group(1)
+        if ident.split()[0].lower() in keywords:
+            continue
+        if ident not in ids:
+            ids.append(ident)
+    if not ids:
+        return source
+    ids.sort(key=len, reverse=True)
+    pattern = re.compile(
+        r"(?<![\w\"'])(?:" + "|".join(re.escape(ident) for ident in ids) + r")(?![\w\"'])"
+    )
+
+    def copy_bracket(line: str, start: int) -> int:
+        closing = {"[": "]", "(": ")", "{": "}"}
+        opener = line[start]
+        depth = 0
+        i = start
+        while i < len(line):
+            ch = line[i]
+            if ch == '"':
+                end = line.find('"', i + 1)
+                i = len(line) if end == -1 else end + 1
+                continue
+            if ch in closing:
+                depth += 1
+            elif ch in closing.values():
+                depth -= 1
+                if depth == 0:
+                    return i + 1
+            i += 1
+        return len(line)
+
+    out_lines: list[str] = []
+    for line in source.splitlines(keepends=True):
+        res: list[str] = []
+        i = 0
+        while i < len(line):
+            ch = line[i]
+            if ch == '"':
+                end = line.find('"', i + 1)
+                if end == -1:
+                    res.append(line[i:])
+                    break
+                res.append(line[i:end + 1])
+                i = end + 1
+                continue
+            if ch in "[({":
+                end = copy_bracket(line, i)
+                res.append(line[i:end])
+                i = end
+                continue
+            match = pattern.match(line, i)
+            if match:
+                res.append(match.group(0).replace(" ", "_").replace("\t", "_"))
+                i = match.end()
+                continue
+            res.append(ch)
+            i += 1
+        out_lines.append("".join(res))
+    return "".join(out_lines)
+
+
+_HTML_FENCE_START = re.compile(
+    r"^\s*(?:flowchart|graph|sequenceDiagram|classDiagram|stateDiagram|erDiagram)\b"
+)
+
+
+def prepare_html_diagrams(
+    markdown: str,
+    slug: str,
+    assets: Path,
+    temporary: Path,
+    cli: str,
+    browser: str | None,
+    link_prefix: str,
+) -> tuple[str, list[Path]]:
+    """Replace Mermaid fences (labeled or plain flowchart blocks) with SVG images."""
+    lines = markdown.splitlines(keepends=True)
+    out: list[str] = []
+    generated: list[Path] = []
+    heading = ""
+    ordinal = 0
+    in_other_fence = False
+    i = 0
+
+    while i < len(lines):
+        line = lines[i]
+        noeol = line.rstrip("\r\n")
+        eol = "\r\n" if line.endswith("\r\n") else "\n" if line.endswith("\n") else ""
+
+        if in_other_fence:
+            out.append(line)
+            if _CLOSING.match(noeol):
+                in_other_fence = False
+            i += 1
+            continue
+
+        match = _HEADING.match(noeol)
+        if match:
+            heading = match.group(2).strip()
+
+        labeled = bool(_MERMAID.match(noeol))
+        plain_mermaid = (
+            not labeled
+            and bool(_FENCE.match(noeol))
+            and i + 1 < len(lines)
+            and bool(_HTML_FENCE_START.match(lines[i + 1].rstrip("\r\n")))
+        )
+        if labeled or plain_mermaid:
+            j = i + 1
+            block: list[str] = []
+            while j < len(lines) and not _CLOSING.match(lines[j].rstrip("\r\n")):
+                block.append(lines[j])
+                j += 1
+            if j >= len(lines):
+                out.extend(lines[i:])
+                break
+
+            ordinal += 1
+            stem = f"{slug}-{ordinal}"
+            assets.mkdir(parents=True, exist_ok=True)
+            mmd = temporary / f"{stem}.mmd"
+            block_text = "".join(block)
+            if block and re.match(r"^\s*(?:flowchart|graph)\b", block[0]):
+                block_text = _sanitize_mermaid(block_text)
+            _write(mmd, block_text)
+            svg_path = assets / f"{stem}.svg"
+            png_path = assets / f"{stem}.png"
+            _render(mmd, svg_path, png_path, temporary, stem, cli, browser, formats=("svg",))
+            generated.append(svg_path)
+
+            caption = _escape_alt(_caption(heading, ordinal))
+            out.append(f"![{caption}]({link_prefix}/{stem}.svg){eol}")
+            i = j + 1
+            continue
+
+        if _FENCE.match(noeol):
+            in_other_fence = True
+
+        out.append(line)
+        i += 1
+
+    if ordinal == 0:
+        return markdown, []
+    return "".join(out), generated

@@ -246,12 +246,11 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest <span class="at">-q</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/verify-release.sh</span></code></pre></div>
 <h2 id="architecture">Architecture</h2>
-<pre><code>flowchart LR
-  Staff[&quot;Clerk / communications / purchasing staff&quot;] --&gt; Townlight Notice[&quot;Townlight Notice&quot;]
-  Townlight Notice --&gt; Townlight Core[&quot;Townlight Core 1.3.0.dev4&quot;]
-  Townlight Notice -. future handoff .-&gt; Townlight Meetings[&quot;Townlight Meetings v0.1.0&quot;]
-  Townlight Notice -. future handoff .-&gt; CivicProcure[&quot;CivicProcure v0.1.1&quot;]
-  Townlight Notice --&gt; Export[&quot;Notice and records export checklist&quot;]</code></pre>
+<figure>
+<img src="../assets/diagrams/owner/notice-1.svg"
+alt="Architecture — diagram 1" />
+<figcaption aria-hidden="true">Architecture — diagram 1</figcaption>
+</figure>
 <p>Townlight Notice depends on Townlight Core. Townlight Core does not
 depend on Townlight Notice. Townlight Notice v0.3.0 uses the shared
 Townlight Core notice deadline helper plus deterministic sample notice

@@ -284,23 +284,12 @@ verified file exports. Back up the complete profile through System
 Health. The service diagram and configuration below describe the
 standalone FastAPI package; they do not describe the native Windows
 screens or their authentication.</p>
-<pre><code>flowchart TB
-  Resident[&quot;Resident&lt;br/&gt;(browser)&quot;] --&gt;|&quot;public, read-only&quot;| Pub[&quot;/townlight_access&quot;]
-  Staff[&quot;City staff&lt;br/&gt;(browser)&quot;] --&gt;|&quot;WebView2 UI&quot;| StaffUI[&quot;/townlight_access/staff&quot;]
-
-  subgraph Sup[&quot;Tauri supervisor — local machine only&quot;]
-    CA[&quot;Townlight Access&lt;br/&gt;(FastAPI)&quot;]
-    Peers[&quot;Peer modules&lt;br/&gt;Townlight Meetings · Townlight Code · Townlight Notice · …&quot;]
-    PG[(&quot;Bundled PostgreSQL&lt;br/&gt;127.0.0.1:15432&quot;)]
-  end
-
-  Pub --&gt; CA
-  StaffUI --&gt; CA
-  CA --&gt;|&quot;DATABASE_URL → townlight_access schema&quot;| PG
-  Peers --&gt; PG
-  CA --&gt;|&quot;depends on&quot;| Core[&quot;Townlight Core 1.3.0.dev4&quot;]
-  CA -. &quot;records-export hand-off&quot; .-&gt; Records[&quot;Townlight Records&quot;]
-  Sup -. &quot;wholesale backup of Data/ (incl. Data/postgres)&quot; .-&gt; Backup[(&quot;Backup folder&quot;)]</code></pre>
+<figure>
+<img src="../assets/diagrams/owner/access-1.svg"
+alt="Deployment architecture — diagram 1" />
+<figcaption aria-hidden="true">Deployment architecture — diagram
+1</figcaption>
+</figure>
 <h3 id="request-trust-model">Request &amp; trust model</h3>
 <p>There are two surfaces with deliberately different trust levels:</p>
 <ul>
@@ -313,23 +302,12 @@ required.</strong></li>
 <code>POST .../reviews/{id}/records-export</code>): persistent. Every
 write requires the <strong>trusted-write token</strong>.</li>
 </ul>
-<pre><code>sequenceDiagram
-  participant R as Resident (public)
-  participant S as City staff
-  participant CA as Townlight Access
-  participant DB as PostgreSQL (townlight_access schema)
-
-  R-&gt;&gt;CA: POST /analyze (no token)
-  CA--&gt;&gt;R: findings + fixes (nothing saved)
-
-  S-&gt;&gt;CA: POST /review + X-Townlight-Access-Write-Token
-  Note over CA: constant-time token check&lt;br/&gt;403 if invalid · 503 if unconfigured
-  CA-&gt;&gt;DB: insert review + audit row (one transaction)
-  CA--&gt;&gt;S: saved review_id + findings
-
-  S-&gt;&gt;CA: POST /reviews/{id}/records-export + token
-  CA-&gt;&gt;DB: write audit_events row
-  CA--&gt;&gt;S: records-ready export</code></pre>
+<figure>
+<img src="../assets/diagrams/owner/access-2.svg"
+alt="Request &amp; trust model — diagram 2" />
+<figcaption aria-hidden="true">Request &amp; trust model — diagram
+2</figcaption>
+</figure>
 <h3 id="persistence-configuration">Persistence &amp; configuration</h3>
 <p>Townlight Access resolves its review store in this order:</p>
 <ol type="1">
@@ -383,29 +361,11 @@ database with an explicit URL.</p>
 non-destructive (<code>CREATE SCHEMA IF NOT EXISTS</code> +
 <code>metadata.create_all</code>); the applied migration id is
 <code>townlight_access-windows-local-state-v1</code>.</p>
-<pre><code>erDiagram
-  accessibility_review_records {
-    string   review_id PK
-    string   title
-    text     body
-    bool     has_alt_text
-    string   language
-    string   status
-    json     findings
-    text     disclaimer
-    datetime created_at
-  }
-  audit_events {
-    string   event_id PK
-    string   action
-    string   subject_id &quot;soft ref → review_id&quot;
-    string   actor
-    datetime created_at
-  }
-  schema_migrations {
-    string   schema_version PK
-    datetime applied_at
-  }</code></pre>
+<figure>
+<img src="../assets/diagrams/owner/access-3.svg"
+alt="Data model — diagram 3" />
+<figcaption aria-hidden="true">Data model — diagram 3</figcaption>
+</figure>
 <h3 id="http-api">HTTP API</h3>
 <table>
 <colgroup>

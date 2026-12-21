@@ -179,7 +179,7 @@
                     "value": {
                       "detail": {
                         "code": "UPDATE_USER_INVALID_PASSWORD",
-                        "reason": "Password should beat least 3 characters"
+                        "reason": "Password should be least 3 characters"
                       }
                     }
                   }
@@ -327,7 +327,7 @@
                     "value": {
                       "detail": {
                         "code": "UPDATE_USER_INVALID_PASSWORD",
-                        "reason": "Password should beat least 3 characters"
+                        "reason": "Password should be least 3 characters"
                       }
                     }
                   }
@@ -14988,7 +14988,7 @@
           "mode"
         ],
         "title": "PortalModeResponse",
-        "description": "T5D — schema for ``GET /config/portal-mode``.\n\nExposed to the frontend on boot so it can branch routing without a\nuser-identity lookup. The payload is intentionally the single field\nbelow — no staff config, no user state, no schema version."
+        "description": "Schema for ``GET /config/portal-mode``.\n\nExposed to the frontend on boot so it can branch routing without a\nuser-identity lookup. The payload is intentionally the single field\nbelow — no staff config, no user state, no schema version."
       },
       "PrepareArtifact": {
         "properties": {

@@ -563,8 +563,8 @@ def patch_word_sections(document: str, rels: str, canonical: str) -> tuple[str, 
     return out, rels
 
 
-def sync_html(source, target, shell, title, owner_repo):
-    import subprocess, re, html
+def sync_html(source, target, shell, title, owner_repo, slug=None, mermaid_cli=None, mermaid_browser=None):
+    import subprocess, re, html, sys, tempfile
     from pathlib import Path
 
     source_p = Path(source)
@@ -572,6 +572,22 @@ def sync_html(source, target, shell, title, owner_repo):
     shell_p = Path(shell)
 
     md = source_p.read_text(encoding='utf-8')
+
+    scripts_dir = str(Path(__file__).resolve().parent)
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from community_diagrams import prepare_html_diagrams
+
+    with tempfile.TemporaryDirectory(prefix="tl-owner-diagrams-") as temporary_name:
+        md, _diagram_files = prepare_html_diagrams(
+            md,
+            slug or source_p.parent.name,
+            ROOT / "assets/diagrams/owner",
+            Path(temporary_name),
+            mermaid_cli or "",
+            mermaid_browser,
+            "../assets/diagrams/owner",
+        )
 
     body = subprocess.check_output(
         ["pandoc", "--from=markdown+raw_html", "--to=html5"],
@@ -592,6 +608,8 @@ def sync_html(source, target, shell, title, owner_repo):
 
     def map_url(mo):
         attr, q, url = mo.group(1), mo.group(2), mo.group(3)
+        if url.startswith('../assets/diagrams/'):
+            return mo.group(0)
         if not url or url.startswith('#') or re.match(
             r'^[a-zA-Z][a-zA-Z0-9+.-]*:', url
         ) or url.startswith('//'):
@@ -650,6 +668,10 @@ def main():
     parser.add_argument("--owner-root", required=True, help="Parent directory of owner repo snapshots")
     parser.add_argument("--only", nargs="*", help="Optional subset of slugs")
     parser.add_argument("--html-only", action="store_true")
+    parser.add_argument("--mermaid-cli", default=shutil.which("mmdc"),
+                        help="Mermaid CLI executable or .js path (default: mmdc on PATH)")
+    parser.add_argument("--mermaid-browser", default=None,
+                        help="Optional browser executable for Mermaid CLI")
     args = parser.parse_args()
 
     mapping = {
@@ -703,7 +725,8 @@ def main():
         html_title = f"Townlight {product} Manual{title_suffix}"
         html_target = manuals_dir / f"{slug}.html"
         sync_html(canonical, html_target, html_target if html_target.exists() else shell,
-                  html_title, owner_repo)
+                  html_title, owner_repo, slug=slug, mermaid_cli=args.mermaid_cli,
+                  mermaid_browser=args.mermaid_browser)
         print(html_target)
 
         if index < 12 and not args.html_only:

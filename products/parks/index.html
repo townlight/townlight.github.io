@@ -289,7 +289,8 @@
   <main id="main" class="wrap">
     <section class="notice" aria-labelledby="release-status">
       <h2 id="release-status">Release status</h2>
-      <p><a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Download the signed Windows 1.13.0.1 installer</a> · <a href="/manuals/parks.html">Parks manual</a> · <a href="/manuals/windows-community-modules-candidate.html">311, Communications, and Parks operator guide</a>.</p>
+      <p><a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Download the signed Windows 1.13.0.1 installer</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Acceptance and limits</a> · <a href="/manuals/parks.html">Parks manual</a> · <a href="/manuals/windows-community-modules-candidate.html">311, Communications, and Parks operator guide</a>.</p>
+      <p>Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.</p>
     </section>
 
     <section aria-labelledby="features">
@@ -301,7 +302,7 @@
           <ul>
             <li>Public facility and program catalogue, availability, booking and registration forms.</li>
             <li>Facility reservations with recurrence, setup/cleanup buffers, closures/blackouts, rescheduling and cancellation.</li>
-            <li>Resource and session rows are locked in the same transaction as overlap checks and occupancy writes.</li>
+            <li>Overlap checks and occupancy writes are saved together, so concurrent bookings cannot double-book a resource.</li>
             <li>Recurrences are all-or-nothing and lock in stable order.</li>
           </ul>
         </article>
@@ -360,7 +361,7 @@
         <div>
           <h3>Roles and access</h3>
           <p>Existing roles remain <code>local-admin</code>, <code>city-staff</code>, and <code>clerk</code>. Records archive permission is separate. Parks reuses the shared command/session proof and allocation-receipt approach used by 311 and Communications.</p>
-          <p>A standalone <code>main.py</code> is retained as a foundation/demo entry point. It is not the full Suite authentication path, not a normal installer, and not the ordinary city-staff deployment route. Ordinary city staff should use the signed Windows suite installer.</p>
+          <p>Ordinary city staff use the signed Windows suite installer.</p>
         </div>
 
         <div>
@@ -372,7 +373,6 @@
         <div>
           <h3>Configuration</h3>
           <p>Target Windows, Python <code>&gt;=3.11</code>. Package <code>townlight-parks==0.2.0</code>; import <code>townlight_parks</code>; Core target <code>townlight-core==1.3.0.dev4</code>.</p>
-          <p>For development, install Core from the pinned <code>townlight/core</code> git commit <code>c1e2bbc9d27ca725f900e447ac6ac61ac5776135</code>. The Core package requirement is not a promise of PyPI availability.</p>
           <p>Database schema: <code>townlight_parks</code>. Production bootstrap is <code>False</code>; tables are created only through explicit programmatic migrations (<code>migrations.upgrade(engine)</code>, then <code>migrations.assert_ready(engine)</code> via the package migrations module). </p>
           <p>Configure database credentials and hosted payment secrets outside source control. Do not place secrets or card details in configuration files, logs, or the repository.</p>
         </div>
