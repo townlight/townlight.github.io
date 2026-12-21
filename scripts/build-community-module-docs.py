@@ -22,17 +22,17 @@ EXPORTER = ROOT / "scripts/export-owner-manuals.py"
 
 ENTRIES = (
     (Path("311/USER-MANUAL.md"), "311", "Townlight-311-Manual-Beta-1",
-     "Townlight 311 Manual Beta 1", "Windows 1.12.0.1", "Windows 1.12.0.1"),
+     "Townlight 311 Manual Beta 1", "Windows 1.13.0.1", "Windows 1.13.0.1"),
     (Path("comms/USER-MANUAL.md"), "communications", "Townlight-Communications-Manual-Beta-1",
-     "Townlight Communications Manual Beta 1", "Windows 1.12.0.1", "Windows 1.12.0.1"),
+     "Townlight Communications Manual Beta 1", "Windows 1.13.0.1", "Windows 1.13.0.1"),
     (Path("parks/USER-MANUAL.md"), "parks", "Townlight-Parks-Manual-Beta-1",
-     "Townlight Parks Manual Beta 1", "Windows 1.12.0.1", "Windows 1.12.0.1"),
+     "Townlight Parks Manual Beta 1", "Windows 1.13.0.1", "Windows 1.13.0.1"),
     (Path("suite/docs/windows-311-communications-parks.md"),
      "windows-community-modules-candidate",
      "Townlight-Windows-Community-Modules-Candidate",
      "Townlight Windows Community Modules",
      "Operator, Administrator and Integration Guide",
-     "Windows 1.12.0.1"),
+     "Windows 1.13.0.1"),
 )
 
 

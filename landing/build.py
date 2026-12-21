@@ -9,7 +9,7 @@ from pathlib import Path
 from content import COMMUNITY, GROUPS, PARKED, PRODUCTS
 
 SITE = Path(__file__).resolve().parent.parent
-VERSION = "1.12.0.1"
+VERSION = "1.13.0.1"
 TAG = f"townlight-windows-v{VERSION}"
 RELEASE = f"https://github.com/townlight/townlight/releases/tag/{TAG}"
 ASSETS = f"https://github.com/townlight/townlight/releases/download/{TAG}"
@@ -146,10 +146,10 @@ def capabilities(features, heading, eyebrow):
 
 
 COMPONENT_VERSIONS = {
-    "core": ("townlight-core", "1.3.0.dev3"),
-    "records": ("townlight-records", "1.8.0.dev7"),
-    "meetings": ("townlight-meetings", "1.0.6"),
-    "code": ("townlight-code", "1.0.9"),
+    "core": ("townlight-core", "1.3.0.dev4"),
+    "records": ("townlight-records", "1.8.3"),
+    "meetings": ("townlight-meetings", "1.0.9"),
+    "code": ("townlight-code", "1.0.11"),
     "zoning": ("townlight-zoning", "0.2.3"),
     "planning": ("townlight-planning", "0.4.0.dev2"),
     "permitting": ("townlight-permitting", "0.3.0+dev.2"),
@@ -172,7 +172,7 @@ COMPONENT_VERSIONS = {
 def release_notice(slug, summary):
     safe_slug = escape(slug)
     heading = f"candidate-{safe_slug}"
-    component_identity = f'<p class="component-version">Townlight Windows {VERSION} is the current signed public beta.</p>' if slug == "home" else ""
+    component_identity = f'<p class="component-version">Townlight for Windows {VERSION} is the current signed public beta.</p>' if slug == "home" else ""
     edition_label = ""
     if slug != "home":
         distribution, component_version = COMPONENT_VERSIONS[slug]
@@ -192,17 +192,23 @@ def release_notice(slug, summary):
         )
     if slug == "home":
         section_intro = (
-            f"Townlight for Windows {VERSION} keeps Utilities, Library and Elections records, their handoffs to other products, "
-            "and staff sign-in sessions in the city's PostgreSQL database. Website publications are queued for the portal in "
-            "the same database and can carry a signature. The department workflows have the same features as in 1.11.0.1. "
-            "An upgrade from 1.11.0.1 and two-PC use were not checked for this release. Station needs a fast PC: it records "
-            "1080p video on the processor only."
+            f"Townlight for Windows {VERSION} moves the suite to Townlight Core 1.3.0.dev4, which adds SharePoint and Microsoft 365 "
+            "mail source types and a catalog import that does not depend on database collation. It ships Townlight Records 1.8.3, "
+            "Townlight Meetings 1.0.9 and Townlight Code 1.0.11. All other modules are re-pinned to Core 1.3.0.dev4 with no "
+            "version change. The Utilities, Library and Elections workflows are the same as in 1.12.0.1. "
+            f"Townlight for Windows {VERSION} was tested on the exact signed installer: a fresh installation and upgrades from "
+            "1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic "
+            "data and a test portal, not real city data. Station needs a fast PC: it records 1080p video on the processor only."
         )
     else:
         section_intro = (
-            f"Townlight {VERSION} keeps Utilities, Library and Elections records and staff sign-in sessions in the city's "
-            "PostgreSQL database and can sign website publications. Upgrade from 1.11.0.1 and two-PC use were not checked "
-            "for this release; see the release acceptance."
+            f"Townlight for Windows {VERSION} moves the suite to Townlight Core 1.3.0.dev4, which adds SharePoint and Microsoft 365 "
+            "mail source types and a catalog import that does not depend on database collation. It ships Townlight Records 1.8.3, "
+            "Townlight Meetings 1.0.9 and Townlight Code 1.0.11. All other modules are re-pinned to Core 1.3.0.dev4 with no "
+            "version change. The Utilities, Library and Elections workflows are the same as in 1.12.0.1. "
+            f"Townlight for Windows {VERSION} was tested on the exact signed installer: a fresh installation and upgrades from "
+            "1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic "
+            "data and a test portal, not real city data."
         )
     current = f"""  <section class="landing-section landing-band" aria-labelledby="{heading}">
     <div class="landing-wrap">

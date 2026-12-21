@@ -5,30 +5,30 @@
   </picture>
 </p>
 
-[Signed Windows beta 1.12.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1) · [Download signed MSI](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/Townlight-Windows-x64-1.12.0.1.msi) · [Checksums](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/SHA256SUMS-Windows-1.12.0.1.txt) · [Acceptance](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md) · [Public announcement](https://townlight.github.io/announcement.html) · [Support and feedback](https://townlight.github.io/support.html)
+[Signed Windows beta 1.13.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1) · [Download signed MSI](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi) · [Checksums](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/SHA256SUMS-Windows-1.13.0.1.txt) · [Acceptance](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md) · [Public announcement](https://townlight.github.io/announcement.html) · [Support and feedback](https://townlight.github.io/support.html)
 
-Townlight for Windows 1.12.0.1 keeps Utilities, Library, and Elections records, their handoffs to other products, and staff sign-in sessions in the city's PostgreSQL database. Website publications are queued for the portal in the same database. When a publication signing key is configured, they carry a signature, and a portal set up with the city's trusted keys refuses publications without a valid one. The Utilities, Library, and Elections workflows have the same features as in 1.11.0.1.
+Townlight for Windows 1.13.0.1 moves the suite to Townlight Core 1.3.0.dev4, which adds SharePoint and Microsoft 365 mail source types and a catalog import that does not depend on database collation. It ships Townlight Records 1.8.3, Townlight Meetings 1.0.9 and Townlight Code 1.0.11. All other modules are re-pinned to Core 1.3.0.dev4 with no version change. The Utilities, Library and Elections workflows are the same as in 1.12.0.1.
 
 [Combined operator guide](https://townlight.github.io/manuals/windows-utilities-library-elections.html) · [Utilities manual](https://townlight.github.io/manuals/utility.html) · [Library manual](https://townlight.github.io/manuals/library.html) · [Elections manual](https://townlight.github.io/manuals/elections.html).
 
-A hosted Windows fresh installation of the exact signed MSI passed in strict mode: Utilities, Library, and Elections workflows, website publication, and backup and recovery, with records in PostgreSQL, durable staff sessions, and signed publications accepted by the portal. Before release, a fresh installation and an upgrade from signed 1.10.0.1 on a signed pre-release build passed the same workflows.
-
-**Not verified for 1.12.0.1.** The strict upgrade run on the released installer stopped at a 30-second screen wait after the Library and Elections publications were delivered, and it was not rerun. An upgrade from 1.11.0.1, two-PC acceptance, preserving data through uninstall, and long Station live recording were not checked. Earlier results apply only to their own release. Back up and verify city data before testing an upgrade.
+Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data. Back up and verify city data before an upgrade.
 
 **Station needs a fast PC.** Station records meetings at 1080p and 30 frames per second and encodes the video on the processor; it does not use a graphics card. On GitHub's standard Windows test machine, which has no graphics card, live recording fell behind and Station stopped the recording. Run Station on a faster PC with more processor cores, and make a test recording of at least a few minutes before you rely on it for a meeting.
 
-[Tested installer and component source pins](https://townlight.github.io/reference/windows-1.12.0.1-source-pins.json). Configure the city portal and SMTP separately.
+[Tested installer and component source pins](https://townlight.github.io/reference/windows-1.13.0.1-source-pins.json). Configure the city portal and SMTP separately.
 
 ## Earlier Windows releases
 
-[Windows 1.11.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) added approved utility replies in 311, library program publication through Communications, and election guidance with separate official review and versioned Records archives. The hosted fresh Windows workflow verified Utilities, Library, Elections and backup and restore. A follow-up on two physical Windows PCs passed Utilities, Library publication after desktop exit and readback after reopening, and Elections publication and correction. It also verified backup and restore and read the restored records from the workstation. A hosted run verified the signed upgrade from 1.10.0.1, including Elections, and uninstall preserved the tracked city data and configuration. See the [two-PC acceptance report](https://github.com/townlight/townlight/blob/main/release/ACCEPTANCE-Windows-1.11.0.1-two-pc.md) and the [hosted upgrade and uninstall results](https://github.com/townlight/townlight/blob/main/release/ACCEPTANCE-Windows-1.11.0.1-hosted-upgrade.md). Configure the city portal and SMTP separately.
+[Windows 1.12.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1) kept Utilities, Library, and Elections records, their handoffs to other products, and staff sign-in sessions in the city's PostgreSQL database. Website publications were queued for the portal in the same database and could carry a signature. The Utilities, Library, and Elections workflows had the same features as in 1.11.0.1.
+
+[Windows 1.11.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.11.0.1) added approved utility replies in 311, library program publication through Communications, and election guidance with separate official review and versioned Records archives. The hosted fresh Windows workflow verified Utilities, Library, Elections and backup and restore. A hosted run verified the signed upgrade from 1.10.0.1, including Elections, and uninstall preserved the tracked city data and configuration. See the [hosted upgrade and uninstall results](https://github.com/townlight/townlight/blob/main/release/ACCEPTANCE-Windows-1.11.0.1-hosted-upgrade.md). Configure the city portal and SMTP separately.
 
 [Windows 1.10.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.10.0.1) added 311, Communications and Parks. The [Windows 1.10.0.1 operator guide](https://townlight.github.io/manuals/windows-community-modules-candidate.html) remains available.
 [Windows 1.9.3.2](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.3.2) added private Records staff attachment downloads and updated Station controls. [Windows 1.9.3.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.3.1) remains available in the release catalog.
 
 ### Windows 1.9.2.1
 
-The accepted MSI was tested on a physical Windows host and a clean Windows Sandbox guest on the same computer using synthetic data and a test portal. This does not establish direct-upgrade, two-physical-PC, replacement-computer or live city-network acceptance. Read the [release guide](https://townlight.github.io/manuals/windows-1.9.2.1-candidate.html), [acceptance summary](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.2.1/ACCEPTANCE-Windows-1.9.2.1.md) and [corresponding-source archive](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.2.1/Townlight-Windows-1.9.2.1-Corresponding-Source.zip).
+The accepted MSI was tested on a physical Windows host and a clean Windows Sandbox guest on the same computer using synthetic data and a test portal. This does not establish direct-upgrade, replacement-computer or live city-network acceptance. Read the [release guide](https://townlight.github.io/manuals/windows-1.9.2.1-candidate.html), [acceptance summary](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.2.1/ACCEPTANCE-Windows-1.9.2.1.md) and [corresponding-source archive](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.2.1/Townlight-Windows-1.9.2.1-Corresponding-Source.zip).
 
 # Townlight — Townlight Beta 1
 
@@ -121,7 +121,7 @@ release files keep their original identities and contents.
 
 Edit the product copy in `landing/content.py` and the shared layout in
 `landing/build.py`. The renderer uses the published source pins in
-`reference/windows-1.9.2.1-source-pins.json`. The page style extends the
+`reference/windows-1.13.0.1-source-pins.json`. The page style extends the
 Open Hall palette and the site's existing tokens in `assets/site.css`.
 
 From the site root:

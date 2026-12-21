@@ -15,22 +15,10 @@ header .brand{display:inline-flex;align-items:center;max-width:100%;flex-shrink:
 <nav aria-label="Main"><a href="../manuals/suite.html">Suite manual</a>
 <a href="../versions.html">Versions and Windows release</a>
 <a href="../terms.html">Terms and license</a></nav></header>
-<main id="main" class="reading wrap"><h2 id="windows-1.12.0.1-current-release">Windows 1.12.0.1 current
-release</h2>
-<p>Townlight for Windows 1.12.0.1 is the current signed public beta. See
-the <a
-href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1">release
-notes</a> and <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md">acceptance
-record</a>.</p>
-<p>This module is released as part of the Townlight Windows suite. For
-the current release, see <a
-href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1">Townlight
-Windows 1.12.0.1</a>.</p>
-<p>For an existing city, make and verify a backup, close Townlight, run
-the signed Windows 1.12.0.1 MSI, then reopen Townlight under the same
-Windows account and existing profile. An upgrade from 1.11.0.1 was not
-checked before release; use an isolated copy for evaluation.</p>
+<main id="main" class="reading wrap"><h2 id="windows-1.13.0.1-current-release">Windows 1.13.0.1 current release</h2>
+<p>Townlight for Windows 1.13.0.1 is the current signed public beta. See the <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">release notes</a> and <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">acceptance record</a>.</p>
+<p>This module is released as part of the Townlight Windows suite. For the current release, see <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Townlight for Windows 1.13.0.1</a>.</p>
+<p>For an existing city, make and verify a backup, close Townlight, run the signed Windows 1.13.0.1 MSI, then reopen Townlight under the same Windows account and existing profile. Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.</p>
 <h2 id="windows-1.9.1.1-historical-station-recorder-release">Windows
 1.9.1.1 historical Station recorder release</h2>
 <p>Windows 1.9.1.1 improves the clerk workflows for Records, Meetings,
@@ -70,9 +58,7 @@ proposal comparison rows, flag common exception language, build a
 scoring summary, and assemble an award-packet checklist.</p>
 <h2 id="in-the-windows-suite">In the Windows suite</h2>
 <p>Draft RFPs, compare proposals, and record an existing award decision
-with a linked contract draft. Install the <a
-href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1">signed
-Townlight Windows beta 1.12.0.1</a> and select the full profile. See the
+with a linked contract draft. Install the <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">signed Townlight Windows beta 1.13.0.1</a> and select the full profile. See the
 <a
 href="https://townlight.github.io/manuals/windows-staff-workflows.html#procurement">staff
 operating guide</a>. The package examples below describe the standalone
@@ -88,7 +74,7 @@ award decisions, or procurement system-of-record updates. Staff own
 every decision.</p>
 <h2 id="for-it-and-technical-staff">For IT and Technical Staff</h2>
 <p>Townlight Procurement is a FastAPI Python package pinned to the
-published <code>townlight-core==1.3.0.dev3</code> release wheel. The
+published <code>townlight-core==1.3.0.dev4</code> release wheel. The
 current runtime exposes:</p>
 <ul>
 <li><code>GET /</code></li>
@@ -117,14 +103,14 @@ key. Townlight Procurement uses Townlight Core
 <code>staff_key_gate</code> for timing-safe key comparison.</p>
 <p>Run:</p>
 <div class="sourceCode" id="cb1"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install git+https://github.com/townlight/core.git@1df4f23a6b5a548049374fe2a11f7573cb9c663a</span>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install git+https://github.com/townlight/core.git@c1e2bbc9d27ca725f900e447ac6ac61ac5776135</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-e</span> <span class="st">&quot;.[dev]&quot;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest <span class="at">-q</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/verify-release.sh</span></code></pre></div>
 <h2 id="architecture">Architecture</h2>
 <pre class="mermaid"><code>flowchart LR
   Staff[&quot;Purchasing / finance / department leads&quot;] --&gt; Townlight Procurement[&quot;Townlight Procurement v0.3.1&quot;]
-  Townlight Procurement --&gt; CivicCore[&quot;Townlight Core 1.3.0.dev3&quot;]
+  Townlight Procurement --&gt; CivicCore[&quot;Townlight Core 1.3.0.dev4&quot;]
   Townlight Procurement -. released context ID .-&gt; CivicClerk[&quot;CivicClerk v1.0.0&quot;]
   Townlight Procurement -. future context ID .-&gt; CivicContracts[&quot;CivicContracts&quot;]
   Townlight Procurement --&gt; Queue[&quot;Staff review queue&quot;]
@@ -155,4 +141,4 @@ is preserved in
 <code>docs/history/licensing/Apache-2.0-original.txt</code>. This source
 correction does not relicense third-party code or replace the released
 Windows 1.8.1.1 artifacts.</p>
-</main><aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> Townlight for Windows 1.12.0.1. <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/Townlight-Windows-x64-1.12.0.1.msi">Download signed Windows 1.12.0.1 MSI</a> · <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1">Release catalog</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/SHA256SUMS-Windows-1.12.0.1.txt">SHA-256 checksums</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.12.0.1/ACCEPTANCE-Windows-1.12.0.1.md">Acceptance and limits</a>.</p></aside><footer>Townlight · Code: Apache-2.0 · Documents: CC BY 4.0 · Acceptance evidence applies only to its identified artifacts.<span><a href="../brand/">Brand package</a></span><span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support and feedback</a></span></footer></body></html>
+</main><aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> Townlight for Windows 1.13.0.1. <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Download signed Windows 1.13.0.1 MSI</a> · <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Release catalog</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/SHA256SUMS-Windows-1.13.0.1.txt">SHA-256 checksums</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Acceptance and limits</a>.</p></aside><footer>Townlight · Code: Apache-2.0 · Documents: CC BY 4.0 · Acceptance evidence applies only to its identified artifacts.<span><a href="../brand/">Brand package</a></span><span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support and feedback</a></span></footer></body></html>
