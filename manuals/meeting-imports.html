@@ -21,8 +21,6 @@ header .brand{display:inline-flex;align-items:center;max-width:100%;flex-shrink:
 <li><a href="#shared-meeting-imports"
 id="toc-shared-meeting-imports">Shared meeting imports</a>
 <ul>
-<li><a href="#windows-1.9.1.1-station-recorder-release"
-id="toc-windows-1.9.1.1-station-recorder-release">Windows 1.13.0.1 current release</a></li>
 <li><a href="#staff-handoffs" id="toc-staff-handoffs">Staff
 handoffs</a></li>
 <li><a href="#shared-interface" id="toc-shared-interface">Shared
@@ -37,10 +35,8 @@ limits</a></li>
 </ul>
 </nav>
 <h1 id="shared-meeting-imports">Shared meeting imports</h1>
-<h2 id="windows-1.9.1.1-station-recorder-release">Windows 1.13.0.1 current release</h2>
-<p>Windows 1.13.0.1 is the current signed public beta. See the acceptance summary for the verified workflows and artifact identities. Set up Station during Townlight first run. Read the acceptance summary before upgrading.</p>
-<p><a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Release and downloads</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Acceptance and limits</a>.</p>
-<p>Use <strong>Meetings → Import meeting records</strong> in Windows 1.13.0.1. Select a source and format, enter the original public URL, then
+<p>Use <strong>Meetings → Import meeting records</strong> in Windows
+1.8.1.1. Select a source and format, enter the original public URL, then
 choose <strong>Preview import</strong>. For a saved response, select the
 file before previewing. Choose a meeting and use <strong>Save selected
 meeting</strong>. Townlight records the source URL, format, stable
@@ -270,20 +266,24 @@ constitute meeting-import integration. The shared engine ships inside
 Townlight Runtime; a standalone library is outside this release.</p>
 <h2 id="windows-acceptance-and-limits">Windows acceptance and
 limits</h2>
-<p>Windows 1.13.0.1 contains Station 0.4.4, Records 1.8.3, Townlight Runtime 0.5.0 and Meetings 1.0.9. Its component sources are identified in the <a href="../reference/windows-1.13.0.1-source-pins.json">1.13.0.1 source pins</a>, and the verified workflows and limits are in the <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Windows 1.13.0.1 acceptance and limits</a>.</p>
-<h3>Historical Windows 1.9.1.1 and 1.8.1.1 acceptance</h3>
 <p>Windows 1.8.1.1 adds shared meeting imports for 31 source families,
 with 34 supported source/format pairs. Installed Windows Sandbox checks
 exercised preview, save and durable readback using public captures and
 fixtures, plus the documented Townlight handoffs. These checks do not
 establish automatic discovery on every live portal or a complete retest
 of every module.</p>
-<p>Windows 1.9.1.1 contains Station 0.4.4, Records 1.8.0.dev4, Townlight
-Runtime 0.3.3 and Meetings 1.0.6. Its component sources and installed
-evidence are identified in the maintenance acceptance summary.</p>
+<p>Windows 1.8.1.1 has fresh-install acceptance. An in-place upgrade to
+1.8.1.1 was not exercised. The previous Windows 1.8.0.1 release tested
+upgrade from 1.7.2.1; that result applies to 1.8.0.1. Before an
+existing-city evaluation, back up city data and settings, close
+Townlight, keep the existing %LOCALAPPDATA%\CivicSuite profile, and use
+the same Windows account. Keep the prior installer and a restore path.
+Station continues to use its separately configured service.</p>
+<p>The accepted MSI contains Townlight Runtime 0.3.1 and Meetings 1.0.6
+distributions. Its health version strings still report Runtime 0.3.0 and
+Meetings 1.0.5. Default-branch source corrects those display strings;
+the signed MSI and its exact build source remain unchanged.</p>
 <p><a
 href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.8.1.1/ACCEPTANCE-Windows-1.8.1.1.md">Exact
-Windows 1.8.1.1 acceptance and limits</a> · <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.1.1/ACCEPTANCE-Windows-1.9.1.1.md">Windows
-1.9.1.1 acceptance and limits</a>.</p>
+Windows 1.8.1.1 acceptance and limits</a>.</p>
 </main><aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> Townlight for Windows 1.13.0.1. <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Download signed Windows 1.13.0.1 MSI</a> · <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Release catalog</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/SHA256SUMS-Windows-1.13.0.1.txt">SHA-256 checksums</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Acceptance and limits</a>.</p></aside><footer>Townlight · Code: Apache-2.0 · Documents: CC BY 4.0 · Acceptance evidence applies only to its identified artifacts.<span><a href="../brand/">Brand package</a></span><span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support and feedback</a></span></footer></body></html>

@@ -53,18 +53,22 @@ id="townlight-311-communications-and-parks-operator-admin-and-integration-guide"
 311, Communications, and Parks — Operator, Admin, and Integration
 Guide</h1>
 <h2 id="status-and-scope">Status and scope</h2>
-<p><strong>Release</strong> Windows <code>1.13.0.1</code>, runtime
+<p><strong>Release:</strong> Windows <code>1.13.0.1</code>, runtime
 <code>0.5.0</code>.</p>
-<p>This guide covers setup and daily use of Townlight 311,
-Communications and Parks on Windows.</p>
-<p><a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Download
-the signed Windows installer</a>.</p>
-<p>See the <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Windows
-1.13.0.1 acceptance record</a> for the current release scope and
-limits.</p>
+<p>This guide documents the Windows release of Townlight 311, Townlight
+Communications, and Townlight Parks. It is an operator, administrator,
+and integration reference for the supplied source tree and manuals.
+Target platform: Windows.</p>
 <ul>
+<li><a
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Download
+the signed Windows installer</a>.</li>
+<li>Townlight for Windows 1.13.0.1 was tested on the exact signed
+installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and
+1.12.0.1 passed, and uninstall kept every city data file unchanged.
+These tests use synthetic data and a test portal, not real city data. <a
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Acceptance
+and limits</a>.</li>
 <li>Existing staff authentication and native session proof remain the
 access model.</li>
 <li>The manuals and source tree are the source of truth. Where a UI
@@ -232,8 +236,8 @@ module error.</li>
 <code>failed</code>, and <code>uncertain</code>. Delivery is not
 guaranteed. <code>uncertain</code> means status is unknown after a send
 was attempted.</li>
-<li>SMTP setup is administrative. It is not implied by installing
-Townlight or enabling the public website.</li>
+<li>SMTP setup is administrative. It is not implied by installing the
+candidate or enabling the public website.</li>
 </ul>
 <p>Admin limits from the 311 manual:</p>
 <ul>
@@ -379,6 +383,7 @@ original identifier, revision digest, title, public URL, SHA-256 digest,
 and <code>eligible: true</code>, plus the captured content. Invalid
 identifiers return <code>422</code>; ineligible sources return
 <code>404</code>; invalid source responses return <code>503</code>.</p>
+<p>The published API reference documents the resolver contract.</p>
 <hr />
 <h3 id="townlight-parks">3.3 Townlight Parks</h3>
 <h4
@@ -465,8 +470,8 @@ session currency.</li>
 Each entry carries the staff actor and a reference. Corrections are made
 by adding an opposite entry, not by editing history. Receipts are issued
 from ledger records.</li>
-<li>The optional hosted Stripe adapter requires a separately configured
-account. No live charge was tested.</li>
+<li>The hosted Stripe adapter is optional. In this release no Stripe
+account is configured and no live charge is verified.</li>
 <li>When configured by an operator, the host creates a Checkout session
 for a specific obligation, the resident completes Checkout at the hosted
 provider, and the host retrieves the provider transaction and verifies
@@ -519,8 +524,8 @@ not applied.</li>
 <li>Production bootstrap is <code>False</code>. Tables are created only
 through explicit, programmatic migrations from the package migrations
 module. This guide does not invent migration command-line syntax.</li>
-<li>Configure and verify the optional Stripe integration with your
-payment provider before using it.</li>
+<li>The optional hosted Stripe path is documented as when-configured.
+Live payment processing is not verified in this release.</li>
 <li>Notifications are queued. Queued is not delivered.</li>
 </ul>
 <hr />
@@ -912,8 +917,9 @@ until the host re-verifies.</li>
 <li>Ambiguous provider outcomes are reconciled before retry.</li>
 <li>If restoring to an earlier host queue, reconcile its state against
 the website before sending further revisions.</li>
-<li>The signed installer passed the direct upgrade from 1.9.3.2 with the
-existing profile preserved. Back up city data before upgrading.</li>
+<li>Upgrade from Windows 1.9.3.2 preserved the existing profile. See the
+release acceptance for the tested backup, restore and uninstall
+paths.</li>
 </ul>
 <hr />
 <h2 id="troubleshooting">8. Troubleshooting</h2>
@@ -948,7 +954,7 @@ profile.</td>
 <td><code>/health</code> reports <code>degraded</code> with module
 import error</td>
 <td>A required module failed to import. Check that the deployed package
-set matches the installed release and profile.</td>
+set matches the candidate and profile.</td>
 </tr>
 <tr>
 <td><code>/health</code> database status is
@@ -1011,7 +1017,7 @@ repository and email settings shown in source.</td>
 <td>Parks payment stays ambiguous</td>
 <td>Provider return URLs are not payment proof. Verify the provider
 transaction, amount, currency, and obligation identity. Reconcile before
-retry. No live charge is verified by release acceptance.</td>
+retry. No live charge is verified in this release.</td>
 </tr>
 <tr>
 <td>Parks waitlist promotion or attendance retried</td>
@@ -1030,40 +1036,36 @@ delivery evidence.</td>
 <hr />
 <h2 id="acceptance-and-factual-notes">9. Acceptance and factual
 notes</h2>
-<p>Current release: <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Windows
-1.13.0.1 acceptance record</a>.</p>
-<h3 id="historical-windows-1.10.0.1-acceptance">Historical Windows
-1.10.0.1 acceptance</h3>
 <ul>
-<li><p>The signed Windows 1.10.0.1 installer passed hosted acceptance.
-See the <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md">Windows
-1.10.0.1 acceptance record</a>.</p></li>
-<li><p>The tested upgrade preserved the existing profile when upgrading
-from Windows 1.9.3.2.</p></li>
-<li><p><strong>No automatic website or SMTP claim:</strong> The Windows
+<li>Windows 1.10.0.1 passed hosted Windows acceptance. <a
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md">Read
+the acceptance report</a>.</li>
+<li><strong>No automatic website or SMTP claim:</strong> The Windows
 application does not automatically publish a website and does not
 configure SMTP. The public portal is a separate configured
-deployment.</p></li>
-<li><p><strong>No live Stripe claim:</strong> The hosted Stripe adapter
-is optional and no live charge is verified by release
-acceptance.</p></li>
-<li><p>Communications can reference eligible Parks program and closure
-snapshots as described in Section 6.</p></li>
-<li><p><strong>Parks HTTP contract:</strong> A complete Parks HTTP
-endpoint list is not present in the supplied material. The
-source-confirmed routes used by the Communications resolver are listed
-in Section 6.</p></li>
-<li><p><strong>Migration syntax:</strong> Parks migrations are
+deployment.</li>
+<li><strong>No live Stripe claim:</strong> The hosted Stripe adapter is
+optional and no live charge is verified in this release.</li>
+<li><strong>Communications Parks source adapter:</strong> The supplied
+source implements the Parks source resolver. See the release acceptance
+for exercised source types.</li>
+<li><strong>Parks HTTP contract:</strong> A complete Parks HTTP endpoint
+list is not present in the supplied material. The source-confirmed
+routes used by the Communications resolver are listed in Section 6.</li>
+<li><strong>Migration syntax:</strong> Parks migrations are
 programmatic. This guide does not invent command-line syntax for
-migrations.</p></li>
-<li><p><strong>Role matrix:</strong> <code>local-admin</code> and
+migrations.</li>
+<li><strong>Role matrix:</strong> <code>local-admin</code> and
 <code>city-staff</code> have all profile-module capabilities;
 <code>clerk</code> has Meetings/Notice/Access/311/Communications/Parks
 and no Records/Code/Data capability; <code>records-staff</code> has
-Records only; <code>code-staff</code> has Code only.</p></li>
+Records only; <code>code-staff</code> has Code only.</li>
+<li><strong>Windows target:</strong> This guide covers the Windows
+release.</li>
 </ul>
+<p><a
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Windows
+1.13.0.1 release, source, and checksums</a>.</p>
 </article></main>
 <footer>Townlight · Acceptance evidence applies only to its identified artifacts.<span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support</a></span></footer>
 </body></html>
