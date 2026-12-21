@@ -43,11 +43,8 @@ href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.1
 for Windows 1.11.0.1</a> and is included in <a
 href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Townlight
 for Windows 1.13.0.1</a>. It adds exact approved source snapshots for
-Library and Elections. The distribution is <code>townlight-comms</code>,
-the import is <code>townlight_comms</code>, and the dependency is
-Townlight Core 1.3.0.dev4 (<code>townlight-core==1.3.0.dev4</code>;
-Windows 1.11.0.1 shipped it with
-<code>townlight-core==1.3.0.dev2</code>). Follow the <a
+Library and Elections. The dependency is Townlight Core 1.3.0.dev4.
+Follow the <a
 href="https://github.com/townlight/townlight/blob/main/docs/windows-utilities-library-elections.md">Townlight
 staff integration guide</a> for module handoffs, backup, and
 recovery.</p>
@@ -62,9 +59,7 @@ clerk has Meetings, Notice, Access, 311, Communications and Parks
 workflow access, but not Records, Code or Data; records-staff has
 Records only; code-staff has Code only. Aggregate Data approval uses
 local-admin. Records archive handoff and retrieval use the separate
-Records permission. The standalone <code>main.py</code> in this
-repository remains a prototype for draft helpers; it is not a secured
-workflow server or production deployment procedure.</p>
+Records permission.</p>
 <h2 id="staff-workflow">Staff workflow</h2>
 <ol type="1">
 <li>Create or reopen a draft. Select sources from Meetings, Code,
@@ -151,8 +146,7 @@ protected by native staff authentication. Browser requests use a fixed
 native command allowlist and cannot choose arbitrary URLs. Portal
 inbound operations use encrypted authenticated inbox and pump patterns;
 the desktop service remains private. Production uses a real PostgreSQL
-schema with explicit migration; SQLite translation is for tests, and
-production bootstrap is false. Revisions are immutable and approval
+schema with explicit migration. Revisions are immutable and approval
 binds the exact public-content hash. Optimistic revisions and database
 transactions prevent lost updates from concurrent edits. Plain text is
 stored and escaped paragraphs are rendered; HTML is not trusted.</p>

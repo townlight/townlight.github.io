@@ -8,7 +8,7 @@ This release included private managed Records attachment downloads for authorize
 
 Physical component checks used synthetic test data. A private Records attachment of 2,174,280,536 bytes with SHA-256 `d7285a6c7d5fdc647ce8aada943e6a668ca63a1e5137db07b673250fa8bff775` was downloaded; the saved copy matched the expected size and hash, and audio and video decoded near the end. In a separate short physical Station check, four operator polls succeeded during a delayed renewal response, Stop returned HTTP 202, and the recording completed normally.
 
-These physical checks are component evidence. The signed MSI passed direct-upgrade, lifecycle, and fresh exact-artifact acceptance checks. A fixture-only correction was made without rebuilding the signed MSI.
+These physical checks are component evidence. A fixture-only correction was made without rebuilding the signed MSI.
 
 ## Published release links
 

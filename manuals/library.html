@@ -84,8 +84,11 @@ archive.</li>
 program information and excludes patron accounts, program registration,
 circulation, holds, fines, and ILS integration.</p>
 <h2 id="data-and-recovery">Data and recovery</h2>
-<p>The shared Windows host keeps <code>library.sqlite3</code> in its
-authoritative data root. Follow the Suite backup instructions to
+<p>The shared Windows host keeps Library workpapers in the shared
+PostgreSQL database when it is available; it is available in the
+Townlight for Windows 1.13.0.1 installation. On first start, existing
+data in <code>library.sqlite3</code> is copied once into PostgreSQL; the
+SQLite file stays unchanged. Follow the Suite backup instructions to
 preserve the full Data and configuration with writers stopped. After
 recovery, reopen the original IDs and compare the saved revisions and
 receipts.</p>
@@ -104,31 +107,14 @@ These tests use synthetic data and a test portal, not real city
 data.</p>
 <h2 id="historical-standalone-helper-setup">Historical standalone helper
 setup</h2>
-<p>These install and API examples describe the historical v0.1.1
-foundation.</p>
-<p>Install with:</p>
-<div class="sourceCode" id="cb1"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-e</span> <span class="st">&quot;.[dev]&quot;</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> uvicorn civiclibrary.main:app <span class="at">--host</span> 127.0.0.1 <span class="at">--port</span> 8143</span></code></pre></div>
-<p>Windows component dependency:
-<code>townlight-core==1.3.0.dev4</code>. Historical v0.1.1 prototype
-used <code>civiccore==0.3.0</code>.</p>
-<p>Optional persistence: set <code>CIVICLIBRARY_WORKPAPER_DB_URL</code>
-to enable SQLAlchemy-backed program answer and collection-guidance
-records. Leave it unset for deterministic stateless operation.</p>
-<p>Primary endpoints:</p>
-<ul>
-<li><code>GET /health</code> - service and Townlight Core version.</li>
-<li><code>GET /civiclibrary</code> - public sample UI.</li>
-<li><code>POST /api/v1/civiclibrary/policy-answer</code> - cited library
-policy answer draft.</li>
-<li><code>POST /api/v1/civiclibrary/program-answer</code> - program and
-event answer draft.</li>
-<li><code>POST /api/v1/civiclibrary/reference-search</code> -
-collection-metadata reference search.</li>
-<li><code>POST /api/v1/civiclibrary/collection-guidance</code> -
-collection-development guidance draft.</li>
-</ul>
+<p>These historical notes describe the v0.1.1 foundation; the Windows
+1.13.0.1 installation is the path for city staff. The Windows component
+depends on Townlight Core 1.3.0.dev4; the historical 0.1.1 prototype
+used civiccore 0.3.0.</p>
+<p>Optional persistence: when IT configures the local workpaper database
+connection, program answers and collection guidance are saved as
+workpaper records. Leave it unconfigured for deterministic stateless
+operation.</p>
 <h2 id="architecture">Architecture</h2>
 <figure>
 <img
@@ -137,10 +123,10 @@ alt="Townlight Library architecture" />
 <figcaption aria-hidden="true">Townlight Library
 architecture</figcaption>
 </figure>
-<p>Townlight Library is a module on top of Townlight Core. v0.1.1 is
-deterministic and local: no patron-record access, circulation actions,
-holds, fines, ILS replacement, live LLM calls, or connector runtime is
-shipped.</p>
+<p>Townlight Library is a module on top of Townlight Core. The module is
+at version 0.2.0; the historical 0.1.1 foundation was deterministic and
+local: no patron-record access, circulation actions, holds, fines, ILS
+replacement, live LLM calls, or connector runtime is shipped.</p>
 </article></main>
 <footer>Townlight · Acceptance evidence applies only to its identified artifacts.<span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support</a></span></footer>
 </body></html>

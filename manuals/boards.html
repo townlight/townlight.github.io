@@ -54,8 +54,8 @@ href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9
 and downloads</a> · <a
 href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.1.1/ACCEPTANCE-Windows-1.9.1.1.md">Acceptance
 and limits</a>.</p>
-<h2 id="shared-meeting-imports-windows-1.8.1.1">Shared meeting imports ·
-Windows 1.8.1.1</h2>
+<h2 id="earlier-release-shared-meeting-imports-windows-1.8.1.1">Earlier
+release: shared meeting imports · Windows 1.8.1.1</h2>
 <p>Windows 1.8.1.1 added shared meeting imports for 31 source families,
 with 34 supported source/format pairs. Installed Windows Sandbox checks
 exercised preview, save and durable readback using public captures and
@@ -82,8 +82,8 @@ notice/records export checklist.</p>
 <p>Maintain board rosters, vacancies, terms, and attendance linked to
 existing Meetings records. Install the <a
 href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">signed
-Townlight Windows beta 1.13.0.1</a> and select the full profile. See the
-<a
+Townlight Windows beta 1.13.0.1</a> and choose the profile labeled
+Townlight Inspections candidate (it installs all 22 modules). See the <a
 href="https://townlight.github.io/manuals/windows-staff-workflows.html#boards">staff
 operating guide</a>. The package examples below describe the standalone
 development interface.</p>
@@ -136,14 +136,10 @@ board-system integrations are future work.</p>
 PostgreSQL data</h2>
 <p>Stop the old service and back up its PostgreSQL database. In the same
 database, verify that the old schema exists and the new schema does not.
-As the schema owner, run the following in a transaction, then start the
-upgraded service and check that existing records are present. The
-operation keeps the tables and data in the same database. SQLite files
-require no schema rename.</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span>;</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">SCHEMA</span> civicboards <span class="kw">RENAME</span> <span class="kw">TO</span> townlight_boards;</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span>;</span></code></pre></div>
+Ask the database owner to rename the existing application schema to the
+new name in one transaction, then start the upgraded service and check
+that existing records are present. The operation keeps the tables and
+data in the same database. SQLite files require no schema rename.</p>
 <h2 id="standalone-staff-api-authentication">Standalone staff API
 authentication</h2>
 <p>The standalone <code>/api/v1/townlight_boards/</code> endpoints

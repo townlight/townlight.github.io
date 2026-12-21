@@ -30,9 +30,9 @@ historical shared staff release</a></li>
 <li><a href="#townlight-meetings-manual"
 id="toc-townlight-meetings-manual">Townlight Meetings Manual</a>
 <ul>
-<li><a href="#shared-meeting-imports-windows-1.8.1.1"
-id="toc-shared-meeting-imports-windows-1.8.1.1">Shared meeting imports ·
-Windows 1.8.1.1</a></li>
+<li><a href="#earlier-release-shared-meeting-imports-windows-1.8.1.1"
+id="toc-earlier-release-shared-meeting-imports-windows-1.8.1.1">Earlier
+release: shared meeting imports · Windows 1.8.1.1</a></li>
 <li><a href="#contents" id="toc-contents">Contents</a></li>
 <li><a href="#using-this-manual" id="toc-using-this-manual">Using this
 manual</a></li>
@@ -114,10 +114,10 @@ portal delivery. This is a Suite integration, not a standalone Meetings
 release.</p>
 <p>Acceptance used synthetic data and a test portal on the physical
 Windows host with a clean Windows Sandbox guest on the same PC. It does
-not establish recovery on another computer or account, production portal
-or city network operation, new hardware or broadcast acceptance, or
-PDF/UA and full assistive-technology review. Direct upgrades to Windows
-1.9.2.1 were outside that test.</p>
+not establish recovery under another Windows account, on a production
+portal or in city network operation, new hardware or broadcast
+acceptance, or PDF/UA and full assistive-technology review. Direct
+upgrades to Windows 1.9.2.1 were outside that test.</p>
 <p><a
 href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.2.1">Release
 and downloads</a> · <a
@@ -125,7 +125,7 @@ href="https://github.com/townlight/townlight/releases/download/townlight-windows
 and limits</a> · <a
 href="https://townlight.github.io/manuals/windows-staff-workflows.html">Windows
 staff workflow guide</a></p>
-<p>Windows x64 Beta 1 · MSI 1.13.0.1</p>
+<p>Townlight for Windows 1.13.0.1 (signed public beta)</p>
 <p>Windows 1.8.1.1 added shared meeting imports for 31 source families,
 with 34 supported source/format pairs. Installed Windows Sandbox checks
 exercised preview, save and durable readback using public captures and
@@ -134,7 +134,7 @@ establish automatic discovery on every live portal or a complete retest
 of every module.</p>
 <p>Meeting imports run in the Townlight desktop. In Townlight for
 Windows 1.13.0.1, use Meetings → Import meeting records. See the <a
-href="https://github.com/townlight/townlight/blob/main/docs/meeting-imports.md">Townlight
+href="https://townlight.github.io/manuals/meeting-imports.html">Townlight
 meeting import guide</a>.</p>
 <ul>
 <li><a href="https://townlight.github.io/manuals/meetings.html#townlight-meetings-manual" id="toc-townlight-meetings-manual">Townlight
@@ -179,8 +179,8 @@ and document control</a></li>
 </ul></li>
 </ul>
 <h1 id="townlight-meetings-manual">Townlight Meetings Manual</h1>
-<h2 id="shared-meeting-imports-windows-1.8.1.1">Shared meeting imports ·
-Windows 1.8.1.1</h2>
+<h2 id="earlier-release-shared-meeting-imports-windows-1.8.1.1">Earlier
+release: shared meeting imports · Windows 1.8.1.1</h2>
 <p>Windows 1.8.1.1 added shared meeting imports for 31 source families,
 with 34 supported source/format pairs. Installed Windows Sandbox checks
 exercised preview, save and durable readback using public captures and
@@ -337,7 +337,8 @@ record</a>.</p>
 <p>For a new city, install the signed Townlight Windows 1.13.0.1 MSI and
 complete first-run under the intended named Windows account with an
 empty database and a new profile. Current release acceptance: <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">ACCEPTANCE-Windows-1.13.0.1.md</a>.</p>
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Acceptance
+and limits</a>.</p>
 <ol type="1">
 <li>Download the signed MSI, matching source companion and checksums
 from the <a
@@ -348,9 +349,9 @@ See the <a
 href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Windows
 acceptance summary</a> for the tested setup.</li>
 <li>Launch Townlight under the intended Windows account and choose
-storage folders. On the setup screen, choose the full bundled profile
-labeled <strong>Townlight Inspections candidate</strong>; it includes
-all 22 modules: Core, Records, Meetings, Code, Access, Notice, Zoning,
+storage folders. On the setup screen, choose the profile labeled
+<strong>Townlight Inspections candidate</strong> (it installs all 22
+modules): Core, Records, Meetings, Code, Access, Notice, Zoning,
 Planning, Permitting, Inspections, Boards &amp; Commissions, Contracts,
 Procurement, Data, Budget, Grants, 311, Communications, Parks,
 Utilities, Library and Elections.</li>
@@ -364,11 +365,11 @@ appears, choose it and follow its prompts, otherwise skip it.</li>
 <li>Create named staff through Settings. Import authorized sources using
 each product’s source library. All examples in this package are
 synthetic; they are not municipal authority.</li>
-<li>Set up Station during first run with the full profile or with
-Meetings and Records selected. On an existing installation, open
-Settings → Modules → Townlight Station → Set up meeting recording.
-Configure vision explicitly only if automatic photo drafting is
-selected.</li>
+<li>Set up Station during first run with the profile labeled Townlight
+Inspections candidate or with Meetings and Records selected. On an
+existing installation, open Settings → Modules → Townlight Station → Set
+up meeting recording. Configure vision explicitly only if automatic
+photo drafting is selected.</li>
 </ol>
 <h2 id="daily-workflow">Daily workflow</h2>
 <p><span id="workflow-1"></span></p>
@@ -525,18 +526,17 @@ retained action item; it does not send an email, enforce a task deadline
 or turn a note into adopted legislation. Where a native screen does not
 expose this field, technical staff use the existing authenticated API
 rather than an invented button.</p>
-<p>Source contracts: <code>townlight_meetings/transcripts.py</code>,
-<code>townlight_meetings/motion_vote.py</code> and
-<code>townlight_runtime/meetings_bridge.py</code>. The exact motion
-repository filename and all mounted route models are retained in the
-source inventory/API companion.</p>
+<p>Source contracts: the Meetings transcripts and motion/vote components
+and the shared runtime meetings bridge. The exact motion repository and
+all mounted route models are retained in the source inventory/API
+companion.</p>
 <h2 id="technical-specifications">Technical specifications</h2>
 <h3 id="runtime-and-storage">Runtime and storage</h3>
 <p>The 1.9.1.1 physical Station camera and microphone test applies only
 to that historical release. Current Windows 1.13.0.1 acceptance is
 documented in the release summary. Its native shell uses <strong>Rust
 2021, Tauri 2 and Microsoft WebView2</strong>; browser assets are
-JavaScript built with <strong>Vite 8.1.6</strong>. This describes the
+JavaScript built with <strong>Vite 8.4.2</strong>. This describes the
 native desktop frontend; Station has a separate React operator,
 specified below or in its product manual. Canonical business workflows
 use bundled <strong>CPython 3.13.5, FastAPI, Pydantic, SQLAlchemy and
@@ -553,13 +553,13 @@ not internet endpoints. The runtime has health, module and readiness
 endpoints; readiness is stronger than process existence. The task queue
 is the existing local Core task infrastructure, not an assertion that a
 separate Redis service is required for this desktop composition.</p>
-<p>The default native profile is <code>%LOCALAPPDATA%\CivicSuite</code>;
-the historical directory name remains part of compatibility. Do not
-rename it to Townlight. A configured <code>TOWNLIGHT_PROFILE_ROOT</code>
-must be absolute. Local configuration and secrets live under that
-profile; protected managed files and database state must be backed up
-coherently. Source/runtime identity is distinct from a product’s display
-label.</p>
+<p>The default native profile is the application-data folder Townlight
+creates for your Windows account; the historical directory name remains
+part of compatibility. Do not rename it. A configured
+<code>TOWNLIGHT_PROFILE_ROOT</code> must be absolute. Local
+configuration and secrets live under that profile; protected managed
+files and database state must be backed up coherently. Source/runtime
+identity is distinct from a product’s display label.</p>
 <h3 id="data-and-consistency">Data and consistency</h3>
 <p>Meetings and stages; agenda items and assignments; packet snapshots
 and deliveries; notices and posting proof; motions and corrections;
@@ -592,10 +592,11 @@ administration</h2>
 configuration</h3>
 <p>Use Setup, Settings and System Health for supported staff operation.
 Administrators provision folders, backup storage, named accounts and the
-city profile. Select <code>inspections-preview</code> for the bounded
-desktop composition, including Access and Notice. Station remains a
-separate service boundary. Do not use a standalone product’s demo server
-as a substitute for the installed workspace.</p>
+city profile. Select the profile labeled <strong>Townlight Inspections
+candidate</strong> (it installs all 22 modules) for the bounded desktop
+composition, including Access and Notice. Station remains a separate
+service boundary. Do not use a standalone product’s demo server as a
+substitute for the installed workspace.</p>
 <p>Technical deployments use <code>TOWNLIGHT_PRODUCT_PROFILE</code>,
 <code>TOWNLIGHT_PROFILE_ROOT</code>, <code>DATABASE_URL</code>,
 <code>TOWNLIGHT_RUNTIME_PORT</code>, <code>PORTAL_MODE</code> and the
@@ -628,7 +629,7 @@ create a user, seed a session, reveal the proof in output or bypass a
 permission check. Do not use real city data in development examples. A
 read response does not prove approval or publication.</p>
 <div class="sourceCode" id="cb5"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">$profilePath</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$env</span><span class="op">:</span><span class="va">LOCALAPPDATA</span> <span class="st">&#39;CivicSuite&#39;</span></span>
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">$profilePath</span> <span class="op">=</span> <span class="st">&#39;&lt;your Townlight native profile folder&gt;&#39;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="va">$sessionPath</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$profilePath</span> <span class="st">&#39;config\local-session.json&#39;</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="va">$session</span> <span class="op">=</span> <span class="fu">Get-Content</span> <span class="op">-</span>LiteralPath <span class="va">$sessionPath</span> <span class="op">-</span>Raw <span class="op">|</span> <span class="fu">ConvertFrom-Json</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="va">$headers</span> <span class="op">=</span> @<span class="op">{</span> <span class="st">&#39;X-Townlight-Session&#39;</span> <span class="op">=</span> <span class="va">$session</span><span class="op">.</span><span class="fu">session_hash</span> <span class="op">}</span></span>
@@ -642,7 +643,7 @@ service. Its authentication setup is included so it can be run
 independently under the signed-in synthetic account. If a write times
 out, inspect current records before repeating it.</p>
 <div class="sourceCode" id="cb6"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">$profilePath</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$env</span><span class="op">:</span><span class="va">LOCALAPPDATA</span> <span class="st">&#39;CivicSuite&#39;</span></span>
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">$profilePath</span> <span class="op">=</span> <span class="st">&#39;&lt;your Townlight native profile folder&gt;&#39;</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="va">$sessionPath</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$profilePath</span> <span class="st">&#39;config/local-session.json&#39;</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="va">$session</span> <span class="op">=</span> <span class="fu">Get-Content</span> <span class="op">-</span>LiteralPath <span class="va">$sessionPath</span> <span class="op">-</span>Raw <span class="op">|</span> <span class="fu">ConvertFrom-Json</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="va">$headers</span> <span class="op">=</span> @<span class="op">{</span> <span class="st">&#39;X-Townlight-Session&#39;</span> <span class="op">=</span> <span class="va">$session</span><span class="op">.</span><span class="fu">session_hash</span> <span class="op">}</span></span>
@@ -682,15 +683,16 @@ desktop or Station boundary. Do not configure an invented
 permissions. The integration surfaces for this beta are native IPC, the
 documented HTTP APIs, source bundle imports, exact exports and the
 existing Station CLI.</p>
-<p>The bundled transcription code includes a <strong>TextFlowKit MCP
-adapter</strong> as a separate source capability. It offers job-based
-<code>transcribe_media</code>, <code>get_transcript</code>,
-<code>list_jobs</code>, <code>get_job_status</code> and
-<code>export_transcript</code>, and additional tools declared in that
-adapter. It uses stdio first and optional Streamable HTTP, with the MCP
-SDK as an optional extra. It is not automatically launched,
-authenticated as Townlight staff or accepted as a Townlight product MCP
-deployment. This documentation does not add such a service.</p>
+<p>The bundled transcription code includes a <strong>optional
+transcription adapter</strong> as a separate source capability. It
+offers job-based <code>transcribe_media</code>,
+<code>get_transcript</code>, <code>list_jobs</code>,
+<code>get_job_status</code> and <code>export_transcript</code>, and
+additional tools declared in that adapter. It uses stdio first and
+optional Streamable HTTP, with the MCP SDK as an optional extra. It is
+not automatically launched, authenticated as Townlight staff or accepted
+as a Townlight product MCP deployment. This documentation does not add
+such a service.</p>
 <p>For a transcription client already provisioned separately, an
 illustrative tool call is:</p>
 <div class="sourceCode" id="cb7"><pre
@@ -824,13 +826,16 @@ repeat restore.</td>
 </table>
 <h2 id="verified-workflows-and-limits">Verified workflows and
 limits</h2>
-<p>The table records selected synthetic workflows from the original <a
+<h3 id="earlier-release-windows-1.6.0.1-beta-1">Earlier release: Windows
+1.6.0.1 Beta 1</h3>
+<p>The table lists selected synthetic workflows recorded in the original
+<a
 href="https://github.com/townlight/townlight/releases/tag/townlight-beta-1">Windows
-1.6.0.1 Beta 1</a> Sandbox run. Station’s later delivery has <a
+1.6.0.1 Beta 1</a> Sandbox run. Station’s later delivery had <a
 href="https://github.com/townlight/townlight/releases/tag/townlight-beta-1-station-delivery">separate
-Windows 1.6.0.1 acceptance</a>. See the <a
+Windows 1.6.0.1 acceptance</a>. The <a
 href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.8.0.1/ACCEPTANCE-Windows-1.8.0.1.md">Windows
-1.8.0.1 acceptance summary</a> for the workflows and upgrade path
+1.8.0.1 acceptance summary</a> recorded the workflows and upgrade path
 exercised on the previous 1.8.0.1 MSI.</p>
 <table>
 <colgroup>
@@ -856,14 +861,14 @@ readback; Code decision integration.</td>
 </tbody>
 </table>
 <p>The workflow results above are historical Windows Sandbox evidence
-for their original MSI. Windows 1.8.1.1 has separate signed-MSI evidence
+for their original MSI. Windows 1.8.1.1 had separate signed-MSI evidence
 for fresh setup, shared imports and documented handoffs. The three staff
 workspaces and upgrade from 1.7.2.1 were exercised on 1.8.0.1. <a
 href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Current
 acceptance and limits</a>.</p>
-<p>Acceptance covers the stated synthetic Windows workflows. City
+<p>Acceptance covered the stated synthetic Windows workflows. City
 deployment, equipment commissioning, and upgrades from versions older
-than 1.7.2.1 require separate validation.</p>
+than 1.7.2.1 required separate validation.</p>
 <h2 id="terms-of-service-and-license">Terms of service and license</h2>
 <h3 id="scope-and-status">Scope and status</h3>
 <p>These terms describe the Townlight Beta 1 software and this
@@ -951,10 +956,10 @@ exercise and document changes</h3>
 removes access according to its policy. Uninstall may retain data; back
 up and inspect the selected removal options. Ending an exercise does not
 revoke rights already granted by the license. Later
-software/documentation versions must identify their changed candidate
-and scope; historical receipts retain their original identities. These
-terms do not claim that a city has accepted a contract merely by reading
-a manual.</p>
+software/documentation versions must identify their changed release and
+scope; historical receipts retain their original identities. These terms
+do not claim that a city has accepted a contract merely by reading a
+manual.</p>
 <h2 id="glossary">Glossary</h2>
 <table>
 <colgroup>
@@ -980,8 +985,9 @@ than an editable copied label.</td>
 </tr>
 <tr>
 <td>Composition</td>
-<td>The selected set of desktop modules; inspections-preview, the
-profile Windows 1.13.0.1 installs, includes all 22 modules.</td>
+<td>The selected set of desktop modules; the profile labeled Townlight
+Inspections candidate (it installs all 22 modules) is the profile
+Windows 1.13.0.1 installs.</td>
 </tr>
 <tr>
 <td>Corresponding source</td>

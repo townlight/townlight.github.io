@@ -24,7 +24,7 @@ desktop or Station boundary. Do not configure an invented
 permissions. The integration surfaces for this beta are native IPC, the
 documented HTTP APIs, source bundle imports, exact exports and the
 existing Station CLI.</p>
-<p>The bundled transcription code includes a <strong>TextFlowKit MCP
+<p>The bundled transcription code includes a <strong>optional transcription
 adapter</strong> as a separate source capability. It offers job-based
 <code>transcribe_media</code>, <code>get_transcript</code>,
 <code>list_jobs</code>, <code>get_job_status</code> and
@@ -43,11 +43,11 @@ The exact optional adapter tool signatures are supplied in the <a
 href="../reference/mcp.html">MCP source reference</a>. This optional transcription adapter does not turn Station meeting capture into live speech recognition.</p>
 <h2 id="exact-optional-transcription-tool-signatures">Exact optional
 transcription tool signatures</h2>
-<p>Extracted from the separate TextFlowKit adapter; not an enabled Townlight product server.</p>
+<p>Extracted from the separate optional transcription adapter; not an enabled Townlight product server.</p>
 <h3 id="list_sources">list_sources</h3>
 <div class="sourceCode" id="cb2"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>list_sources()</span></code></pre></div>
-<p>List the media platforms and input kinds textflowkit can
+<p>List the media platforms and input kinds the adapter can
 transcribe.</p>
 <p>Returns recognised platform names plus ‘local’ (filesystem paths) and
 ‘direct’ (direct media URLs).</p>

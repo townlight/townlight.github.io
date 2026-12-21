@@ -157,8 +157,8 @@ Data export requires explicit <strong>approval</strong> by
 <code>local-admin</code> as described in §12. Public pages expose
 catalogue and availability only, and never household, participant,
 minor, accommodation, contact or private tracking details.</p>
-<p>A standalone <code>main.py</code> is retained as a foundation/demo
-entry point. It is not the full Suite authentication path, not a normal
+<p>A separate development-only demonstration entry point is retained as
+a foundation. It is not the full Suite authentication path, not a normal
 installer, and not the ordinary city-staff deployment route. Ordinary
 city staff should use the signed Townlight for Windows 1.13.0.1
 installer.</p>
@@ -374,12 +374,11 @@ Code only. Target platform is Windows with Python
 <h3 id="migrations">14.2 Migrations</h3>
 <p>Production bootstrap is <code>False</code>. Tables are created only
 through explicit, programmatic migrations invoked from the package
-migrations module: <code>migrations.upgrade(engine)</code> followed by
-<code>migrations.assert_ready(engine)</code>. Parks 0.2.0 does
-<strong>not</strong> add a migration CLI, and this manual does not
-invent command-line syntax for migrations. Operators should call the
-migrations module from their own deployment code and rely on
-<code>assert_ready</code> to fail closed if the schema is not ready.</p>
+migrations module. Parks 0.2.0 does <strong>not</strong> add a migration
+CLI, and this manual does not invent command-line syntax for migrations.
+Operators should call the migrations module from their own deployment
+code and rely on its readiness check to fail closed if the schema is not
+ready.</p>
 <h3 id="encrypted-keys-and-portal-csrf">14.3 Encrypted keys and portal
 CSRF</h3>
 <p>Profile encryption keys are held encrypted and are not present in

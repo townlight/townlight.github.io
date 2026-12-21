@@ -179,7 +179,7 @@
                     "value": {
                       "detail": {
                         "code": "UPDATE_USER_INVALID_PASSWORD",
-                        "reason": "Password should be least 3 characters"
+                        "reason": "Password should be at least 3 characters"
                       }
                     }
                   }
@@ -327,7 +327,7 @@
                     "value": {
                       "detail": {
                         "code": "UPDATE_USER_INVALID_PASSWORD",
-                        "reason": "Password should be least 3 characters"
+                        "reason": "Password should be at least 3 characters"
                       }
                     }
                   }

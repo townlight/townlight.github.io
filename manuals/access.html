@@ -58,7 +58,7 @@ historical acceptance</h3>
 href="https://github.com/townlight/townlight/releases/download/townlight-beta-1-windows-1.7.0.1/ACCEPTANCE-Windows-1.7.0.1.md">Windows
 1.7.0.1 acceptance</a> recorded installed export, restart and recovery
 results and covered the installed staff workflow.</p>
-<p>Windows x64 Beta 1 · MSI 1.13.0.1</p>
+<p>Townlight for Windows 1.13.0.1 (signed public beta)</p>
 <p>Windows 1.8.1.1 added shared meeting imports for 31 source families,
 with 34 supported source/format pairs. Installed Windows Sandbox checks
 exercised preview, save and durable readback using public captures and
@@ -81,8 +81,8 @@ support service</a></li>
 </ul>
 <p><span id="townlight_access-user-manual"></span></p>
 <h1 id="townlight-access-user-manual">Townlight Access User Manual</h1>
-<h2 id="shared-meeting-imports-windows-1.8.1.1">Shared meeting imports ·
-Windows 1.8.1.1</h2>
+<h2 id="earlier-release-shared-meeting-imports-windows-1.8.1.1">Earlier
+release: shared meeting imports · Windows 1.8.1.1</h2>
 <p>Windows 1.8.1.1 added shared meeting imports for 31 source families,
 with 34 supported source/format pairs. Installed Windows Sandbox checks
 exercised preview, save and durable readback using public captures and
@@ -142,9 +142,8 @@ and advisory limits. Draft exports include the retained source/output
 pair and review status. Back up the complete profile using System Health
 and restore only a matching new-format backup. The <a
 href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Windows
-1.13.0.1 acceptance</a> records installed backup and recovery checks.
-Real-model rewrite and Spanish drafts passed in a 16 GiB Sandbox; the 8
-GiB attempts timed out and saved no draft.</p>
+1.13.0.1 acceptance</a> records installed backup and recovery
+checks.</p>
 <p>No automated result certifies ADA compliance, creates an
 accessible/tagged PDF, approves publication or replaces a qualified
 translator or ADA coordinator.</p>
@@ -154,8 +153,8 @@ planning helpers. Its Spanish and Vietnamese responses are fixed
 samples, <strong>not translations of the supplied source</strong>. Its
 deterministic jargon substitutions are separate from the Windows model
 workflow. A shared write token proves possession of that token; it does
-not establish an individual staff identity. Standalone audit records use
-<code>shared-token-staff</code> for that reason.</p>
+not establish an individual staff identity. Standalone audit records
+show the shared token as the actor for that reason.</p>
 <p>Standalone saved-review exports now return a complete Markdown
 artifact with source, findings and relevant audit provenance, plus its
 SHA-256. The staff page offers that actual artifact for download. Other
@@ -529,12 +528,6 @@ backup/restore round-trip for the dev fallback).</li>
 <p>Readiness: poll <code>GET /ready</code> (or
 <code>/api/v1/townlight_access/readiness</code>) — <code>ready</code>
 when the schema can be created and verified.</p>
-<p>Local verification (mirrors CI; the release gate requires a real
-PostgreSQL):</p>
-<pre><code>python scripts/install-core-candidate.py
-python -m pip install -e &quot;.[dev]&quot;
-# Set TOWNLIGHT_ACCESS_POSTGRES_TEST_URL to an owned disposable database.
-bash scripts/verify-release.sh</code></pre>
 <h3 id="integration">Integration</h3>
 <p>Townlight Access <strong>depends on Townlight Core</strong>;
 Townlight Core does not depend on Townlight Access. It publishes

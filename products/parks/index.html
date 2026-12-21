@@ -360,7 +360,7 @@
       <div class="columns">
         <div>
           <h3>Roles and access</h3>
-          <p>Existing roles remain <code>local-admin</code>, <code>city-staff</code>, and <code>clerk</code>. Records archive permission is separate. Parks reuses the shared command/session proof and allocation-receipt approach used by 311 and Communications.</p>
+          <p>Existing roles remain <code>local-admin</code>, <code>city-staff</code>, and <code>clerk</code>. Records archive permission is separate. Parks uses the same secure staff sign-in and approval-recording approach as 311 and Communications.</p>
           <p>Ordinary city staff use the signed Windows suite installer.</p>
         </div>
 
@@ -372,8 +372,8 @@
 
         <div>
           <h3>Configuration</h3>
-          <p>Target Windows, Python <code>&gt;=3.11</code>. Package <code>townlight-parks==0.2.0</code>; import <code>townlight_parks</code>; Core target <code>townlight-core==1.3.0.dev4</code>.</p>
-          <p>Database schema: <code>townlight_parks</code>. Production bootstrap is <code>False</code>; tables are created only through explicit programmatic migrations (<code>migrations.upgrade(engine)</code>, then <code>migrations.assert_ready(engine)</code> via the package migrations module). </p>
+          <p>Parks runs inside Townlight for Windows 1.13.0.1 and uses Townlight Core 1.3.0.dev4. City staff use the signed Windows application; no package installation is required.</p>
+          <p>The Windows suite manages the Parks database schema and its updates during setup and upgrade.</p>
           <p>Configure database credentials and hosted payment secrets outside source control. Do not place secrets or card details in configuration files, logs, or the repository.</p>
         </div>
       </div>

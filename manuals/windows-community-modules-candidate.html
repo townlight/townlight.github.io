@@ -57,8 +57,8 @@ Guide</h1>
 <code>0.5.0</code>.</p>
 <p>This guide documents the Windows release of Townlight 311, Townlight
 Communications, and Townlight Parks. It is an operator, administrator,
-and integration reference for the supplied source tree and manuals.
-Target platform: Windows.</p>
+and integration reference for the installed software and manuals. Target
+platform: Windows.</p>
 <ul>
 <li><a
 href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Download
@@ -71,9 +71,9 @@ href="https://github.com/townlight/townlight/releases/download/townlight-windows
 and limits</a>.</li>
 <li>Existing staff authentication and native session proof remain the
 access model.</li>
-<li>The manuals and source tree are the source of truth. Where a UI
-label, endpoint, or command is not present in the supplied material,
-this guide describes it as a configuration reference or integration
+<li>The manuals are the reference. Where a UI label, endpoint, or
+command is not documented in the installed software or manuals, this
+guide describes it as a configuration reference or integration
 question.</li>
 </ul>
 <hr />
@@ -86,10 +86,7 @@ question.</li>
 <li><code>records-staff</code></li>
 <li><code>code-staff</code></li>
 </ul>
-<p>The supplied role maps in <code>desktop/src-tauri/src/auth.rs</code>
-and
-<code>records/backend/townlight_records/auth/desktop_session.py</code>
-agree on module access.</p>
+<p>The desktop and Records role maps agree on module access.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -159,16 +156,16 @@ Communications article, or Parks maintenance link does not by itself
 grant Records archive/read-back or Data export. Those capabilities
 follow the module map and the configured administrative surface.</p>
 <p>Records archive/read-back is controlled by
-<code>townlight_records</code> module access. In the supplied role map,
+<code>townlight_records</code> module access. In the role map,
 <code>local-admin</code>, <code>city-staff</code>, and
 <code>records-staff</code> have that module; Clerk and
 <code>code-staff</code> do not. Code is controlled by
 <code>townlight_code</code> module access; <code>local-admin</code>,
 <code>city-staff</code>, and <code>code-staff</code> have that module;
 Clerk and <code>records-staff</code> do not.</p>
-<p>Staff-user creation in <code>auth.rs</code> accepts
-<code>city-staff</code>, <code>clerk</code>, <code>records-staff</code>,
-and <code>code-staff</code>. The first admin role is
+<p>Staff-user creation accepts <code>city-staff</code>,
+<code>clerk</code>, <code>records-staff</code>, and
+<code>code-staff</code>. The first admin role is
 <code>local-admin</code>. Local staff sessions expire after 12 hours and
 are authenticated with an HMAC session hash stored in
 <code>local-session.json</code>. The runtime validates the current
@@ -227,9 +224,8 @@ written plus the operation history.</li>
 start without it.</li>
 <li>For profiles that require PostgreSQL, <code>DATABASE_URL</code> is a
 PostgreSQL URL.</li>
-<li>311 migrations are required. In the supplied source, the runtime
-refuses to start 311 routes when <code>townlight_311</code> migrations
-are not applied.</li>
+<li>311 migrations are required. The runtime refuses to start 311 routes
+when 311 migrations are not applied.</li>
 <li>If the 311 module cannot import, <code>/health</code> reports the
 module error.</li>
 <li>Notification states are <code>sent</code>, <code>pending</code>,
@@ -280,7 +276,7 @@ publication, correction, and withdrawal — diagram 3</figcaption>
 <ul>
 <li>Create or reopen a draft.</li>
 <li>Select sources from the module sources exposed by the runtime. The
-supplied source includes a Parks source resolver.</li>
+runtime includes a Parks source resolver.</li>
 <li>Save the draft and run an Access check.</li>
 <li>Review and approve one exact revision. Approval applies to that
 revision only. Later edits clear it.</li>
@@ -333,15 +329,14 @@ reporting, not subscriber lists.</li>
 </ul>
 <p>Failures and constraints:</p>
 <ul>
-<li>Communications migrations are required. In the supplied source, the
-runtime refuses to start Communications when
-<code>townlight_comms</code> migrations are not applied.</li>
+<li>Communications migrations are required. The runtime refuses to start
+Communications when Communications migrations are not applied.</li>
 <li>Browser requests use a fixed native command allowlist and cannot
 choose arbitrary URLs.</li>
 <li>Portal inbound operations use encrypted authenticated inbox and pump
 patterns. The desktop service remains private.</li>
-<li>Production uses a real PostgreSQL schema with explicit migration.
-SQLite translation is for tests, and production bootstrap is false.</li>
+<li>Production uses a real PostgreSQL schema with explicit
+migration.</li>
 <li>Revisions are immutable and approval binds the exact public-content
 hash.</li>
 <li>Optimistic revisions and database transactions prevent two-PC lost
@@ -357,11 +352,8 @@ configuration.</li>
 </ul>
 <h4 id="communications-parks-source-resolver">Communications Parks
 source resolver</h4>
-<p>The Parks communications adapter is implemented in the supplied
-source at
-<code>desktop/runtime/python-services/townlight_runtime/communications_parks_sources.py</code>.
-It resolves Parks sources through the fixed internal application after
-native proof validation.</p>
+<p>The Parks communications adapter resolves Parks sources through the
+fixed internal application after native proof validation.</p>
 <p>Supported source identifiers:</p>
 <ul>
 <li><code>program:&lt;uuid&gt;</code>: fetches
@@ -518,12 +510,10 @@ tracking identifiers.</li>
 </ul>
 <p>Parks failures and constraints:</p>
 <ul>
-<li>Parks migrations are required. In the supplied source, the runtime
-refuses to start Parks when <code>townlight_parks</code> migrations are
-not applied.</li>
-<li>Production bootstrap is <code>False</code>. Tables are created only
-through explicit, programmatic migrations from the package migrations
-module. This guide does not invent migration command-line syntax.</li>
+<li>Parks migrations are required. The runtime refuses to start Parks
+when Parks migrations are not applied.</li>
+<li>Tables are created only through the suite’s database migration step.
+This guide does not invent migration command-line syntax.</li>
 <li>The optional hosted Stripe path is documented as when-configured.
 Live payment processing is not verified in this release.</li>
 <li>Notifications are queued. Queued is not delivered.</li>
@@ -595,9 +585,10 @@ private.</li>
 <p><code>TOWNLIGHT_SECRET_KEY</code>, <code>TOWNLIGHT_DEBUG</code>,
 <code>TOWNLIGHT_ALLOWED_HOSTS</code>,
 <code>TOWNLIGHT_CSRF_TRUSTED_ORIGINS</code>,
-<code>TOWNLIGHT_TRUST_TLS_PROXY</code>, <code>TOWNLIGHT_DB</code>,
-<code>TOWNLIGHT_STATIC_ROOT</code>, <code>TOWNLIGHT_MEDIA_ROOT</code>,
-<code>TOWNLIGHT_BRAND</code>, <code>TOWNLIGHT_BASE_URL</code>,
+<code>TOWNLIGHT_TRUST_TLS_PROXY</code>,
+<code>TOWNLIGHT_DATABASE_URL</code>, <code>TOWNLIGHT_STATIC_ROOT</code>,
+<code>TOWNLIGHT_MEDIA_ROOT</code>, <code>TOWNLIGHT_BRAND</code>,
+<code>TOWNLIGHT_BASE_URL</code>,
 <code>TOWNLIGHT_RELEASE_ROOT</code>.</p>
 <p>These portal settings are not configured by the Windows
 installer.</p>
@@ -625,9 +616,9 @@ copy alone is not public; separate explicit approval authorizes
 export.</p>
 <hr />
 <h2 id="configuration-reference">5. Configuration reference</h2>
-<p>Only environment names present in the supplied source or manuals are
-listed. This is a configuration reference, not an installation script.
-Secret values are kept out of this guide.</p>
+<p>Only configuration names documented for the installed software or in
+the manuals are listed. This is a configuration reference, not an
+installation script. Secret values are kept out of this guide.</p>
 <h3 id="native-runtime">Native runtime</h3>
 <table>
 <colgroup>
@@ -643,11 +634,11 @@ Secret values are kept out of this guide.</p>
 <tbody>
 <tr>
 <td><code>TOWNLIGHT_PRODUCT_PROFILE</code></td>
-<td>Selects the product profile. Default in source is
-<code>records-beta</code>. In the supplied source, the 311,
-Communications, and Parks routers/repositories are wired under the
-<code>inspections-preview</code> profile. Other profile values are
-defined in source.</td>
+<td>Selects the product profile. The profile labeled Townlight
+Inspections candidate (it installs all 22 modules) is the profile
+Windows 1.13.0.1 installs and enables the 311, Communications, and Parks
+routes. Other profile values are defined in the product
+configuration.</td>
 </tr>
 <tr>
 <td><code>DATABASE_URL</code></td>
@@ -814,13 +805,11 @@ statuses are as stated in Section 3.1.</li>
 choose arbitrary URLs.</li>
 <li>Revisions are immutable and approval binds the exact public-content
 hash.</li>
-<li>The supplied Parks resolver handles
-<code>program:&lt;uuid&gt;</code> and
+<li>The Parks resolver handles <code>program:&lt;uuid&gt;</code> and
 <code>resource:&lt;uuid&gt;:closure:&lt;uuid&gt;</code> source
 identifiers as described in Section 3.2.</li>
 <li>Exact JSON field lists for every Communications command are not
-reproduced in the supplied material. Use the source contract and the
-staff UI.</li>
+reproduced in this guide. Use the source contract and the staff UI.</li>
 </ul>
 <h3 id="parks">Parks</h3>
 <ul>
@@ -832,9 +821,9 @@ staff UI.</li>
 with <code>public_only=True</code></li>
 <li><code>GET /desktop/v1/parks/resources/{resource_id}/closures</code></li>
 </ul></li>
-<li>The supplied manuals describe public catalogue and availability
-responses, private staff workflows, and native bridges. They do not
-publish a complete Parks HTTP endpoint list.</li>
+<li>The manuals describe public catalogue and availability responses,
+private staff workflows, and native bridges. They do not publish a
+complete Parks HTTP endpoint list.</li>
 <li>Public pages expose catalogue and availability only. They do not
 expose household, participant, minor, accommodation, contact,
 attachment, or private tracking details.</li>
@@ -894,7 +883,7 @@ reconciliation state.</td>
 </tr>
 <tr>
 <td>Portal</td>
-<td>The portal database selected by <code>TOWNLIGHT_DB</code>,
+<td>The portal database selected by <code>TOWNLIGHT_DATABASE_URL</code>,
 <code>TOWNLIGHT_MEDIA_ROOT</code>, and
 <code>TOWNLIGHT_RELEASE_ROOT</code>.</td>
 </tr>
@@ -917,9 +906,8 @@ until the host re-verifies.</li>
 <li>Ambiguous provider outcomes are reconciled before retry.</li>
 <li>If restoring to an earlier host queue, reconcile its state against
 the website before sending further revisions.</li>
-<li>Upgrade from Windows 1.9.3.2 preserved the existing profile. See the
-release acceptance for the tested backup, restore and uninstall
-paths.</li>
+<li>Follow the release acceptance for the tested backup, restore and
+uninstall paths.</li>
 </ul>
 <hr />
 <h2 id="troubleshooting">8. Troubleshooting</h2>
@@ -971,9 +959,9 @@ the profile and database before expecting domain routes to serve.</td>
 </tr>
 <tr>
 <td>311, Communications, or Parks refuses to start</td>
-<td>Check the corresponding package migrations. The supplied source
-refuses to start service requests, Communications, or Parks when their
-migrations are not ready.</td>
+<td>Check the corresponding package migrations. The runtime refuses to
+start service requests, Communications, or Parks when their migrations
+are not ready.</td>
 </tr>
 <tr>
 <td>Code readiness reports a Code schema problem</td>
@@ -1046,12 +1034,12 @@ configure SMTP. The public portal is a separate configured
 deployment.</li>
 <li><strong>No live Stripe claim:</strong> The hosted Stripe adapter is
 optional and no live charge is verified in this release.</li>
-<li><strong>Communications Parks source adapter:</strong> The supplied
-source implements the Parks source resolver. See the release acceptance
+<li><strong>Communications Parks source adapter:</strong> The Windows
+release implements the Parks source resolver. See the release acceptance
 for exercised source types.</li>
 <li><strong>Parks HTTP contract:</strong> A complete Parks HTTP endpoint
-list is not present in the supplied material. The source-confirmed
-routes used by the Communications resolver are listed in Section 6.</li>
+list is not present in this guide. The documented routes used by the
+Communications resolver are listed in Section 6.</li>
 <li><strong>Migration syntax:</strong> Parks migrations are
 programmatic. This guide does not invent command-line syntax for
 migrations.</li>

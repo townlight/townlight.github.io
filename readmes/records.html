@@ -138,9 +138,9 @@ delivery. This is a Suite integration, not a standalone Records
 release.</p>
 <p>Acceptance used synthetic data and a test portal on the physical
 Windows host with a clean Windows Sandbox guest on the same PC. It does
-not establish recovery on another computer or account, production portal
-or city network operation, direct MSI upgrade from an earlier version,
-new hardware or broadcast acceptance, or PDF/UA and full
+not establish recovery under another Windows account, on a production
+portal or in city network operation, direct MSI upgrade from an earlier
+version, new hardware or broadcast acceptance, or PDF/UA and full
 assistive-technology review.</p>
 <p><a
 href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.2.1">Release
@@ -149,17 +149,11 @@ href="https://github.com/townlight/townlight/releases/download/townlight-windows
 and limits</a> · <a
 href="https://townlight.github.io/manuals/windows-staff-workflows.html">Windows
 staff workflow guide</a></p>
-<p>Windows x64 Beta 1 · MSI 1.13.0.1</p>
+<p>Townlight for Windows 1.13.0.1 (signed public beta)</p>
 <p>The previous <a
 href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.0.1/ACCEPTANCE-Windows-1.9.0.1.md">Windows
 1.9.0.1 acceptance</a> remains available for its recorder and Records
 handoff evidence.</p>
-<p>Windows 1.8.1.1 added shared meeting imports for 31 source families,
-with 34 supported source/format pairs. Installed Windows Sandbox checks
-exercised preview, save and durable readback using public captures and
-fixtures, plus the documented Townlight handoffs. These checks do not
-establish automatic discovery on every live portal or a complete retest
-of every module.</p>
 <ul>
 <li><a href="https://townlight.github.io/manuals/records.html#townlight-records-manual" id="toc-townlight-records-manual">Townlight
 Records Manual</a>
@@ -351,7 +345,8 @@ data.</td>
 <p>For a new city, install the signed Townlight Windows 1.13.0.1 MSI and
 complete first-run under the intended named Windows account with an
 empty database and a new profile. Current release acceptance: <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">ACCEPTANCE-Windows-1.13.0.1.md</a>.</p>
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Acceptance
+and limits</a>.</p>
 <ol type="1">
 <li>Download the signed MSI, matching source companion and checksums
 from the <a
@@ -362,9 +357,9 @@ See the <a
 href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Windows
 acceptance summary</a> for the tested setup.</li>
 <li>Launch Townlight under the intended Windows account and choose
-storage folders. On the setup screen, choose the full bundled profile
-labeled <strong>Townlight Inspections candidate</strong>; it includes
-all 22 modules: Core, Records, Meetings, Code, Access, Notice, Zoning,
+storage folders. On the setup screen, choose the profile labeled
+<strong>Townlight Inspections candidate</strong> (it installs all 22
+modules): Core, Records, Meetings, Code, Access, Notice, Zoning,
 Planning, Permitting, Inspections, Boards &amp; Commissions, Contracts,
 Procurement, Data, Budget, Grants, 311, Communications, Parks,
 Utilities, Library and Elections.</li>
@@ -378,11 +373,11 @@ appears, choose it and follow its prompts, otherwise skip it.</li>
 <li>Create named staff through Settings. Import authorized sources using
 each product’s source library. All examples in this package are
 synthetic; they are not municipal authority.</li>
-<li>Set up Station during first run with the full profile or with
-Meetings and Records selected. On an existing installation, open
-Settings → Modules → Townlight Station → Set up meeting recording.
-Configure vision explicitly only if automatic photo drafting is
-selected.</li>
+<li>Set up Station during first run with the profile labeled Townlight
+Inspections candidate or with Meetings and Records selected. On an
+existing installation, open Settings → Modules → Townlight Station → Set
+up meeting recording. Configure vision explicitly only if automatic
+photo drafting is selected.</li>
 </ol>
 <h2 id="daily-workflow">Daily workflow</h2>
 <p><span id="workflow-1"></span></p>
@@ -496,33 +491,19 @@ notifications and local intake</h2>
 <h3 id="record-a-fee-line-or-waiver">Record a fee line or waiver</h3>
 <p>Open the saved request’s existing fee controls. Enter the
 description, adopted schedule/source basis and exact amount in dollars
-and cents. For example, a synthetic line can use description “Synthetic
-reproduction,” basis “Fictional test schedule” and amount
-<code>12.50</code>. Save and reopen the request. Inspect
-<code>fee_line_items</code>, <code>fee_status</code> and the resulting
-estimate. The native line validator accepts positive exact cents;
-additional fractional cents, negative values and a zero line are
-refused.</p>
+and cents. Save and reopen the request. Inspect the fee line items, fee
+status and the resulting estimate. The native line validator accepts
+positive exact cents; additional fractional cents, negative values and a
+zero line are refused.</p>
 <p>To waive the request fee, record the actual waiver reason and save
 through the waiver control. Reopen the request and confirm waived status
 and the zero-dollar waiver explanation. Adding a later line preserves
 the waiver in the current workflow; do not assume it reinstates a
 payable balance. These are Records workflow amounts and decisions, not
 an official permit-fee calculator or payment service.</p>
-<p>A trusted native client uses <code>records_domain_request</code> with
-<code>operation: 'apply'</code>, the real <code>request_id</code>, and
-<code>action</code>/<code>payload</code> fields from the fragments below
-at the same level as <code>operation</code> and <code>request_id</code>.
-Examples of command payloads follow; IDs and permissions still come from
-the signed-in synthetic account.</p>
-<div class="sourceCode" id="cb1"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;action&quot;</span><span class="fu">:</span><span class="st">&quot;add-records-fee-line&quot;</span><span class="fu">,</span><span class="dt">&quot;payload&quot;</span><span class="fu">:{</span><span class="dt">&quot;feeLineDescription&quot;</span><span class="fu">:</span><span class="st">&quot;Synthetic reproduction&quot;</span><span class="fu">,</span><span class="dt">&quot;feeScheduleBasis&quot;</span><span class="fu">:</span><span class="st">&quot;Fictional test schedule&quot;</span><span class="fu">,</span><span class="dt">&quot;feeLineAmount&quot;</span><span class="fu">:</span><span class="st">&quot;12.50&quot;</span><span class="fu">}}</span></span></code></pre></div>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;action&quot;</span><span class="fu">:</span><span class="st">&quot;waive-records-fee&quot;</span><span class="fu">,</span><span class="dt">&quot;payload&quot;</span><span class="fu">:{</span><span class="dt">&quot;feeWaiverReason&quot;</span><span class="fu">:</span><span class="st">&quot;Synthetic public-interest exercise&quot;</span><span class="fu">}}</span></span></code></pre></div>
-<p>Use the exact outer apply contract in the API reference rather than
-sending these command fragments to an arbitrary URL. After either
-operation, read the request again; a saved amount does not approve or
-fulfill the response.</p>
+<p>Command payload examples are in the Records API reference. After
+either operation, read the request again; a saved amount does not
+approve or fulfill the response.</p>
 <h3 id="save-staff-and-requester-messages">Save staff and requester
 messages</h3>
 <p>In the saved request, enter a message and use its explicit send/save
@@ -559,24 +540,20 @@ or recipient is a failure, not delivery.</p>
 <code>SMTP_FROM_EMAIL</code> and <code>SMTP_USE_TLS</code>. Keep secrets
 in protected process configuration. Inspect the actual setting
 names/defaults in that reference before selecting a mail server. This
-beta has no automatic failed-entry retry or native “Retry email” button:
-failed rows are not selected by the queued-only delivery loop. Preserve
-errors and resolve the cause through the owning deployment’s supported
-process; do not invent a retry or reset database rows by hand. The
-native notification “sent” acknowledgement is not an SMTP transmission
-receipt. External mail remains a separately selected deployment
-configuration, not a requirement to send email during synthetic
-development.</p>
+beta does not retry a failed email automatically and has no native
+“Retry email” button; failed rows are not sent again by the queued
+delivery loop. Preserve the error and resolve the cause through the
+supported process. The native notification “sent” acknowledgement is not
+an SMTP transmission receipt. External mail remains a separately
+selected deployment configuration, not a requirement to send email
+during synthetic development.</p>
 <h3 id="exercise-existing-local-public-intake-and-tracking">Exercise
 existing local public intake and tracking</h3>
 <p>This is the existing local contract, not a new internet portal
 deployment. Under the application’s configured portal posture, a
-synthetic client can submit
-<code>POST /desktop/v1/public/requests</code> with:</p>
-<div class="sourceCode" id="cb3"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;requester&quot;</span><span class="fu">:</span><span class="st">&quot;Synthetic resident&quot;</span><span class="fu">,</span><span class="dt">&quot;requesterContact&quot;</span><span class="fu">:</span><span class="st">&quot;synthetic@example.invalid&quot;</span><span class="fu">,</span><span class="dt">&quot;summary&quot;</span><span class="fu">:</span><span class="st">&quot;Synthetic minutes request&quot;</span><span class="fu">,</span><span class="dt">&quot;deadline&quot;</span><span class="fu">:</span><span class="st">&quot;&quot;</span><span class="fu">}</span></span></code></pre></div>
-<p>Retain the returned tracking information privately.
-<code>POST /desktop/v1/public/lookup</code> requires
+resident intake request can be submitted through the public request API
+described in the API reference. Retain the returned tracking information
+privately. <code>POST /desktop/v1/public/lookup</code> requires
 <strong>both</strong> <code>trackingNumber</code> and matching
 <code>requesterContact</code>; it returns the permitted public status
 rather than staff notes. <code>/desktop/v1/public/messages</code>
@@ -585,18 +562,17 @@ status/response detail and treat a portal-mode or identity refusal as a
 refusal. Do not remove that gate, expose tracking/contact values in logs
 or assume that changing <code>PORTAL_MODE</code> commissions a public
 website. Named staff still use their own authenticated workspace.</p>
-<p>Source contracts: <code>app/desktop_bridge/schemas.py</code>,
-<code>app/requests/workflow.py</code>, notification service/router/SMTP
-delivery, and the public desktop bridge routes. Full outer command
-shapes and endpoint authentication remain in the Records API
-reference.</p>
+<p>Source contracts: the Records desktop bridge schemas and request
+workflow, notification service/router/SMTP delivery, and the public
+desktop bridge routes. Full outer command shapes and endpoint
+authentication remain in the Records API reference.</p>
 <h2 id="technical-specifications">Technical specifications</h2>
 <h3 id="runtime-and-storage">Runtime and storage</h3>
 <p>The 1.9.1.1 physical Station camera and microphone test applies only
 to that historical release. Current Windows 1.13.0.1 acceptance is
 documented in the release summary. Its native shell uses <strong>Rust
 2021, Tauri 2 and Microsoft WebView2</strong>; browser assets are
-JavaScript built with <strong>Vite 8.1.6</strong>. This describes the
+JavaScript built with <strong>Vite 8.4.2</strong>. This describes the
 native desktop frontend; Station has a separate React operator,
 specified below or in its product manual. Canonical business workflows
 use bundled <strong>CPython 3.13.5, FastAPI, Pydantic, SQLAlchemy and
@@ -613,13 +589,13 @@ not internet endpoints. The runtime has health, module and readiness
 endpoints; readiness is stronger than process existence. The task queue
 is the existing local Core task infrastructure, not an assertion that a
 separate Redis service is required for this desktop composition.</p>
-<p>The default native profile is <code>%LOCALAPPDATA%\CivicSuite</code>;
-the historical directory name remains part of compatibility. Do not
-rename it to Townlight. A configured <code>TOWNLIGHT_PROFILE_ROOT</code>
-must be absolute. Local configuration and secrets live under that
-profile; protected managed files and database state must be backed up
-coherently. Source/runtime identity is distinct from a product’s display
-label.</p>
+<p>The default native profile is the application-data folder Townlight
+creates for your Windows account; the historical directory name remains
+part of compatibility. Do not rename it. A configured
+<code>TOWNLIGHT_PROFILE_ROOT</code> must be absolute. Local
+configuration and secrets live under that profile; protected managed
+files and database state must be backed up coherently. Source/runtime
+identity is distinct from a product’s display label.</p>
 <h3 id="data-and-consistency">Data and consistency</h3>
 <p>Requests; assignments and deadlines; search sessions; evidence
 attachments and original hashes; release copies; exemption decisions;
@@ -653,10 +629,11 @@ administration</h2>
 configuration</h3>
 <p>Use Setup, Settings and System Health for supported staff operation.
 Administrators provision folders, backup storage, named accounts and the
-city profile. Select <code>inspections-preview</code> for the bounded
-desktop composition, including Access and Notice. Station remains a
-separate service boundary. Do not use a standalone product’s demo server
-as a substitute for the installed workspace.</p>
+city profile. Select the profile labeled <strong>Townlight Inspections
+candidate</strong> (it installs all 22 modules) for the bounded desktop
+composition, including Access and Notice. Station remains a separate
+service boundary. Do not use a standalone product’s demo server as a
+substitute for the installed workspace.</p>
 <p>Technical deployments use <code>TOWNLIGHT_PRODUCT_PROFILE</code>,
 <code>TOWNLIGHT_PROFILE_ROOT</code>, <code>DATABASE_URL</code>,
 <code>TOWNLIGHT_RUNTIME_PORT</code>, <code>PORTAL_MODE</code> and the
@@ -710,10 +687,10 @@ frontend/development environment with <code>invoke</code> imported from
 <code>@tauri-apps/api/core</code>. It is not a command for an arbitrary
 web page or an instruction for nontechnical staff. IDs must come from
 records created in an isolated synthetic exercise.</p>
-<div class="sourceCode" id="cb4"><pre
-class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { invoke } <span class="im">from</span> <span class="st">&#39;@tauri-apps/api/core&#39;</span><span class="op">;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> result <span class="op">=</span> <span class="cf">await</span> <span class="fu">invoke</span>(<span class="st">&#39;records_domain_request&#39;</span><span class="op">,</span> {<span class="dt">request</span><span class="op">:</span> {<span class="dt">operation</span><span class="op">:</span> <span class="st">&#39;view&#39;</span><span class="op">,</span> <span class="dt">request_id</span><span class="op">:</span> requestId}})<span class="op">;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(result)<span class="op">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { invoke } <span class="im">from</span> <span class="st">&#39;@tauri-apps/api/core&#39;</span><span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> result <span class="op">=</span> <span class="cf">await</span> <span class="fu">invoke</span>(<span class="st">&#39;records_domain_request&#39;</span><span class="op">,</span> {<span class="dt">request</span><span class="op">:</span> {<span class="dt">operation</span><span class="op">:</span> <span class="st">&#39;view&#39;</span><span class="op">,</span> <span class="dt">request_id</span><span class="op">:</span> requestId}})<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(result)<span class="op">;</span></span></code></pre></div>
 <h3 id="trusted-local-http-example">Trusted local HTTP example</h3>
 <p>An administrator/developer can inspect an already-configured isolated
 runtime from a trusted local process. This PowerShell example reads the
@@ -721,13 +698,13 @@ signed-in synthetic profile’s existing proof into memory; it does not
 create a user, seed a session, reveal the proof in output or bypass a
 permission check. Do not use real city data in development examples. A
 read response does not prove approval or publication.</p>
-<div class="sourceCode" id="cb5"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">$profilePath</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$env</span><span class="op">:</span><span class="va">LOCALAPPDATA</span> <span class="st">&#39;CivicSuite&#39;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="va">$sessionPath</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$profilePath</span> <span class="st">&#39;config\local-session.json&#39;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="va">$session</span> <span class="op">=</span> <span class="fu">Get-Content</span> <span class="op">-</span>LiteralPath <span class="va">$sessionPath</span> <span class="op">-</span>Raw <span class="op">|</span> <span class="fu">ConvertFrom-Json</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="va">$headers</span> <span class="op">=</span> @<span class="op">{</span> <span class="st">&#39;X-Townlight-Session&#39;</span> <span class="op">=</span> <span class="va">$session</span><span class="op">.</span><span class="fu">session_hash</span> <span class="op">}</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">Invoke-RestMethod</span> <span class="op">-</span>Uri <span class="st">&#39;http://127.0.0.1:15480/desktop/v1/records-state&#39;</span> <span class="op">-</span>Headers <span class="va">$headers</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">Remove-Variable</span> session<span class="op">,</span> headers</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">$profilePath</span> <span class="op">=</span> <span class="st">&#39;&lt;your Townlight native profile folder&gt;&#39;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">$sessionPath</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$profilePath</span> <span class="st">&#39;config\local-session.json&#39;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="va">$session</span> <span class="op">=</span> <span class="fu">Get-Content</span> <span class="op">-</span>LiteralPath <span class="va">$sessionPath</span> <span class="op">-</span>Raw <span class="op">|</span> <span class="fu">ConvertFrom-Json</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="va">$headers</span> <span class="op">=</span> @<span class="op">{</span> <span class="st">&#39;X-Townlight-Session&#39;</span> <span class="op">=</span> <span class="va">$session</span><span class="op">.</span><span class="fu">session_hash</span> <span class="op">}</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">Invoke-RestMethod</span> <span class="op">-</span>Uri <span class="st">&#39;http://127.0.0.1:15480/desktop/v1/records-state&#39;</span> <span class="op">-</span>Headers <span class="va">$headers</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">Remove-Variable</span> session<span class="op">,</span> headers</span></code></pre></div>
 <h3 id="a-synthetic-write-with-subsequent-readback">A synthetic write
 with subsequent readback</h3>
 <p>This example demonstrates the existing Meetings HTTP contract in an
@@ -735,24 +712,24 @@ isolated exercise. It is intentionally fictional. It does not start a
 service. Its authentication setup is included so it can be run
 independently under the signed-in synthetic account. If a write times
 out, inspect current records before repeating it.</p>
-<div class="sourceCode" id="cb6"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">$profilePath</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$env</span><span class="op">:</span><span class="va">LOCALAPPDATA</span> <span class="st">&#39;CivicSuite&#39;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="va">$sessionPath</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$profilePath</span> <span class="st">&#39;config/local-session.json&#39;</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="va">$session</span> <span class="op">=</span> <span class="fu">Get-Content</span> <span class="op">-</span>LiteralPath <span class="va">$sessionPath</span> <span class="op">-</span>Raw <span class="op">|</span> <span class="fu">ConvertFrom-Json</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="va">$headers</span> <span class="op">=</span> @<span class="op">{</span> <span class="st">&#39;X-Townlight-Session&#39;</span> <span class="op">=</span> <span class="va">$session</span><span class="op">.</span><span class="fu">session_hash</span> <span class="op">}</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="va">$body</span> <span class="op">=</span> @<span class="op">{</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  title <span class="op">=</span> <span class="st">&#39;Synthetic documentation exercise&#39;</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  scheduled_start <span class="op">=</span> <span class="st">&#39;2026-11-05T18:00:00-07:00&#39;</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  location <span class="op">=</span> <span class="st">&#39;Synthetic room&#39;</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  meeting_type <span class="op">=</span> <span class="st">&#39;regular&#39;</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="op">|</span> <span class="fu">ConvertTo-Json</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="va">$meeting</span> <span class="op">=</span> <span class="fu">Invoke-RestMethod</span> <span class="op">-</span>Method Post `</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="op">-</span>Uri <span class="st">&#39;http://127.0.0.1:15480/desktop/v1/meetings/meetings&#39;</span> `</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="op">-</span>Headers <span class="va">$headers</span> <span class="op">-</span>ContentType <span class="st">&#39;application/json&#39;</span> <span class="op">-</span>Body <span class="va">$body</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="fu">Invoke-RestMethod</span> `</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="op">-</span>Uri <span class="op">(</span><span class="st">&#39;http://127.0.0.1:15480/desktop/v1/meetings/meetings/&#39;</span> <span class="op">+</span> <span class="va">$meeting</span><span class="op">.</span><span class="fu">id</span><span class="op">)</span> `</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="op">-</span>Headers <span class="va">$headers</span></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="fu">Remove-Variable</span> session<span class="op">,</span> headers</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">$profilePath</span> <span class="op">=</span> <span class="st">&#39;&lt;your Townlight native profile folder&gt;&#39;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="va">$sessionPath</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$profilePath</span> <span class="st">&#39;config/local-session.json&#39;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="va">$session</span> <span class="op">=</span> <span class="fu">Get-Content</span> <span class="op">-</span>LiteralPath <span class="va">$sessionPath</span> <span class="op">-</span>Raw <span class="op">|</span> <span class="fu">ConvertFrom-Json</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="va">$headers</span> <span class="op">=</span> @<span class="op">{</span> <span class="st">&#39;X-Townlight-Session&#39;</span> <span class="op">=</span> <span class="va">$session</span><span class="op">.</span><span class="fu">session_hash</span> <span class="op">}</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="va">$body</span> <span class="op">=</span> @<span class="op">{</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  title <span class="op">=</span> <span class="st">&#39;Synthetic documentation exercise&#39;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  scheduled_start <span class="op">=</span> <span class="st">&#39;2026-11-05T18:00:00-07:00&#39;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  location <span class="op">=</span> <span class="st">&#39;Synthetic room&#39;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  meeting_type <span class="op">=</span> <span class="st">&#39;regular&#39;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="op">|</span> <span class="fu">ConvertTo-Json</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="va">$meeting</span> <span class="op">=</span> <span class="fu">Invoke-RestMethod</span> <span class="op">-</span>Method Post `</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="op">-</span>Uri <span class="st">&#39;http://127.0.0.1:15480/desktop/v1/meetings/meetings&#39;</span> `</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="op">-</span>Headers <span class="va">$headers</span> <span class="op">-</span>ContentType <span class="st">&#39;application/json&#39;</span> <span class="op">-</span>Body <span class="va">$body</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="fu">Invoke-RestMethod</span> `</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="op">-</span>Uri <span class="op">(</span><span class="st">&#39;http://127.0.0.1:15480/desktop/v1/meetings/meetings/&#39;</span> <span class="op">+</span> <span class="va">$meeting</span><span class="op">.</span><span class="fu">id</span><span class="op">)</span> `</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="op">-</span>Headers <span class="va">$headers</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="fu">Remove-Variable</span> session<span class="op">,</span> headers</span></code></pre></div>
 <p>This write requires Meetings to be enabled and the signed-in staff
 role to permit it. It is a cross-suite integration example; for this
 product’s request models, use the complete technical reference
@@ -776,19 +753,20 @@ desktop or Station boundary. Do not configure an invented
 permissions. The integration surfaces for this beta are native IPC, the
 documented HTTP APIs, source bundle imports, exact exports and the
 existing Station CLI.</p>
-<p>The bundled transcription code includes a <strong>TextFlowKit MCP
-adapter</strong> as a separate source capability. It offers job-based
-<code>transcribe_media</code>, <code>get_transcript</code>,
-<code>list_jobs</code>, <code>get_job_status</code> and
-<code>export_transcript</code>, and additional tools declared in that
-adapter. It uses stdio first and optional Streamable HTTP, with the MCP
-SDK as an optional extra. It is not automatically launched,
-authenticated as Townlight staff or accepted as a Townlight product MCP
-deployment. This documentation does not add such a service.</p>
+<p>The bundled transcription code includes a <strong>optional
+transcription adapter</strong> as a separate source capability. It
+offers job-based <code>transcribe_media</code>,
+<code>get_transcript</code>, <code>list_jobs</code>,
+<code>get_job_status</code> and <code>export_transcript</code>, and
+additional tools declared in that adapter. It uses stdio first and
+optional Streamable HTTP, with the MCP SDK as an optional extra. It is
+not automatically launched, authenticated as Townlight staff or accepted
+as a Townlight product MCP deployment. This documentation does not add
+such a service.</p>
 <p>For a transcription client already provisioned separately, an
 illustrative tool call is:</p>
-<div class="sourceCode" id="cb7"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;name&quot;</span><span class="fu">:</span><span class="st">&quot;get_job_status&quot;</span><span class="fu">,</span><span class="dt">&quot;arguments&quot;</span><span class="fu">:{</span><span class="dt">&quot;job_id&quot;</span><span class="fu">:</span><span class="st">&quot;synthetic-existing-job-id&quot;</span><span class="fu">}}</span></span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;name&quot;</span><span class="fu">:</span><span class="st">&quot;get_job_status&quot;</span><span class="fu">,</span><span class="dt">&quot;arguments&quot;</span><span class="fu">:{</span><span class="dt">&quot;job_id&quot;</span><span class="fu">:</span><span class="st">&quot;synthetic-existing-job-id&quot;</span><span class="fu">}}</span></span></code></pre></div>
 <p>Use a job ID returned by that transcription service. This example
 does not create a Townlight record or bypass its review/Records handoff.
 The exact optional adapter tool signatures are supplied in the <a
@@ -918,13 +896,16 @@ repeat restore.</td>
 </table>
 <h2 id="verified-workflows-and-limits">Verified workflows and
 limits</h2>
-<p>The table records selected synthetic workflows from the original <a
+<h3 id="earlier-release-windows-1.6.0.1-beta-1">Earlier release: Windows
+1.6.0.1 Beta 1</h3>
+<p>The table lists selected synthetic workflows recorded in the original
+<a
 href="https://github.com/townlight/townlight/releases/tag/townlight-beta-1">Windows
-1.6.0.1 Beta 1</a> Sandbox run. Station’s later delivery has <a
+1.6.0.1 Beta 1</a> Sandbox run. Station’s later delivery had <a
 href="https://github.com/townlight/townlight/releases/tag/townlight-beta-1-station-delivery">separate
-Windows 1.6.0.1 acceptance</a>. See the <a
+Windows 1.6.0.1 acceptance</a>. The <a
 href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.8.0.1/ACCEPTANCE-Windows-1.8.0.1.md">Windows
-1.8.0.1 acceptance summary</a> for the workflows and upgrade path
+1.8.0.1 acceptance summary</a> recorded the workflows and upgrade path
 exercised on the previous 1.8.0.1 MSI.</p>
 <table>
 <colgroup>
@@ -949,12 +930,12 @@ package exports, fulfillment/readback and native workspace.</td>
 </tr>
 </tbody>
 </table>
-<p>The Windows 1.8.0.1 acceptance covers the tested installation paths
+<p>The Windows 1.8.0.1 acceptance covered the tested installation paths
 and selected synthetic workflows, including Boards &amp; Commissions,
-Contracts, and Procurement. Earlier results apply to their original
+Contracts, and Procurement. Earlier results applied to their original
 builds. City field acceptance, physical equipment and network
 commissioning, Station automatic provisioning, and comprehensive UI and
-role coverage remain outside the 1.8.0.1 checks.</p>
+role coverage were outside the 1.8.0.1 checks.</p>
 <h2 id="terms-of-service-and-license">Terms of service and license</h2>
 <h3 id="scope-and-status">Scope and status</h3>
 <p>These terms describe the Townlight Beta 1 software and this
@@ -973,11 +954,12 @@ retain their own terms. CivicCast remains a separate product and is not
 relicensed by this documentation work.</p>
 <p>When conveying covered software, retain applicable notices and
 provide the corresponding source and installation/build information
-required by the license. For a modified version supporting remote
-network interaction, follow section 4’s notice requirement. The
-companion archive identifies the source for this release; a link to a
-different public branch is not a substitute for the matching source.
-Read the supplied license for the complete conditions. See the <a
+required by the license. For a modified version you redistribute,
+include a copy of the License and retain the required notices, as
+section 4 of the Apache License, Version 2.0 describes. The companion
+archive identifies the source for this release; a link to a different
+public branch is not a substitute for the matching source. Read the
+supplied license for the complete conditions. See the <a
 href="https://www.apache.org/licenses/LICENSE-2.0">Apache License
 2.0</a>.</p>
 <h3 id="data-ownership-and-access">Data ownership and access</h3>
@@ -1040,10 +1022,10 @@ exercise and document changes</h3>
 removes access according to its policy. Uninstall may retain data; back
 up and inspect the selected removal options. Ending an exercise does not
 revoke rights already granted by the applicable license. Later
-software/documentation versions must identify their changed candidate
-and scope; historical receipts retain their original identities. These
-terms do not claim that a city has accepted a contract merely by reading
-a manual.</p>
+software/documentation versions must identify their changed release and
+scope; historical receipts retain their original identities. These terms
+do not claim that a city has accepted a contract merely by reading a
+manual.</p>
 <h2 id="glossary">Glossary</h2>
 <table>
 <colgroup>
@@ -1069,8 +1051,9 @@ than an editable copied label.</td>
 </tr>
 <tr>
 <td>Composition</td>
-<td>The selected set of desktop modules; inspections-preview, the
-profile Windows 1.13.0.1 installs, includes all 22 modules.</td>
+<td>The selected set of desktop modules; the profile labeled Townlight
+Inspections candidate (it installs all 22 modules) is the profile
+Windows 1.13.0.1 installs.</td>
 </tr>
 <tr>
 <td>Corresponding source</td>
@@ -1254,19 +1237,20 @@ Guide</a> for its workflow and acceptance limits.</p>
 <h2 id="source-package-installation">Source package installation</h2>
 <p>Use locally built wheels from the exact component sources in the
 corresponding-source companion and verify their hashes. Do not relabel
-historical release assets. Installation of these Python packages is a
-developer/package check; the signed Windows MSI and its installed
-acceptance remain separate.</p>
+historical release assets. <strong>Developer and package-maintainer
+check only.</strong> Installing these Python packages from locally built
+wheels is a developer/package check; the signed Windows MSI and its
+installed acceptance remain separate.</p>
 <p>In a new Windows virtual environment, replace the example
 wheel-directory path with your locally built wheel directory from the
 matching pinned source and verify its SHA256 manifest:</p>
-<div class="sourceCode" id="cb8"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m venv <span class="op">.</span><span class="fu">venv</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\Activate<span class="op">.</span><span class="fu">ps1</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="va">$candidateWheels</span> <span class="op">=</span> <span class="op">(</span><span class="fu">Resolve-Path</span> <span class="st">&#39;C:\path\to\candidate-wheels&#39;</span><span class="op">).</span><span class="fu">Path</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pip install <span class="op">(</span><span class="fu">Join-Path</span> <span class="va">$candidateWheels</span> <span class="st">&#39;townlight_core-1.3.0.dev4-py3-none-any.whl&#39;</span><span class="op">)</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pip install <span class="op">(</span><span class="fu">Join-Path</span> <span class="va">$candidateWheels</span> <span class="st">&#39;townlight_records-1.8.3-py3-none-any.whl&#39;</span><span class="op">)</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>c <span class="st">&quot;import townlight_records; from importlib.metadata import version; print(version(&#39;townlight-records&#39;))&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m venv <span class="op">.</span><span class="fu">venv</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\Activate<span class="op">.</span><span class="fu">ps1</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="va">$wheelDir</span> <span class="op">=</span> <span class="op">(</span><span class="fu">Resolve-Path</span> <span class="st">&#39;&lt;built-wheel-directory&gt;&#39;</span><span class="op">).</span><span class="fu">Path</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pip install <span class="op">(</span><span class="fu">Join-Path</span> <span class="va">$wheelDir</span> <span class="st">&#39;townlight_core-1.3.0.dev4-py3-none-any.whl&#39;</span><span class="op">)</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pip install <span class="op">(</span><span class="fu">Join-Path</span> <span class="va">$wheelDir</span> <span class="st">&#39;townlight_records-1.8.3-py3-none-any.whl&#39;</span><span class="op">)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>c <span class="st">&quot;import townlight_records; from importlib.metadata import version; print(version(&#39;townlight-records&#39;))&quot;</span></span></code></pre></div>
 <p>Expected principal import: <code>townlight_records</code>; expected
 distribution version: <code>1.8.3</code>. For standalone component
 workflow testing, use a fresh empty database and profile. These
@@ -1280,21 +1264,19 @@ permission to publish third-party material. Review all automatic drafts
 and use the separate owning-product decision before official action.
 CivicCast remains independent.</p>
 <h2 id="earlier-documentation">Earlier documentation</h2>
-<p>Previous editions are retained under
-<code>docs/history/pre-townlight-beta-1/</code>. They describe their
-original software and license grants. Use the current manual for
-Townlight for Windows 1.13.0.1.</p>
+<p>Earlier editions are retained in the repository history folder. They
+describe their original software and license grants. Use the current
+manual for Townlight for Windows 1.13.0.1.</p>
 <h2 id="public-meeting-portal-separately-deployed-beta">Public meeting
 portal (separately deployed beta)</h2>
 <p>Townlight’s separately deployed portal can publish a reviewed
 Meetings archive with an explicitly selected, verified Records release
 copy of the matching completed Station recording. Staff must separately
 approve publication; fulfilling a Records request does not make the copy
-public. Review public text and the selected file, then use the Wagtail
-superuser publication form. Explicit withdrawal hides the published
-meeting and file. An unsuccessful sync preserves the previous
-publication. Keep the private original and never expose the native
-session proof. See the <a
+public. Review public text and the selected file, then use the portal
+publication form. Explicit withdrawal hides the published meeting and
+file. An unsuccessful sync preserves the previous publication. Keep the
+private original and never expose the native session proof. See the <a
 href="https://github.com/townlight/townlight/blob/main/docs/portal/guide.md">portal
 guide</a> for staff steps, setup, API, recovery and source
 obligations.</p>

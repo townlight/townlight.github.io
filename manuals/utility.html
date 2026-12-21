@@ -41,7 +41,8 @@ setup</a></li>
 Manual</h1>
 <p>Townlight Utilities 0.2.0 is included in Townlight for Windows
 1.13.0.1. The resident tracker and matching email carry the public reply
-and citation. Staff working notes stay private.</p>
+and citation. Staff notes stay in the workpaper (a staff working
+document that is never published).</p>
 <p><a
 href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Signed
 Windows beta 1.13.0.1</a> · <a
@@ -71,7 +72,7 @@ replies on the original 311 request</h2>
 version.</li>
 <li>As the assigned clerk, open the original 311 request and select the
 applicable approved policy version.</li>
-<li>Write the resident reply and save any private staff working notes in
+<li>Write the resident reply and save any private workpaper notes in
 their own field.</li>
 <li>Review the citation and confirm approval. Check the original tracker
 for the cited reply and the corresponding notification.</li>
@@ -83,8 +84,11 @@ and matching notification.</li>
 account changes, payment processing, arrangement approval, and shutoff
 or reconnect decisions remain outside this workflow.</p>
 <h2 id="data-and-recovery">Data and recovery</h2>
-<p>The shared Windows host keeps <code>utilities.sqlite3</code> in its
-authoritative data root. Follow the Suite backup instructions to
+<p>The shared Windows host keeps Utility workpapers in the shared
+PostgreSQL database when it is available; it is available in the
+Townlight for Windows 1.13.0.1 installation. On first start, existing
+data in <code>utilities.sqlite3</code> is copied once into PostgreSQL;
+the SQLite file stays unchanged. Follow the Suite backup instructions to
 preserve the full Data and configuration with writers stopped. After
 recovery, reopen the original IDs and compare the saved revisions and
 receipts.</p>
@@ -103,37 +107,16 @@ These tests use synthetic data and a test portal, not real city
 data.</p>
 <h2 id="historical-standalone-helper-setup">Historical standalone helper
 setup</h2>
-<p>Install with:</p>
-<div class="sourceCode" id="cb1"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-e</span> <span class="st">&quot;.[dev]&quot;</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> uvicorn civicutility.main:app <span class="at">--host</span> 127.0.0.1 <span class="at">--port</span> 8142</span></code></pre></div>
-<p>The Windows component depends on
-<code>townlight-core==1.3.0.dev4</code>. The historical 0.1.1 foundation
-used <code>civiccore==0.3.0</code>. The <code>GET /health</code>
-response preserves the existing <code>civiccore_version</code> field
-name for compatibility.</p>
-<p>Primary endpoints:</p>
-<ul>
-<li><code>GET /health</code> - service and Townlight Core version.</li>
-<li><code>GET /civicutility</code> - public sample UI.</li>
-<li><code>POST /api/v1/civicutility/policy-answer</code> - cited policy
-answer draft.</li>
-<li><code>POST /api/v1/civicutility/account-context</code> - read-only
-CSR-safe account context.</li>
-<li><code>GET /api/v1/civicutility/account-context/{snapshot_id}</code>
-- persisted account context retrieval when configured.</li>
-<li><code>POST /api/v1/civicutility/payment-arrangement-draft</code> -
-staff-review arrangement draft.</li>
-<li><code>POST /api/v1/civicutility/service-request-intake</code> -
-Townlight 311 handoff-ready intake draft.</li>
-<li><code>GET /api/v1/civicutility/service-request-intake/{intake_id}</code>
-- persisted service-request intake retrieval when configured.</li>
-</ul>
-<p>Optional persistence is controlled by
-<code>CIVICUTILITY_WORKPAPER_DB_URL</code>. Use it only for CSR-safe
-account snapshots and service-request intake drafts. Townlight Utilities
-still does not write to billing systems, process payments, approve
-arrangements, dispatch crews, or write back to Townlight 311.</p>
+<p>The Windows 1.13.0.1 installation is the path for city staff. These
+notes describe the historical v0.1.1 foundation. The Windows component
+depends on Townlight Core 1.3.0.dev4. The historical 0.1.1 foundation
+used civiccore 0.3.0.</p>
+<p>Optional workpaper persistence is controlled by an IT host
+configuration setting. Use it only for read-only account snapshots for
+customer-service staff and service-request intake drafts. Townlight
+Utilities still does not write to billing systems, process payments,
+approve arrangements, dispatch crews, or write back to Townlight
+311.</p>
 <h2 id="architecture">Architecture</h2>
 <figure>
 <img
@@ -142,9 +125,10 @@ alt="Townlight Utilities architecture" />
 <figcaption aria-hidden="true">Townlight Utilities
 architecture</figcaption>
 </figure>
-<p>Townlight Utilities is a module on top of Townlight Core. v0.1.1 is
-deterministic and local with optional staff-note persistence: no live
-billing connector, live LLM call, account write, payment processing, or
+<p>Townlight Utilities is a module on top of Townlight Core. The module
+is at version 0.2.0; the historical 0.1.1 foundation was deterministic
+and local with optional workpaper persistence: no live billing
+connector, live LLM call, account write, payment processing, or
 Townlight 311 write-back is shipped.</p>
 </article></main>
 <footer>Townlight · Acceptance evidence applies only to its identified artifacts.<span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support</a></span></footer>

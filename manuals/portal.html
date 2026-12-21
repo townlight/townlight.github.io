@@ -44,8 +44,6 @@ id="toc-source-license-and-demonstration-data">Source, license and
 demonstration data</a></li>
 <li><a href="#subject-index" id="toc-subject-index">Subject
 index</a></li>
-<li><a href="#rebuild-this-guide" id="toc-rebuild-this-guide">Rebuild
-this guide</a></li>
 <li><a href="#earlier-releases" id="toc-earlier-releases">Earlier
 releases</a></li>
 </ul></li>
@@ -475,7 +473,7 @@ present</td>
 </table>
 <p>These resident routes create no records or accounts. The private
 native API and explicit publication approval contract below are
-unchanged. There is no new portal MCP endpoint.</p>
+unchanged.</p>
 <h3 id="editable-data-and-presentation-specifications">Editable data and
 presentation specifications</h3>
 <table>
@@ -599,31 +597,19 @@ specifications</li>
 <li>Withdrawal: For staff: prepare and publish; Architecture and
 API</li>
 </ul>
-<h2 id="rebuild-this-guide">Rebuild this guide</h2>
-<p>From the suite repository root, install the repository’s Node
-dependencies (including Playwright), install a Playwright Chromium
-browser and make Python and Pandoc available on <code>PATH</code>. Run
-<code>node scripts/docs/build_portal_guide.cjs</code>. This rebuilds the
-portal guide HTML, editable Word, PDF and architecture PNG, and the
-portal verification reference HTML, from the checked-in Markdown, SVG,
-template and Word reference. To use an existing Playwright installation
-or Chromium executable, set <code>PLAYWRIGHT_MODULE</code> or
-<code>CHROMIUM_EXECUTABLE</code>; <code>PYTHON</code> selects a Python
-executable. The sibling product repositories are not needed to rebuild
-this guide.</p>
 <h2 id="earlier-releases">Earlier releases</h2>
 <h3 id="windows-1.9.2.1-published-shared-host-workflow">Windows 1.9.2.1
 published shared-host workflow</h3>
 <p>Windows 1.9.2.1 included the shared-host publisher and its
 integration with the separately deployed Townlight Portal. The MSI
-installed the Windows desktop only; the Wagtail portal server remained a
+installed the Windows desktop only; the portal server remained a
 separate deployment. The Windows 1.9.2.1 MSI included the native bridge
 endpoints; the Portal server remained a separate deployment.</p>
 <p>Acceptance used synthetic data and a test portal on the physical
 Windows host with a clean Windows Sandbox guest on the same PC. It did
-not establish recovery on another computer or account, production portal
-or city network operation, direct MSI upgrade from an earlier version,
-new hardware or broadcast acceptance, or PDF/UA and full
+not establish recovery under another Windows account, on a production
+portal or in city network operation, direct MSI upgrade from an earlier
+version, new hardware or broadcast acceptance, or PDF/UA and full
 assistive-technology review. The release acceptance covered a test
 portal with synthetic data on the physical Windows host and a clean
 Windows Sandbox guest on the same PC. It did not establish production
@@ -636,7 +622,7 @@ acceptance and limits</a> · <a
 href="https://github.com/townlight/townlight/blob/1bc45be5a14aa969e53b87b1cef1f278dadc79a4/docs/installer/windows-shared-staff.md">Shared
 staff guide at the signed source commit</a></p>
 <h3 id="windows-1.9.1.1-acceptance">Windows 1.9.1.1 acceptance</h3>
-<p>Windows 1.9.1.1 acceptance included a private Station-to-Records
-transfer over 2 GiB on the earlier signed iteration.</p>
+<p>Windows 1.9.1.1 was an earlier signed public beta; see its release
+and acceptance for its original scope.</p>
 </main><aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> Townlight for Windows 1.13.0.1. <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Download signed Windows 1.13.0.1 MSI</a> · <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Release catalog</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/SHA256SUMS-Windows-1.13.0.1.txt">SHA-256 checksums</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Acceptance and limits</a>.</p></aside><footer><span>Townlight Beta 1 · Public beta documentation · Code: Apache-2.0 · Documents: CC BY 4.0</span><span><a href="../versions.html">Exact versions and release</a> · CivicCast remains separate</span><span><a href="../brand/">Brand package</a></span><span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support and feedback</a></span></footer>
 <script>const search=document.getElementById('find-section');if(search)search.addEventListener('input',()=>{const q=search.value.toLowerCase();let n=0;document.querySelectorAll('.toc li').forEach(li=>{const match=li.textContent.toLowerCase().includes(q);li.hidden=!match;if(match)n++;});document.querySelector('.search-status').textContent=q?n+' matching entries':'';});</script></body></html>

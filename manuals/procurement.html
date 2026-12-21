@@ -55,8 +55,8 @@ and limits</a>.</p>
 <p><a id="townlight_procurement-user-manual"></a></p>
 <h1 id="townlight-procurement-user-manual">Townlight Procurement User
 Manual</h1>
-<h2 id="shared-meeting-imports-windows-1.8.1.1">Shared meeting imports ·
-Windows 1.8.1.1</h2>
+<h2 id="earlier-release-shared-meeting-imports-windows-1.8.1.1">Earlier
+release: shared meeting imports · Windows 1.8.1.1</h2>
 <p>Windows 1.8.1.1 added shared meeting imports for 31 source families,
 with 34 supported source/format pairs. Installed Windows Sandbox checks
 exercised preview, save and durable readback using public captures and
@@ -83,8 +83,8 @@ scoring summary, and assemble an award-packet checklist.</p>
 <p>Draft RFPs, compare proposals, and record an existing award decision
 with a linked contract draft. Install the <a
 href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">signed
-Townlight Windows beta 1.13.0.1</a> and select the full profile. See the
-<a
+Townlight Windows beta 1.13.0.1</a> and choose the profile labeled
+Townlight Inspections candidate (it installs all 22 modules). See the <a
 href="https://townlight.github.io/manuals/windows-staff-workflows.html#procurement">staff
 operating guide</a>. The package examples below describe the standalone
 development interface.</p>
@@ -142,24 +142,19 @@ alt="Architecture — diagram 1" />
 not depend on Townlight Procurement. Townlight Procurement v0.3.1 uses
 deterministic sample procurement data plus optional staff-gated
 persistence, review-required context packets for Townlight
-Meetings/Contracts references, staff review queue records, and
-adversarial local mocks for integration-depth validation.</p>
+Meetings/Contracts references, staff review queue records, and simulated
+integration tests for integration-depth validation.</p>
 <h2 id="upgrading-standalone-postgresql-data">Upgrading standalone
 PostgreSQL data</h2>
 <p>Stop the old service and back up its PostgreSQL database. In the same
 database, verify that the old schema exists and the new schema does not.
-As the schema owner, run the following in a transaction, then start the
-upgraded service and check that existing records are present. The
-operation keeps the tables and data in the same database. SQLite files
-require no schema rename.</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span>;</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">SCHEMA</span> civicprocure <span class="kw">RENAME</span> <span class="kw">TO</span> townlight_procurement;</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span>;</span></code></pre></div>
+Ask the database owner to rename the existing application schema to the
+new name in one transaction, then start the upgraded service and check
+that existing records are present. The operation keeps the tables and
+data in the same database. SQLite files require no schema rename.</p>
 <h2 id="current-source-licensing">Current source licensing</h2>
 <p>Current Townlight-owned Procurement source is Apache-2.0. Historical
 Apache grants and original releases retain their terms; the prior notice
-is preserved in
-<code>docs/history/licensing/Apache-2.0-original.txt</code>. Third-party
-code retains its own license terms.</p>
+is preserved in the repository history folder. Third-party code retains
+its own license terms.</p>
 </main><aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> Townlight for Windows 1.13.0.1. <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Download signed Windows 1.13.0.1 MSI</a> · <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Release catalog</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/SHA256SUMS-Windows-1.13.0.1.txt">SHA-256 checksums</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">Acceptance and limits</a>.</p></aside><footer>Townlight · Code: Apache-2.0 · Documents: CC BY 4.0 · Acceptance evidence applies only to its identified artifacts.<span><a href="../brand/">Brand package</a></span><span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support and feedback</a></span></footer></body></html>

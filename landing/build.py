@@ -107,7 +107,7 @@ def workflow(title, steps):
       <ol>
 {items}
       </ol>
-      <p class="sheet-note">Illustrated workflow · staff review at each decision</p>
+      <p class="sheet-note">Workflow · staff review at each decision</p>
     </figure>"""
 
 
@@ -176,7 +176,7 @@ def release_notice(slug, summary):
     edition_label = ""
     if slug != "home":
         _distribution, component_version = COMPONENT_VERSIONS[slug]
-        edition_label = " · Townlight Beta 1" if slug in {"code", "meetings", "planning", "permitting", "inspections"} else ""
+        edition_label = ""
         if "dev" in component_version:
             component_identity = (
                 f'<p class="component-version">Townlight {escape(PRODUCTS[slug]["name"])} '
@@ -203,7 +203,7 @@ def release_notice(slug, summary):
             "version change. The Utilities, Library and Elections workflows are the same as in 1.12.0.1. "
             f"Townlight for Windows {VERSION} was tested on the exact signed installer: a fresh installation and upgrades from "
             "1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic "
-            "data and a test portal, not real city data. Station needs a fast PC: it records 1080p video on the processor only."
+            "data and a test portal, not real city data. Station needs a fast PC: it records 1080p at 30 frames per second on the processor only (no graphics-card encoder)."
         )
     else:
         section_intro = (
