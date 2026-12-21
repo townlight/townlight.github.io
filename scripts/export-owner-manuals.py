@@ -696,7 +696,7 @@ def main():
         if slug == "suite":
             canonical = Path(args.suite)
         elif slug == "station":
-            canonical = owner_root / "station" / "beta-1" / "USER-MANUAL.md"
+            canonical = owner_root / "station" / "USER-MANUAL.md"
         else:
             canonical = owner_root / repo_dir / "USER-MANUAL.md"
 

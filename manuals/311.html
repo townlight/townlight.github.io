@@ -7,10 +7,10 @@
 <link rel="apple-touch-icon" href="../brand/png/townlight-hall-app-icon-180.png">
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html"><img src="../brand/svg/townlight-hall-lockup.svg" alt="Townlight" width="217" height="45"></a>
-<span class="edition">Windows 1.13.0.1</span>
+<span class="edition">Townlight for Windows 1.13.0.1</span>
 <nav aria-label="Main"><a href="../index.html#products">Products</a><a href="suite.html">Suite manual</a>
 <a href="../reference/index.html">Technical reference</a><a href="../versions.html">Versions and release</a></nav></header>
-<main id="main" class="reading wrap"><p class="edition">Windows 1.13.0.1</p>
+<main id="main" class="reading wrap"><p class="edition">Townlight for Windows 1.13.0.1</p>
 <p class="docmeta"><a href="../pdf/Townlight-311-Manual-Beta-1.pdf">Printable PDF</a> · <a href="../docx/Townlight-311-Manual-Beta-1.docx">Editable Word</a></p>
 <article class="docbody">
 <nav id="TOC" role="doc-toc">
@@ -29,15 +29,23 @@ id="toc-technical-architecture">Technical Architecture</a></li>
 </ul>
 </nav>
 <h1 id="townlight-311-user-manual">Townlight 311 User Manual</h1>
-<p>Townlight 311 0.2.0 is included in Townlight for Windows 1.13.0.1. <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi">Download
-the signed Windows installer</a>.</p>
-<p>Townlight 311 handles resident service requests, private tracking,
-staff workflows, Records handoffs, notifications and Open311-compatible
-interchange. The package is <code>townlight-311</code>, imported as
-<code>townlight_311</code>. The Windows application exposes
-<code>/desktop/v1/service-requests</code> and the Open311 endpoints
-under <code>/desktop/v1/service-requests/open311/...</code>.</p>
+<blockquote>
+<p><strong>Status: 0.2.0 ships in the signed <a
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Townlight
+for Windows 1.13.0.1</a> public beta.</strong> The earlier <a
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md">Windows
+1.10.0.1 acceptance record</a> describes what was tested in that
+release. This is a public beta, not a general-availability release.</p>
+</blockquote>
+<p>Townlight 311 is the Townlight module for resident service-request
+intake, privacy-aware tracking, staff workflow, records, notifications,
+and Open311-compatible interchange. The principal package is the
+distribution <code>townlight-311</code>, imported as
+<code>townlight_311</code>. The workflow library
+<code>townlight_311.workflow</code> is included in the Windows 1.13.0.1
+public beta. The implemented Windows routes are
+<code>/desktop/v1/service-requests</code>, with Open311 at
+<code>/desktop/v1/service-requests/open311/...</code>.</p>
 <h2 id="for-new-residents">For New Residents</h2>
 <ul>
 <li>Submit a service request through resident intake.</li>
@@ -74,10 +82,10 @@ before commit.</li>
 <ul>
 <li>Manage SMTP notification settings, including STARTTLS connection
 settings.</li>
-<li>Notification states are <code>sent</code>, <code>pending</code>,
-<code>failed</code>, and <code>uncertain</code>. Delivery is <strong>not
-guaranteed</strong>; <code>uncertain</code> means status is unknown
-after a send was attempted.</li>
+<li>Notification states are <code>pending</code>, <code>sending</code>,
+<code>sent</code>, <code>failed</code>, and <code>uncertain</code>.
+Delivery is <strong>not guaranteed</strong>; <code>uncertain</code>
+means status is unknown after a send was attempted.</li>
 <li>Attachments are limited to <strong>10 MiB</strong> each.</li>
 <li>Import accepts CSV or JSON up to <strong>2 MiB</strong> and
 <strong>1000 rows</strong>, keyed by stable external IDs plus a source
@@ -106,6 +114,6 @@ prototype helper API. It is not the Windows runtime and is not a
 complete standalone product. The implemented Windows routes are
 <code>/desktop/v1/service-requests</code>, with Open311 at
 <code>/desktop/v1/service-requests/open311/...</code>.</p>
-</article><section aria-labelledby="utilities-handoff"><h2 id="utilities-handoff">Utilities replies to existing 311 requests</h2><p>In Windows 1.13.0.1, staff can use an approved city policy version to reply to the original 311 request. See the <a href="/manuals/utility.html">Utilities manual</a>.</p></section></main>
+</article></main>
 <footer>Townlight · Acceptance evidence applies only to its identified artifacts.<span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support</a></span></footer>
 </body></html>
