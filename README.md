@@ -78,7 +78,7 @@ Windows 1.8.1.1 acceptance includes the configured Station worker processing a p
 
 ## Separately deployed resident portal beta
 
-[Portal release and downloads](https://github.com/townlight/townlight/releases/tag/townlight-beta-1-resident-portal) · [Portal guide](https://townlight.github.io/manuals/portal.html). Includes the approved city-facing website and the Meetings → Station → Records publication workflow. Deploy the portal and matching native bridge separately; the portal and bridge use their own release and deployment steps. Acceptance uses synthetic data; CivicCast remains separate.
+[Portal source for Windows 1.13.0.1](https://github.com/townlight/townlight/tree/townlight-windows-v1.13.0.1/portal) · [Portal guide](https://townlight.github.io/manuals/portal.html). Townlight sends staff-approved meeting packets and eligible Records releases to a separately deployed resident portal. The portal that matches Windows 1.13.0.1 is the `portal/` folder at the release tag; deploy it with the portal guide. Includes the approved city-facing website and the Meetings → Station → Records publication workflow. Deploy the portal and matching native bridge separately; the portal and bridge use their own release and deployment steps. Acceptance uses synthetic data; CivicCast remains separate. The [November 2026 portal prerelease](https://github.com/townlight/townlight/releases/tag/townlight-beta-1-resident-portal) is an older portal kept for history.
 
 
 [Open Hall brand package and usage guide](https://townlight.github.io/brand/).

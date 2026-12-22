@@ -453,8 +453,8 @@ def home_page():
     <div class="landing-wrap">
       <div class="eyebrow">Separate deployment</div>
       <h2 id="portal">A resident-facing portal.</h2>
-      <p class="section-intro">Windows 1.9.2.1 historically documented sending explicitly approved packets and eligible Records releases to a separately deployed portal. The portal has its own deployment guide and release; see its historical acceptance.</p>
-      {links([("Windows 1.9.2.1 acceptance", "https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.2.1/ACCEPTANCE-Windows-1.9.2.1.md"), ("Portal guide", "/manuals/portal.html"), ("Portal release", "https://github.com/townlight/townlight/releases/tag/townlight-beta-1-resident-portal")])}
+      <p class="section-intro">Townlight sends staff-approved meeting packets and eligible Records releases to a separately deployed resident portal. The portal that matches Windows 1.13.0.1 is the <code>portal/</code> folder at the release tag; deploy it with the portal guide.</p>
+      {links([("Portal guide", "/manuals/portal.html"), ("Portal source for Windows 1.13.0.1", "https://github.com/townlight/townlight/tree/townlight-windows-v1.13.0.1/portal"), ("Older portal prerelease (November 2026)", "https://github.com/townlight/townlight/releases/tag/townlight-beta-1-resident-portal")])}
     </div>
   </section>"""
     return page("Townlight | Municipal software cities can own", intro, "/", guide, repository, body)
