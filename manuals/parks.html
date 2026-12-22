@@ -7,10 +7,10 @@
 <link rel="apple-touch-icon" href="../brand/png/townlight-hall-app-icon-180.png">
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="../index.html"><img src="../brand/svg/townlight-hall-lockup.svg" alt="Townlight" width="217" height="45"></a>
-<span class="edition">Townlight for Windows 1.13.0.1</span>
+<span class="edition">Townlight for Windows 1.13.0.2</span>
 <nav aria-label="Main"><a href="../index.html#products">Products</a><a href="suite.html">Suite manual</a>
 <a href="../reference/index.html">Technical reference</a><a href="../versions.html">Versions and release</a></nav></header>
-<main id="main" class="reading wrap"><p class="edition">Townlight for Windows 1.13.0.1</p>
+<main id="main" class="reading wrap"><p class="edition">Townlight for Windows 1.13.0.2</p>
 <p class="docmeta"><a href="../pdf/Townlight-Parks-Manual-Beta-1.pdf">Printable PDF</a> · <a href="../docx/Townlight-Parks-Manual-Beta-1.docx">Editable Word</a></p>
 <article class="docbody">
 <nav id="TOC" role="doc-toc">
@@ -19,8 +19,8 @@
 id="toc-townlight-parks-0.2.0-user-manual">Townlight Parks 0.2.0 — User
 Manual</a>
 <ul>
-<li><a href="#windows-1.13.0.1-current-release"
-id="toc-windows-1.13.0.1-current-release">Windows 1.13.0.1 current
+<li><a href="#windows-1.13.0.2-current-release"
+id="toc-windows-1.13.0.2-current-release">Windows 1.13.0.2 current
 release</a></li>
 <li><a href="#scope-and-status" id="toc-scope-and-status">1. Scope and
 status</a></li>
@@ -64,24 +64,24 @@ Acceptance status</a></li>
 </nav>
 <h1 id="townlight-parks-0.2.0-user-manual">Townlight Parks 0.2.0 — User
 Manual</h1>
-<h2 id="windows-1.13.0.1-current-release">Windows 1.13.0.1 current
+<h2 id="windows-1.13.0.2-current-release">Windows 1.13.0.2 current
 release</h2>
-<p>Townlight for Windows 1.13.0.1 is the current signed public beta. See
+<p>Townlight for Windows 1.13.0.2 is the current signed public beta. See
 the <a
-href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">release
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2">release
 notes</a> and <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md">acceptance
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.2/ACCEPTANCE-Windows-1.13.0.2.md">acceptance
 record</a>.</p>
 <p><strong>Status:</strong> This manual documents
 <code>townlight-parks</code> 0.2.0. It ships in the signed <a
-href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Townlight
-for Windows 1.13.0.1</a> public beta. The earlier Windows release
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2">Townlight
+for Windows 1.13.0.2</a> public beta. The earlier Windows release
 <code>1.9.3.2</code> does <strong>not</strong> include Parks.</p>
-<p>Townlight for Windows 1.13.0.1 was tested on the exact signed
-installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and
-1.12.0.1 passed, and uninstall kept every city data file unchanged.
-These tests use synthetic data and a test portal, not real city
-data.</p>
+<p>Townlight for Windows 1.13.0.2 was tested on the exact signed
+installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1,
+1.12.0.1 and 1.13.0.1 passed, and uninstall kept every city data file
+unchanged. These tests use synthetic data and a test portal, not real
+city data.</p>
 <p>Where behavior depends on hosted providers, the manual describes the
 intended verification path and explicitly marks the “no live charge
 verified” state.</p>
@@ -95,8 +95,8 @@ verified” state.</p>
 </ul>
 <p>This module is released as part of the Townlight Windows suite. For
 the current release, see <a
-href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">Townlight
-Windows 1.13.0.1</a>.</p>
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2">Townlight
+Windows 1.13.0.2</a>.</p>
 <hr />
 <h2 id="scope-and-status">1. Scope and status</h2>
 <p>Townlight Parks is a source-level addition to the Townlight Suite for
@@ -123,7 +123,7 @@ export.</li>
 the same as delivered</strong>.</li>
 </ul>
 <p>This manual does not promise PyPI availability. The installed and
-signed build is Townlight for Windows 1.13.0.1. The earlier <a
+signed build is Townlight for Windows 1.13.0.2. The earlier <a
 href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.10.0.1/ACCEPTANCE-Windows-1.10.0.1.md">Windows
 1.10.0.1 acceptance record</a> describes what was tested in that
 release.</p>
@@ -160,7 +160,7 @@ minor, accommodation, contact or private tracking details.</p>
 <p>A separate development-only demonstration entry point is retained as
 a foundation. It is not the full Suite authentication path, not a normal
 installer, and not the ordinary city-staff deployment route. Ordinary
-city staff should use the signed Townlight for Windows 1.13.0.1
+city staff should use the signed Townlight for Windows 1.13.0.2
 installer.</p>
 <hr />
 <h2 id="architecture">3. Architecture</h2>
@@ -423,20 +423,20 @@ host applies them; do not treat queue state as delivery state.</li>
 </ul>
 <p>This manual deliberately does not invent command-line syntax, HTTP
 endpoints, or UI button labels. Operators should use the surfaces
-shipped with the signed Townlight for Windows 1.13.0.1 installer, rather
+shipped with the signed Townlight for Windows 1.13.0.2 installer, rather
 than guessed command lines or endpoints.</p>
 <hr />
 <h2 id="acceptance-status">16. Acceptance status</h2>
 <ul>
 <li>The <code>townlight-parks</code> 0.2.0 <strong>source tree exists
 and is the object of verification</strong>.</li>
-<li>Parks 0.2.0 ships in the signed Townlight for Windows 1.13.0.1
+<li>Parks 0.2.0 ships in the signed Townlight for Windows 1.13.0.2
 public beta.</li>
-<li>Townlight for Windows 1.13.0.1 was tested on the exact signed
-installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and
-1.12.0.1 passed, and uninstall kept every city data file unchanged.
-These tests use synthetic data and a test portal, not real city
-data.</li>
+<li>Townlight for Windows 1.13.0.2 was tested on the exact signed
+installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1,
+1.12.0.1 and 1.13.0.1 passed, and uninstall kept every city data file
+unchanged. These tests use synthetic data and a test portal, not real
+city data.</li>
 <li>The earlier Windows release <code>1.9.3.2</code> does
 <strong>not</strong> include Parks.</li>
 <li>The hosted Stripe path is documented as an optional, when-configured

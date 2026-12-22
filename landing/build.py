@@ -9,7 +9,7 @@ from pathlib import Path
 from content import COMMUNITY, GROUPS, PARKED, PRODUCTS
 
 SITE = Path(__file__).resolve().parent.parent
-VERSION = "1.13.0.1"
+VERSION = "1.13.0.2"
 TAG = f"townlight-windows-v{VERSION}"
 RELEASE = f"https://github.com/townlight/townlight/releases/tag/{TAG}"
 ASSETS = f"https://github.com/townlight/townlight/releases/download/{TAG}"
@@ -197,22 +197,22 @@ def release_notice(slug, summary):
         )
     if slug == "home":
         section_intro = (
-            f"Townlight for Windows {VERSION} moves the suite to Townlight Core 1.3.0.dev4, which adds SharePoint and Microsoft 365 "
-            "mail source types and a catalog import that does not depend on database collation. It ships Townlight Records 1.8.3, "
-            "Townlight Meetings 1.0.9 and Townlight Code 1.0.11. All other modules are re-pinned to Core 1.3.0.dev4 with no "
-            "version change. The Utilities, Library and Elections workflows are the same as in 1.12.0.1. "
+            f"Townlight for Windows {VERSION} is a repair release. If the PostgreSQL database cannot be opened for Utilities, Library or Elections, "
+            "that department now says that it is unavailable and does not open its older local file, so new records are not split between two places. "
+            "A slow page load in Library or Elections no longer replaces the draft or item that you selected. It includes Townlight Core 1.3.0.dev4, "
+            "Townlight Records 1.8.3, Townlight Meetings 1.0.9 and Townlight Code 1.0.11. No module version changed from 1.13.0.1. "
             f"Townlight for Windows {VERSION} was tested on the exact signed installer: a fresh installation and upgrades from "
-            "1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic "
+            "1.10.0.1, 1.11.0.1, 1.12.0.1 and 1.13.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic "
             "data and a test portal, not real city data. Station needs a fast PC: it records 1080p at 30 frames per second on the processor only (no graphics-card encoder)."
         )
     else:
         section_intro = (
-            f"Townlight for Windows {VERSION} is the current signed public beta. It ships Townlight Records 1.8.3, "
-            "Townlight Meetings 1.0.9 and Townlight Code 1.0.11; the other modules are re-pinned to Core 1.3.0.dev4 with no "
-            "version change. The Utilities, Library and Elections workflows are the same as in 1.12.0.1. See the release "
-            "catalog for what changed. "
+            f"Townlight for Windows {VERSION} is a repair release. If the PostgreSQL database cannot be opened for Utilities, Library or Elections, "
+            "that department now says that it is unavailable and does not open its older local file, so new records are not split between two places. "
+            "A slow page load in Library or Elections no longer replaces the draft or item that you selected. It includes Townlight Core 1.3.0.dev4, "
+            "Townlight Records 1.8.3, Townlight Meetings 1.0.9 and Townlight Code 1.0.11. No module version changed from 1.13.0.1. "
             f"Townlight for Windows {VERSION} was tested on the exact signed installer: a fresh installation and upgrades from "
-            "1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic "
+            "1.10.0.1, 1.11.0.1, 1.12.0.1 and 1.13.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic "
             "data and a test portal, not real city data."
         )
     current = f"""  <section class="landing-section landing-band" aria-labelledby="{heading}">
@@ -453,8 +453,8 @@ def home_page():
     <div class="landing-wrap">
       <div class="eyebrow">Separate deployment</div>
       <h2 id="portal">A resident-facing portal.</h2>
-      <p class="section-intro">Townlight sends staff-approved meeting packets and eligible Records releases to a separately deployed resident portal. The portal that matches Windows 1.13.0.1 is the <code>portal/</code> folder at the release tag; deploy it with the portal guide.</p>
-      {links([("Portal guide", "/manuals/portal.html"), ("Portal source for Windows 1.13.0.1", "https://github.com/townlight/townlight/tree/townlight-windows-v1.13.0.1/portal"), ("Older portal prerelease (November 2026)", "https://github.com/townlight/townlight/releases/tag/townlight-beta-1-resident-portal")])}
+      <p class="section-intro">Townlight sends staff-approved meeting packets and eligible Records releases to a separately deployed resident portal. The portal that matches Windows 1.13.0.2 is the <code>portal/</code> folder at the release tag; deploy it with the portal guide.</p>
+      {links([("Portal guide", "/manuals/portal.html"), ("Portal source for Windows 1.13.0.2", "https://github.com/townlight/townlight/tree/townlight-windows-v1.13.0.2/portal"), ("Older portal prerelease (November 2026)", "https://github.com/townlight/townlight/releases/tag/townlight-beta-1-resident-portal")])}
     </div>
   </section>"""
     return page("Townlight | Municipal software cities can own", intro, "/", guide, repository, body)

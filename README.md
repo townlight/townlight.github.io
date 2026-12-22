@@ -5,19 +5,21 @@
   </picture>
 </p>
 
-[Signed Windows beta 1.13.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1) · [Download signed MSI](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi) · [Checksums](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/SHA256SUMS-Windows-1.13.0.1.txt) · [Acceptance](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md) · [Public announcement](https://townlight.github.io/announcement.html) · [Support and feedback](https://townlight.github.io/support.html)
+[Signed Windows beta 1.13.0.2](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2) · [Download signed MSI](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.2/Townlight-Windows-x64-1.13.0.2.msi) · [Checksums](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.2/SHA256SUMS-Windows-1.13.0.2.txt) · [Acceptance](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.2/ACCEPTANCE-Windows-1.13.0.2.md) · [Public announcement](https://townlight.github.io/announcement.html) · [Support and feedback](https://townlight.github.io/support.html)
 
-Townlight for Windows 1.13.0.1 moves the suite to Townlight Core 1.3.0.dev4, which adds SharePoint and Microsoft 365 mail source types and a catalog import that does not depend on database collation. It ships Townlight Records 1.8.3, Townlight Meetings 1.0.9 and Townlight Code 1.0.11. All other modules are re-pinned to Core 1.3.0.dev4 with no version change. The Utilities, Library and Elections workflows are the same as in 1.12.0.1.
+Townlight for Windows 1.13.0.2 is a repair release. If the PostgreSQL database cannot be opened for Utilities, Library or Elections, that department now says that it is unavailable and does not open its older local file, so new records are not split between two places. A slow page load in Library or Elections no longer replaces the draft or item that you selected. It includes Townlight Core 1.3.0.dev4, Townlight Records 1.8.3, Townlight Meetings 1.0.9 and Townlight Code 1.0.11. No module version changed from 1.13.0.1.
 
 [Combined operator guide](https://townlight.github.io/manuals/windows-utilities-library-elections.html) · [Utilities manual](https://townlight.github.io/manuals/utility.html) · [Library manual](https://townlight.github.io/manuals/library.html) · [Elections manual](https://townlight.github.io/manuals/elections.html).
 
-Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data. Back up and verify city data before an upgrade.
+Townlight for Windows 1.13.0.2 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1, 1.12.0.1 and 1.13.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data. Back up and verify city data before an upgrade.
 
 **Station needs a fast PC.** It records 1080p at 30 frames per second on the processor only (no graphics-card encoder). Make a test recording of a few minutes before relying on it.
 
-[Tested installer and component source pins](https://townlight.github.io/reference/windows-1.13.0.1-source-pins.json). Configure the city portal and SMTP separately.
+[Tested installer and component source pins](https://townlight.github.io/reference/windows-1.13.0.2-source-pins.json). Configure the city portal and SMTP separately.
 
 ## Earlier Windows releases
+
+[Windows 1.13.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1) (2026-12-20) moved the suite to Townlight Core 1.3.0.dev4, which added SharePoint and Microsoft 365 mail source types and a catalog import that does not depend on database collation, with Records 1.8.3, Meetings 1.0.9 and Code 1.0.11.
 
 [Windows 1.12.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.12.0.1) kept Utilities, Library, and Elections records, their handoffs to other products, and staff sign-in sessions in the city's PostgreSQL database. Website publications were queued for the portal in the same database and could carry a signature. The Utilities, Library, and Elections workflows had the same features as in 1.11.0.1.
 
@@ -78,7 +80,7 @@ Windows 1.8.1.1 acceptance includes the configured Station worker processing a p
 
 ## Separately deployed resident portal beta
 
-[Portal source for Windows 1.13.0.1](https://github.com/townlight/townlight/tree/townlight-windows-v1.13.0.1/portal) · [Portal guide](https://townlight.github.io/manuals/portal.html). Townlight sends staff-approved meeting packets and eligible Records releases to a separately deployed resident portal. The portal that matches Windows 1.13.0.1 is the `portal/` folder at the release tag; deploy it with the portal guide. Includes the approved city-facing website and the Meetings → Station → Records publication workflow. Deploy the portal and matching native bridge separately; the portal and bridge use their own release and deployment steps. Acceptance uses synthetic data; CivicCast remains separate. The [November 2026 portal prerelease](https://github.com/townlight/townlight/releases/tag/townlight-beta-1-resident-portal) is an older portal kept for history.
+[Portal source for Windows 1.13.0.2](https://github.com/townlight/townlight/tree/townlight-windows-v1.13.0.2/portal) · [Portal guide](https://townlight.github.io/manuals/portal.html). Townlight sends staff-approved meeting packets and eligible Records releases to a separately deployed resident portal. The portal that matches Windows 1.13.0.2 is the `portal/` folder at the release tag; deploy it with the portal guide. Includes the approved city-facing website and the Meetings → Station → Records publication workflow. Deploy the portal and matching native bridge separately; the portal and bridge use their own release and deployment steps. Acceptance uses synthetic data; CivicCast remains separate. The [November 2026 portal prerelease](https://github.com/townlight/townlight/releases/tag/townlight-beta-1-resident-portal) is an older portal kept for history.
 
 
 [Open Hall brand package and usage guide](https://townlight.github.io/brand/).
@@ -121,7 +123,7 @@ release files keep their original identities and contents.
 
 Edit the product copy in `landing/content.py` and the shared layout in
 `landing/build.py`. The renderer uses the published source pins in
-`reference/windows-1.13.0.1-source-pins.json`. The page style extends the
+`reference/windows-1.13.0.2-source-pins.json`. The page style extends the
 Open Hall palette and the site's existing tokens in `assets/site.css`.
 
 From the site root:

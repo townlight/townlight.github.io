@@ -1,10 +1,10 @@
 # Townlight Windows Department Workflows
 
-**Edition:** Townlight for Windows 1.13.0.1 public beta.
+**Edition:** Townlight for Windows 1.13.0.2 public beta.
 
-**Windows 1.13.0.1:** the Utilities, Library and Elections workflows are the same as in 1.12.0.1. Townlight for Windows 1.13.0.1 moves the suite to Townlight Core 1.3.0.dev4, which adds SharePoint and Microsoft 365 mail source types and a catalog import that does not depend on database collation. It ships Townlight Records 1.8.3, Townlight Meetings 1.0.9 and Townlight Code 1.0.11. All other modules are re-pinned to Core 1.3.0.dev4 with no version change. Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data. See the [1.13.0.1 acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md).
+**Windows 1.13.0.2:** Townlight for Windows 1.13.0.2 is a repair release. If the PostgreSQL database cannot be opened for Utilities, Library or Elections, that department now says that it is unavailable and does not open its older local file, so new records are not split between two places. A slow page load in Library or Elections no longer replaces the draft or item that you selected. It includes Townlight Core 1.3.0.dev4, Townlight Records 1.8.3, Townlight Meetings 1.0.9 and Townlight Code 1.0.11. No module version changed from 1.13.0.1. Townlight for Windows 1.13.0.2 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1, 1.12.0.1 and 1.13.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data. See the [1.13.0.2 acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.2/ACCEPTANCE-Windows-1.13.0.2.md).
 
-[Signed Windows MSI](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/Townlight-Windows-x64-1.13.0.1.msi) · [Windows release catalog](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1) · [Installed acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md)
+[Signed Windows MSI](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.2/Townlight-Windows-x64-1.13.0.2.msi) · [Windows release catalog](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2) · [Installed acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.2/ACCEPTANCE-Windows-1.13.0.2.md)
 
 ## Before using the workflows
 
@@ -23,6 +23,7 @@ Install the signed Windows MSI and finish the [Suite first-run steps](https://to
 - Give approved staff the named module roles they need. Elections administrators designate eligible active staff. The designated official must be someone other than the author of the revision they approve.
 - Keep internal notes in staff-only fields. Review public text and citations before approving. Verify the public page and archive after delivery.
 - Use the existing host backup for full data and configuration, including the PostgreSQL database and associated 311, Communications and Records data. Stop writers before copying data through the host-supported workflow.
+- If Utilities, Library or Elections says that its database cannot be opened, do not enter the records elsewhere; ask the Townlight administrator to use System Health on the city computer to read the City workflow services log, fix the problem, and restart the services.
 - After restart or restore, reopen original IDs. Check case workpapers and publication revisions, then read the exact Records attachments and compare their identities to expected receipts.
 
 ## Evidence and supported evaluation
@@ -31,4 +32,4 @@ Historical Windows 1.11.0.1 evidence: hosted fresh Windows testing verified Util
 
 ## Integration references
 
-[311 tracker guide](https://townlight.github.io/manuals/311.html) · [Communications publishing](https://townlight.github.io/manuals/communications.html) · [Records archives](https://townlight.github.io/manuals/records.html) · [Resident portal](https://townlight.github.io/manuals/portal.html) · [Staff access](https://townlight.github.io/manuals/windows-staff-workflows.html) · [Release source and API reference](https://townlight.github.io/reference/index.html#release-11301)
+[311 tracker guide](https://townlight.github.io/manuals/311.html) · [Communications publishing](https://townlight.github.io/manuals/communications.html) · [Records archives](https://townlight.github.io/manuals/records.html) · [Resident portal](https://townlight.github.io/manuals/portal.html) · [Staff access](https://townlight.github.io/manuals/windows-staff-workflows.html) · [Release source and API reference](https://townlight.github.io/reference/index.html#release-11302)

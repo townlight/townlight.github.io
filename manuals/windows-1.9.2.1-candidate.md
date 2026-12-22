@@ -2,7 +2,7 @@
 
 # Townlight Windows 1.9.2.1 signed public beta
 
-> **Historical release.** This page describes Windows 1.9.2.1. The current release is Windows 1.13.0.1. See the [current release](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1).
+> **Historical release.** This page describes Windows 1.9.2.1. The current release is Windows 1.13.0.2. See the [current release](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2).
 
 Windows 1.9.2.1 was an earlier signed public beta. The release adds revisioned council packets, shared Meetings and Records work between a city host and workstation, and unattended portal delivery for materials staff have explicitly approved.
 

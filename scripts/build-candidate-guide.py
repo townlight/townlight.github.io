@@ -65,12 +65,12 @@ def build_html(pandoc: str) -> None:
 <span class="edition">Release guide · Windows 1.9.2.1</span>
 <nav aria-label="Main"><a href="../index.html#products">Products</a><a href="suite.html">Suite manual</a>
 <a href="../reference/index.html">Technical reference</a><a href="../versions.html">Versions and release</a></nav></header>
-<main id="main" class="reading wrap"><p class="docmeta"><strong>Historical release notice:</strong> This page describes Windows 1.9.2.1. The current release is Windows 1.13.0.1. <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">See the current release.</a></p>
+<main id="main" class="reading wrap"><p class="docmeta"><strong>Historical release notice:</strong> This page describes Windows 1.9.2.1. The current release is Windows 1.13.0.2. <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2">See the current release.</a></p>
 <p class="edition">Windows 1.9.2.1 signed public beta</p>
 <p class="docmeta"><a href="../pdf/{PDF.name}">Printable PDF</a> · <a href="../docx/{DOCX.name}">Editable Word</a></p>
 <p class="docmeta"><a href="{MSI_URL}">Download signed MSI</a> · <a href="{RELEASE_URL}">Release catalog and source</a> · <a href="{CHECKSUMS_URL}">SHA-256 checksums</a> · <a href="{ACCEPTANCE_URL}">Acceptance and limits</a></p>
 <article class="docbody">{body}</article></main>
-<aside class="release-note" aria-label="Historical release"><p><strong>Historical release:</strong> Townlight for Windows 1.9.2.1. The acceptance used synthetic data on a physical Windows host and clean Sandbox guest on the same machine; direct upgrades were not tested. <a href="{MSI_URL}">Download MSI</a> · <a href="{RELEASE_URL}">Release catalog</a> · <a href="{ACCEPTANCE_URL}">Acceptance</a>. The current release is Windows 1.13.0.1; see the <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1">current release page</a>.</p></aside>
+<aside class="release-note" aria-label="Historical release"><p><strong>Historical release:</strong> Townlight for Windows 1.9.2.1. The acceptance used synthetic data on a physical Windows host and clean Sandbox guest on the same machine; direct upgrades were not tested. <a href="{MSI_URL}">Download MSI</a> · <a href="{RELEASE_URL}">Release catalog</a> · <a href="{ACCEPTANCE_URL}">Acceptance</a>. The current release is Windows 1.13.0.2; see the <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2">current release page</a>.</p></aside>
 <footer>Townlight · Acceptance evidence applies only to its identified artifacts.<span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support</a></span></footer>
 </body></html>'''
     HTML.write_text(document, encoding="utf-8", newline="\n")

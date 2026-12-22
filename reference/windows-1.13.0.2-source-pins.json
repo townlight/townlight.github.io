@@ -1,0 +1,104 @@
+{
+  "version": "1.13.0.2",
+  "tag": "townlight-windows-v1.13.0.2",
+  "release_url": "https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2",
+  "tested_installer": {
+    "source_commit": "651220f889578e6440c85d892014377f93f434a2",
+    "sha256": "0ede5eb2d63bc23dee84f61b71283da2649e4f08add09361cf5dbebc5518e060",
+    "signing_run": "50981219511"
+  },
+  "repositories": {
+    "311": {
+      "repository": "townlight/311",
+      "commit": "072af2a1722d82bcb21e40a92502632c8ea341c1"
+    },
+    "access": {
+      "repository": "townlight/access",
+      "commit": "006349e2139868fa4ab878d0fb17b4cd3575afa2"
+    },
+    "boards": {
+      "repository": "townlight/boards",
+      "commit": "73ab72a3cc10232d7a97d111f9545d3afc640709"
+    },
+    "budget": {
+      "repository": "townlight/budget",
+      "commit": "b75364d3ac222be37888beafd0c0d177d3bca2fd"
+    },
+    "comms": {
+      "repository": "townlight/comms",
+      "commit": "3ad0b7dbb3675b2fd83d5aeff6e3fab9da66d6b8"
+    },
+    "contracts": {
+      "repository": "townlight/contracts",
+      "commit": "4520eadf5b0bc75b78ad5ac71c4a0f453a90a515"
+    },
+    "core": {
+      "repository": "townlight/core",
+      "commit": "c1e2bbc9d27ca725f900e447ac6ac61ac5776135"
+    },
+    "data": {
+      "repository": "townlight/data",
+      "commit": "a587f01acdd865828f9b3993b2aa6e9540348b7a"
+    },
+    "elections": {
+      "repository": "townlight/elections",
+      "commit": "0132311d95b38e0fb89fa38860d9da881956f88a"
+    },
+    "grants": {
+      "repository": "townlight/grants",
+      "commit": "d8df286c36d4abddf3ad4c21595eb32016e29844"
+    },
+    "inspect": {
+      "repository": "townlight/inspect",
+      "commit": "95c2245115648fe69dbbfc4de226e62a8cfc44ef"
+    },
+    "library": {
+      "repository": "townlight/library",
+      "commit": "fb87eacfdb008637efa44fc338cda43b60d8dd8f"
+    },
+    "meetings": {
+      "repository": "townlight/meetings",
+      "commit": "a6571b42ea5c5a406ef3676b2aec68fafce80cb7"
+    },
+    "notice": {
+      "repository": "townlight/notice",
+      "commit": "c6e9231c0d085f3efbd821decb7b2db312d3140c"
+    },
+    "ordinances": {
+      "repository": "townlight/ordinances",
+      "commit": "ad60be29575c38adc320760e825ae665360681d7"
+    },
+    "parks": {
+      "repository": "townlight/parks",
+      "commit": "2dd53169965901f6e33c09e705ac31e7e2b99cc4"
+    },
+    "permit": {
+      "repository": "townlight/permit",
+      "commit": "7abd573f8909563c1d0c5174c69984364a734352"
+    },
+    "plan": {
+      "repository": "townlight/plan",
+      "commit": "4ee15fc61b34c58460d272d34a33352f1fd1b8cd"
+    },
+    "procure": {
+      "repository": "townlight/procure",
+      "commit": "98a75f6a2ed8512e216d5cbba339335a0e3d4c54"
+    },
+    "station": {
+      "repository": "townlight/station",
+      "commit": "9ba1aa3d74bb9750ca0c9abf5faba3b91a9e141e"
+    },
+    "sunshine": {
+      "repository": "townlight/sunshine",
+      "commit": "0f3a1fda610b3ffd648d543138b0995d7ffd0e55"
+    },
+    "utility": {
+      "repository": "townlight/utility",
+      "commit": "ba200b47eea594e248a9851089c3903f35652c03"
+    },
+    "zone": {
+      "repository": "townlight/zone",
+      "commit": "4aa06a2dba4692a31d13119c08aea923e1d8ef85"
+    }
+  }
+}
