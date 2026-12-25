@@ -1457,12 +1457,13 @@ A separate sender isolates network backpressure from capture, and a
 separate upload worker prevents long uploads from blocking recording.
 YouTube starts no live broadcast here. Standalone CivicCast has separate
 installation, identity, storage and operator control.</p>
-<p>Administrators run the explicit Station database schema update and
-provision Station-only OAuth and SRT pairing credentials. Existing
-component versions are retained. Preparation failures can be explicitly
-retried; uncertain external uploads require manual reconciliation and
-are never silently duplicated. No real credentials or external video
-publication are used in synthetic development acceptance.</p>
+<p>Administrators run the Station database update. Then they set up the
+YouTube sign-in and the passphrase for the live video feed. Only Station
+uses these. Existing component versions are retained. Preparation
+failures can be explicitly retried; uncertain external uploads require
+manual reconciliation and are never silently duplicated. No real
+credentials or external video publication are used in synthetic
+development acceptance.</p>
 <p>See <a
 href="https://townlight.github.io/manuals/station.html#completed-recordings-on-youtube-and-live-civiccast-coverage">the
 Station manual delivery section</a> for full staff steps, architecture,

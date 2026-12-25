@@ -26,8 +26,8 @@
 }
 .masthead img { width: 161px; height: auto; display: block; }
 .landing .masthead nav { gap: .45rem clamp(.9rem, 3vw, 1.8rem); margin: 0; }
-.masthead nav a { text-decoration: none; font-weight: 650; }
-.masthead nav a:hover { text-decoration: underline; }
+.masthead nav a { text-decoration: underline; text-underline-offset: .2em; font-weight: 650; }
+.masthead nav a:hover { text-decoration-thickness: 2px; }
 .landing-hero {
   padding-block: clamp(2.3rem, 6vw, 5.5rem);
   background: linear-gradient(115deg, var(--paper) 56%, #f0ece0);
