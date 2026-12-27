@@ -1,8 +1,8 @@
 # Townlight Utilities User Manual
 
-**Edition:** Townlight for Windows 1.13.0.2 public beta.
+**Edition:** Townlight for Windows 1.13.0.3 public beta.
 
-[Signed Windows MSI](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.2/Townlight-Windows-x64-1.13.0.2.msi) · [Windows release catalog](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2) · [Installed acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.2/ACCEPTANCE-Windows-1.13.0.2.md)
+[Signed Windows MSI](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/Townlight-Windows-x64-1.13.0.3.msi) · [Windows release catalog](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3) · [Installed acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/ACCEPTANCE-Windows-1.13.0.3.md)
 
 ## Staff workflow
 

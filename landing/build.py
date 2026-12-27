@@ -9,7 +9,7 @@ from pathlib import Path
 from content import COMMUNITY, GROUPS, PARKED, PRODUCTS
 
 SITE = Path(__file__).resolve().parent.parent
-VERSION = "1.13.0.2"
+VERSION = "1.13.0.3"
 TAG = f"townlight-windows-v{VERSION}"
 RELEASE = f"https://github.com/townlight/townlight/releases/tag/{TAG}"
 ASSETS = f"https://github.com/townlight/townlight/releases/download/{TAG}"
@@ -19,6 +19,21 @@ CHECKSUMS = f"{ASSETS}/SHA256SUMS-Windows-{VERSION}.txt"
 PINS = json.loads((SITE / f"reference/windows-{VERSION}-source-pins.json").read_text(encoding="utf-8"))
 PUBLIC_SITE = "https://townlight.github.io"
 RELEASE_GUIDE = ACCEPTANCE
+FEATURE_SUMMARY = (
+    f"Townlight for Windows {VERSION} is a feature update. It adds the Request pile and draft answers to Townlight Records on Windows: "
+    "a clerk can bring in public records requests from email files, lists, or a read-only mailbox, count due dates under the Colorado and "
+    "Massachusetts records laws, and draft, approve, and send answers one request at a time. It adds released-before copies, a requester's "
+    "private page for requests sent from the town website, and optional local-AI help to find repeat requests (off until an administrator "
+    "turns it on). Townlight Safety 0.1.1 is included as an unpublished <code>inspections-preview</code> candidate: it stores approved public "
+    "information, training records, and aggregate statistics, excludes criminal-justice information, and is not police records. The city website "
+    "gets fixes for Parks, 311, email preferences, meeting captions, and public records requests. Security fixes stop the Resident/Public walk-up "
+    "screen from showing other people's records requests and clear staff data when switching to Resident/Public. Townlight Core is 1.3.0.dev4, "
+    "Townlight Records 1.8.3, Townlight Meetings 1.0.9, and Townlight Code 1.0.11. No module version changed from 1.13.0.2."
+)
+TESTED = (
+    f"Townlight for Windows {VERSION} was tested on the exact signed installer: a fresh installation and an upgrade from 1.13.0.2 passed in "
+    "strict mode, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data."
+)
 
 
 def link(label, url, css_class=None):
@@ -163,6 +178,7 @@ COMPONENT_VERSIONS = {
     "data": ("townlight-data", "0.2.0"),
     "budget": ("townlight-budget", "0.2.0"),
     "grants": ("townlight-grants", "0.3.0"),
+    "safety": ("civicsafety", "0.1.1"),
     "utility": ("civicutility", "0.2.0"),
     "library": ("civiclibrary", "0.2.0"),
     "elections": ("civicelections", "0.2.0"),
@@ -187,6 +203,11 @@ def release_notice(slug, summary):
                 f'<p class="component-version">Townlight {escape(PRODUCTS[slug]["name"])} '
                 f'v{escape(component_version)} is packaged with Windows beta {VERSION}.</p>'
             )
+    if slug == "safety":
+        component_identity = (
+            f'<p class="component-version">Townlight Safety v0.1.1 is an unpublished <code>inspections-preview</code> candidate '
+            f'packaged with Windows beta {VERSION}. It has no standalone release.</p>'
+        )
     if slug == "data":
         component_identity += '<p class="component-version">No live CKAN publication.</p>'
     if slug == "budget":
@@ -195,29 +216,23 @@ def release_notice(slug, summary):
             '<a href="https://github.com/townlight/budget/blob/main/docs/release-recovery-status.md">Release status</a>. '
             'This package statement does not imply production readiness.</p>')
         )
-    if slug == "home":
+    if slug == "safety":
         section_intro = (
-            f"Townlight for Windows {VERSION} is a repair release. If the PostgreSQL database cannot be opened for Utilities, Library or Elections, "
-            "that department now says that it is unavailable and does not open its older local file, so new records are not split between two places. "
-            "A slow page load in Library or Elections no longer replaces the draft or item that you selected. It includes Townlight Core 1.3.0.dev4, "
-            "Townlight Records 1.8.3, Townlight Meetings 1.0.9 and Townlight Code 1.0.11. No module version changed from 1.13.0.1. "
-            f"Townlight for Windows {VERSION} was tested on the exact signed installer: a fresh installation and upgrades from "
-            "1.10.0.1, 1.11.0.1, 1.12.0.1 and 1.13.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic "
-            "data and a test portal, not real city data. Station needs a fast PC: it records 1080p at 30 frames per second on the processor only (no graphics-card encoder)."
+            f"Townlight for Windows {VERSION} includes Townlight Safety 0.1.1 as an unpublished <code>inspections-preview</code> candidate. "
+            "It stores approved public information, training records, and aggregate statistics, excludes criminal-justice information, and is not police records. "
+            "It has no standalone release, and Safety backup and restore proof on the installed product is pending. "
+            f"{TESTED}"
+        )
+    elif slug == "home":
+        section_intro = (
+            f"{FEATURE_SUMMARY} {TESTED} Station needs a fast PC: it records 1080p at 30 frames per second on the processor only (no graphics-card encoder)."
         )
     else:
-        section_intro = (
-            f"Townlight for Windows {VERSION} is a repair release. If the PostgreSQL database cannot be opened for Utilities, Library or Elections, "
-            "that department now says that it is unavailable and does not open its older local file, so new records are not split between two places. "
-            "A slow page load in Library or Elections no longer replaces the draft or item that you selected. It includes Townlight Core 1.3.0.dev4, "
-            "Townlight Records 1.8.3, Townlight Meetings 1.0.9 and Townlight Code 1.0.11. No module version changed from 1.13.0.1. "
-            f"Townlight for Windows {VERSION} was tested on the exact signed installer: a fresh installation and upgrades from "
-            "1.10.0.1, 1.11.0.1, 1.12.0.1 and 1.13.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic "
-            "data and a test portal, not real city data."
-        )
+        section_intro = f"{FEATURE_SUMMARY} {TESTED}"
+    eyebrow = f"Unpublished candidate · Windows {VERSION}" if slug == "safety" else f"Signed public beta · Windows {VERSION}{edition_label}"
     current = f"""  <section class="landing-section landing-band" aria-labelledby="{heading}">
     <div class="landing-wrap">
-      <div class="eyebrow">Signed public beta · Windows {VERSION}{edition_label}</div>
+      <div class="eyebrow">{eyebrow}</div>
       <h2 id="{heading}">Windows {VERSION}</h2>
       {component_identity}
       <p class="section-intro">{section_intro}</p>
@@ -247,14 +262,17 @@ def release_notice(slug, summary):
 def product_page(slug):
     p = PRODUCTS[slug]
     guide = p.get("guide", f"/manuals/{slug}.html")
-    api = p.get("api", f"/api/{slug}.html")
+    api = p.get("api") if slug == "safety" else p.get("api", f"/api/{slug}.html")
+    guide_label = p.get("guide_label", "Read the operating guide")
+    guide_link_label = p.get("guide_link_label", "Operating guide")
+    source_label = p.get("source_label", "Released component source")
     repository = f"https://github.com/townlight/{p['repo']}"
     pin = PINS["repositories"][p["repo"]]["commit"]
     status = p.get("status", "Windows public beta")
     product = f"Townlight {p['name']}"
     heading = hero(
         f"{product} / {p['category']}", p["headline"], p["intro"],
-        ("Read the operating guide", guide), ("View Windows release", RELEASE),
+        (guide_label, guide), ("View Windows release", RELEASE),
         p["workflow"], p["steps"], f"{status} · Townlight {VERSION} · Code: Apache-2.0 · Documents: CC BY 4.0",
     )
     release = release_notice(slug, p.get("release"))
@@ -268,9 +286,10 @@ def product_page(slug):
           alt="{escape(product)} architecture. The operating guide describes the services and workflow in text.">
       </details>"""
     technical_links = [
-        ("Released component source", f"{repository}/tree/{pin}"),
-        ("API reference", api),
+        (source_label, f"{repository}/tree/{pin}"),
     ]
+    if api:
+        technical_links.append(("API reference", api))
     if p.get("owner_manual"):
         technical_links.append(("Owner manual (Markdown)", p["owner_manual"]))
     if p.get("downloads"):
@@ -289,7 +308,7 @@ def product_page(slug):
         <div class="eyebrow">Evaluate locally</div>
         <h2 id="getting-started">Start with one synthetic workflow.</h2>
         <p>{escape(p['setup'])}</p>
-        {links([("Operating guide", guide), ("Release and checksums", RELEASE)])}
+        {links([(guide_link_label, guide), ("Release and checksums", RELEASE)])}
       </div>
       <div class="landing-panel">
         <h3>Scope of this beta</h3>
@@ -453,8 +472,8 @@ def home_page():
     <div class="landing-wrap">
       <div class="eyebrow">Separate deployment</div>
       <h2 id="portal">A resident-facing portal.</h2>
-      <p class="section-intro">Townlight sends staff-approved meeting packets and eligible Records releases to a separately deployed resident portal. The portal that matches Windows 1.13.0.2 is the <code>portal/</code> folder at the release tag; deploy it with the portal guide.</p>
-      {links([("Portal guide", "/manuals/portal.html"), ("Portal source for Windows 1.13.0.2", "https://github.com/townlight/townlight/tree/townlight-windows-v1.13.0.2/portal"), ("Older portal prerelease (November 2026)", "https://github.com/townlight/townlight/releases/tag/townlight-beta-1-resident-portal")])}
+      <p class="section-intro">Townlight sends staff-approved meeting packets and eligible Records releases to a separately deployed resident portal. The portal that matches Windows {VERSION} is the <code>portal/</code> folder at the release tag; deploy it with the portal guide.</p>
+      {links([("Portal guide", "/manuals/portal.html"), (f"Portal source for Windows {VERSION}", f"https://github.com/townlight/townlight/tree/{TAG}/portal"), ("Older portal prerelease (November 2026)", "https://github.com/townlight/townlight/releases/tag/townlight-beta-1-resident-portal")])}
     </div>
   </section>"""
     return page("Townlight | Municipal software cities can own", intro, "/", guide, repository, body)

@@ -16,8 +16,8 @@ header .brand{display:inline-flex;align-items:center;max-width:100%;flex-shrink:
 <li><a href="#townlight-portal-guide"
 id="toc-townlight-portal-guide">Townlight Portal guide</a>
 <ul>
-<li><a href="#windows-1.13.0.2-current-release"
-id="toc-windows-1.13.0.2-current-release">Windows 1.13.0.2 current
+<li><a href="#windows-1.13.0.3-current-release"
+id="toc-windows-1.13.0.3-current-release">Windows 1.13.0.3 current
 release</a></li>
 <li><a href="#windows-shared-host-publication"
 id="toc-windows-shared-host-publication">Windows shared-host
@@ -50,23 +50,22 @@ releases</a></li>
 </ul>
 </nav>
 <h1 id="townlight-portal-guide">Townlight Portal guide</h1>
-<h2 id="windows-1.13.0.2-current-release">Windows 1.13.0.2 current
+<h2 id="windows-1.13.0.3-current-release">Windows 1.13.0.3 current
 release</h2>
-<p>Townlight for Windows 1.13.0.2 is the current signed public beta. See
+<p>Townlight for Windows 1.13.0.3 is the current signed public beta. See
 the <a
-href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2">release
+href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3">release
 notes</a> and <a
-href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.2/ACCEPTANCE-Windows-1.13.0.2.md">acceptance
+href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/ACCEPTANCE-Windows-1.13.0.3.md">acceptance
 record</a>.</p>
 <p>The shared-host publisher and its integration with the separately
-deployed Townlight Portal ship in Townlight for Windows 1.13.0.2. The
+deployed Townlight Portal ship in Townlight for Windows 1.13.0.3. The
 MSI installs the Windows desktop only; the Wagtail portal server remains
 a separate deployment.</p>
-<p>Townlight for Windows 1.13.0.2 was tested on the exact signed
-installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1,
-1.12.0.1 and 1.13.0.1 passed, and uninstall kept every city data file
-unchanged. These tests use synthetic data and a test portal, not real
-city data.</p>
+<p>Townlight for Windows 1.13.0.3 was tested on the exact signed
+installer: a fresh installation and an upgrade from 1.13.0.2 passed in
+strict mode, and uninstall kept every city data file unchanged. These
+tests use synthetic data and a test portal, not real city data.</p>
 <h2 id="windows-shared-host-publication">Windows shared-host
 publication</h2>
 <p>In the shared Meetings workspace, review the public council packet
@@ -121,6 +120,69 @@ that the meeting and file are no longer accessible. Withdrawal hides the
 projection; retain source records and follow local retention
 policy.</li>
 </ol>
+<h3 id="captions-and-transcript">Captions and transcript</h3>
+<p>Send a captions file for each recording, unless the recording has
+captions in the picture. Without captions, a resident who cannot hear
+the recording has no way to follow it. The website shows the captions in
+the player and makes a transcript page from the same words. If there is
+no captions file, the meeting page says so.</p>
+<p><strong>Get a captions file.</strong> The website takes one kind of
+file: WebVTT. Its name ends in <code>.vtt</code>, it is plain UTF-8
+text, and it is at most 2 MB. Townlight does not make this file. Make it
+from the approved public copy, not from the private original.</p>
+<ul>
+<li>Some video programs make captions from the sound and let you
+download them. Microsoft’s help says that Stream downloads captions as a
+WebVTT file, from <strong>Video settings</strong>, <strong>Transcript
+and captions</strong>. YouTube’s help says that YouTube Studio downloads
+them from <strong>Subtitles</strong>, <strong>Edit</strong>,
+<strong>Options</strong>, <strong>Download subtitles</strong>. We read
+those help pages on December 25, 2026, and did not try the programs. An
+<code>.srt</code> or <code>.sbv</code> file does not work; save it as
+WebVTT first.</li>
+<li>A captioning company can make the file. Ask for WebVTT without
+styles.</li>
+<li>You can type a short one in a text editor:</li>
+</ul>
+<pre class="text"><code>WEBVTT
+
+00:00:01.000 --&gt; 00:00:04.000
+&lt;v Chair&gt;The meeting will come to order.
+
+00:00:04.500 --&gt; 00:00:06.000
+&lt;v Clerk&gt;All members are here.</code></pre>
+<p><strong>Check it.</strong> Play the recording with the captions, in
+the program that made them or in a player that opens a <code>.vtt</code>
+file. Correct the words, the names and the times. A computer makes
+mistakes with names and street names. Residents can download the whole
+file, so remove private notes. The staff screen checks the form of the
+file, but it cannot tell if the words are right.</p>
+<p><strong>Send it.</strong></p>
+<ol type="1">
+<li>In <strong>Meetings</strong>, open the meeting and go to
+<strong>City website publication</strong>. Send the approved recording
+first, and select <strong>Refresh website status and approved
+packets</strong> until the status says that the website confirmed
+it.</li>
+<li>Choose the same request and recording again if the screen no longer
+shows them.</li>
+<li>Choose the captions file, tick the box that says that you checked
+it, and select <strong>Send captions to website</strong>. If the file
+has a problem, the screen names the line.</li>
+<li>When the status says that the website confirmed the captions, open
+the meeting page as a resident would. Turn on the captions in the player
+and open the transcript.</li>
+</ol>
+<p>To correct captions, send a new file. To remove them, choose
+<strong>Captions</strong> under <strong>Withdraw item</strong>. The
+captions belong to one exact recording. When you replace or withdraw the
+recording, its captions go too, and you must send captions again for the
+new one. If the status says that the website cannot show captions yet,
+city IT must update the website first. The older <strong>Townlight
+publication</strong> page in <code>/admin/</code> cannot send
+captions.</p>
+<p>Ask speakers to say aloud what a slide or map shows, because the
+website cannot add a spoken description either.</p>
 <p>An unsuccessful synchronization leaves the previous publication
 intact. Repeating a successful publication updates the same archive
 identity. If source records change, review and explicitly publish again;
@@ -163,8 +225,8 @@ text documents, not invented PDF attachments. Video controls play the
 approved release; <strong>Download approved release</strong> retrieves
 the same checked bytes. Expand <strong>About this public record</strong>
 for provenance IDs, hashes and precise timestamps. The sample PrimeGov
-meetings label their links as synthetic (made-up) references. Those links
-do not open real downloads or videos.</p>
+meetings label their links as synthetic (made-up) references. Those
+links do not open real downloads or videos.</p>
 <p><strong>Search</strong> matches published service-page titles and
 published meeting titles only, with at most 50 results of each type. It
 excludes drafts, restricted city pages, withdrawn meetings and private
@@ -174,6 +236,33 @@ destination host before taking a resident to the city’s configured
 existing service. Applications, requests and payments stay in that
 designated system. Navigation, the task finder and filters work without
 JavaScript; JavaScript enhances the mobile menu.</p>
+<h3 id="public-records-requests">Public records requests</h3>
+<p><em>Available in Townlight for Windows 1.13.0.3 and the matching
+portal at the 1.13.0.3 tag. It also needs the matching Townlight update
+on the city’s computer.</em></p>
+<p>A person can ask for public records at
+<code>/records-requests/</code> without an account and without a puzzle.
+It works without JavaScript, so an AI agent can fill in the form
+too.</p>
+<ul>
+<li>The person gets a private link at once, also when the city’s
+computer is off. <strong>The website sends no email.</strong> The person
+must save the link.</li>
+<li>The page behind the link shows the request number, the status, the
+date that the town set, the town’s questions, and the released files.
+The person can answer a question there.</li>
+<li>Anyone with the link can open the request and its files. The town
+can make a new link, and then the old link stops working.</li>
+<li>No page lists requests or shows how many there are. The request
+text, the name and the contact are not shown on the website, also not on
+the private page.</li>
+<li>A file is brought from the city’s computer when the person asks for
+it. The person chooses <strong>Get this file</strong>, waits, chooses
+<strong>Look again</strong>, and then <strong>Save the file</strong>.
+This works only while the city’s computer is on.</li>
+<li>If the website could not save a request, it says “We did NOT get
+your request” and the text stays in the box.</li>
+</ul>
 <h2 id="city-editors-branding-and-service-content">City editors:
 branding and service content</h2>
 <ol type="1">
@@ -212,6 +301,14 @@ privacy, accessibility and contact content; the fictional
 demonstration’s notices are examples, not an adopted city’s
 policies.</li>
 </ol>
+<p>The footer shows a link to news and open data only after the city has
+published something there, and a link to Parks after the city’s computer
+has sent the Parks catalogue for the first time. The Parks link stays
+when that catalogue is more than 24 hours old. The Parks pages then say
+that the information is not up to date, until the city’s computer sends
+it again. It shows the email news link when the resident forms are set
+up. Set <code>TOWNLIGHT_DISPLAY_TIMEZONE</code> to the city’s time zone,
+so residents see the times on their 311 requests on the local clock.</p>
 <p><code>setup_demo</code> creates the fictional <strong>Juniper
 Falls</strong> homepage and eight information pages on a fresh portal.
 The persistent synthetic notice is controlled by the home page’s
@@ -262,15 +359,15 @@ durable service token. Copy it without displaying it into an absolute
 file in a directory already restricted to the portal service account.
 Replace both placeholders in this PowerShell command with the actual
 private paths:</p>
-<div class="sourceCode" id="cb1"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">[</span>System<span class="op">.</span><span class="fu">IO</span><span class="op">.</span><span class="fu">File</span><span class="op">]::</span>WriteAllText<span class="op">(</span><span class="st">&#39;&lt;protected-absolute-path&gt;\portal-proof.txt&#39;</span><span class="op">,</span> <span class="op">(</span><span class="fu">Get-Content</span> <span class="op">-</span>LiteralPath <span class="st">&#39;&lt;active-profile&gt;\config\local-session.json&#39;</span> <span class="op">-</span>Raw <span class="op">|</span> <span class="fu">ConvertFrom-Json</span><span class="op">).</span><span class="fu">session_hash</span><span class="op">,</span> <span class="op">[</span>System<span class="op">.</span><span class="fu">Text</span><span class="op">.</span><span class="fu">UTF8Encoding</span><span class="op">]::</span>new<span class="op">(</span><span class="va">$false</span><span class="op">))</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">[</span>System<span class="op">.</span><span class="fu">IO</span><span class="op">.</span><span class="fu">File</span><span class="op">]::</span>WriteAllText<span class="op">(</span><span class="st">&#39;&lt;protected-absolute-path&gt;\portal-proof.txt&#39;</span><span class="op">,</span> <span class="op">(</span><span class="fu">Get-Content</span> <span class="op">-</span>LiteralPath <span class="st">&#39;&lt;active-profile&gt;\config\local-session.json&#39;</span> <span class="op">-</span>Raw <span class="op">|</span> <span class="fu">ConvertFrom-Json</span><span class="op">).</span><span class="fu">session_hash</span><span class="op">,</span> <span class="op">[</span>System<span class="op">.</span><span class="fu">Text</span><span class="op">.</span><span class="fu">UTF8Encoding</span><span class="op">]::</span>new<span class="op">(</span><span class="va">$false</span><span class="op">))</span></span></code></pre></div>
 <p>Refresh the protected proof after session expiry, sign-out, account
 change or credential change. Do not print or publish it.
 <code>TOWNLIGHT_DISPLAY_TIMEZONE</code> is an IANA time zone, defaulting
 to <code>UTC</code>. A private selection file can drive the same
 operation from the portal directory:</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;action&quot;</span><span class="fu">:</span><span class="st">&quot;publish&quot;</span><span class="fu">,</span><span class="dt">&quot;approve_publication&quot;</span><span class="fu">:</span><span class="kw">true</span><span class="fu">,</span><span class="dt">&quot;archive_id&quot;</span><span class="fu">:</span><span class="st">&quot;00000000-0000-4000-8000-000000000001&quot;</span><span class="fu">,</span><span class="dt">&quot;meeting_id&quot;</span><span class="fu">:</span><span class="st">&quot;00000000-0000-4000-8000-000000000002&quot;</span><span class="fu">,</span><span class="dt">&quot;recording_id&quot;</span><span class="fu">:</span><span class="st">&quot;00000000-0000-4000-8000-000000000003&quot;</span><span class="fu">,</span><span class="dt">&quot;request_id&quot;</span><span class="fu">:</span><span class="st">&quot;00000000-0000-4000-8000-000000000004&quot;</span><span class="fu">,</span><span class="dt">&quot;release_copy_id&quot;</span><span class="fu">:</span><span class="st">&quot;00000000-0000-4000-8000-000000000005&quot;</span><span class="fu">,</span><span class="dt">&quot;expected_release_sha256&quot;</span><span class="fu">:</span><span class="st">&quot;0000000000000000000000000000000000000000000000000000000000000000&quot;</span><span class="fu">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;action&quot;</span><span class="fu">:</span><span class="st">&quot;publish&quot;</span><span class="fu">,</span><span class="dt">&quot;approve_publication&quot;</span><span class="fu">:</span><span class="kw">true</span><span class="fu">,</span><span class="dt">&quot;archive_id&quot;</span><span class="fu">:</span><span class="st">&quot;00000000-0000-4000-8000-000000000001&quot;</span><span class="fu">,</span><span class="dt">&quot;meeting_id&quot;</span><span class="fu">:</span><span class="st">&quot;00000000-0000-4000-8000-000000000002&quot;</span><span class="fu">,</span><span class="dt">&quot;recording_id&quot;</span><span class="fu">:</span><span class="st">&quot;00000000-0000-4000-8000-000000000003&quot;</span><span class="fu">,</span><span class="dt">&quot;request_id&quot;</span><span class="fu">:</span><span class="st">&quot;00000000-0000-4000-8000-000000000004&quot;</span><span class="fu">,</span><span class="dt">&quot;release_copy_id&quot;</span><span class="fu">:</span><span class="st">&quot;00000000-0000-4000-8000-000000000005&quot;</span><span class="fu">,</span><span class="dt">&quot;expected_release_sha256&quot;</span><span class="fu">:</span><span class="st">&quot;0000000000000000000000000000000000000000000000000000000000000000&quot;</span><span class="fu">}</span></span></code></pre></div>
 <p>These IDs and hash are placeholders. Run
 <code>python manage.py sync_townlight selection.json</code>. For
 withdrawal change <code>action</code> to <code>withdraw</code>, retain
@@ -286,8 +383,8 @@ Records, Meetings, Core, Access and Notice dependencies, normal
 activation, profile and database contracts. Do not patch the installed
 host runtime. From the suite source root, build the candidate wheel into
 a chosen output directory:</p>
-<div class="sourceCode" id="cb3"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pip wheel <span class="op">--</span>no-deps <span class="op">--</span>wheel-dir <span class="st">&#39;&lt;wheel-output&gt;&#39;</span> desktop<span class="op">/</span>runtime<span class="op">/</span>python-services</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m pip wheel <span class="op">--</span>no-deps <span class="op">--</span>wheel-dir <span class="st">&#39;&lt;wheel-output&gt;&#39;</span> desktop<span class="op">/</span>runtime<span class="op">/</span>python-services</span></code></pre></div>
 <p>In the separately prepared matching runtime, use its Python
 executable to install the built
 <code>townlight_runtime-0.2.0-py3-none-any.whl</code> with
@@ -301,10 +398,9 @@ With that runtime’s Python, start
 portal’s server-side active proof and trusted origin as described above.
 Verify the authenticated selections endpoint with a real eligible
 request in the prepared environment before relying on publication. See
-<a href="../reference/portal-verification.html">verification and test
-inputs</a> for the test script and its options.
-These instructions do not upgrade the old installer or establish
-installed or public deployment acceptance.</p>
+<a href="../reference/portal-verification.html">verification and test inputs</a> for the test
+script and its options. These instructions do not upgrade the old
+installer or establish installed or public deployment acceptance.</p>
 <h2 id="production-service-and-reverse-proxy">Production service and
 reverse proxy</h2>
 <p><code>runserver</code> is for local demonstration only. For
@@ -332,17 +428,69 @@ handles all other routes, including approved release files:</p>
     server_name town.example.gov;
     ssl_certificate /etc/ssl/town/fullchain.pem;
     ssl_certificate_key /etc/ssl/town/privkey.pem;
+
+    # A location that sets no header of its own takes these.
+    proxy_set_header Host town.example.gov;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-For &quot;&quot;;
+    proxy_set_header X-Forwarded-Host &quot;&quot;;
+    proxy_set_header Forwarded &quot;&quot;;
+
+    # Without these, nginx refuses all that is larger than 1 MB.
+    client_max_body_size 16m;
+    location /townlight/v1/ {
+        # Only the city&#39;s computer. Put its public address here.
+        allow 203.0.113.10;
+        deny all;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location /townlight/v1/publications/ {
+        allow 203.0.113.10;
+        deny all;
+        client_max_body_size 8194m;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location /townlight/v1/resident/ {
+        allow 203.0.113.10;
+        deny all;
+        client_max_body_size 64m;
+        proxy_pass http://127.0.0.1:8000;
+    }
+
     location /static/ { alias /srv/townlight/static/; }
     location /media/images/ { alias /srv/townlight/media/images/; }
-    location / {
-        proxy_pass http://127.0.0.1:8000;
-        proxy_set_header Host town.example.gov;
-        proxy_set_header X-Forwarded-Proto https;
-        proxy_set_header X-Forwarded-For &quot;&quot;;
-        proxy_set_header X-Forwarded-Host &quot;&quot;;
-        proxy_set_header Forwarded &quot;&quot;;
-    }
+    location / { proxy_pass http://127.0.0.1:8000; }
 }</code></pre>
+<p>The sizes in the sample fit the limits of the website. A 311 photo
+can have 10 MB, and the form around it needs a little more. The city’s
+computer sends recordings to <code>/townlight/v1/publications/</code>:
+at most 8 GB and 2 MB around it. If you set
+<code>TOWNLIGHT_PORTAL_MAX_BYTES</code> to another number, change that
+size too. nginx and the website each keep a large upload in a temporary
+directory, so those disks need the room.</p>
+<p><strong>Let only the city’s computer use
+<code>/townlight/v1/</code>.</strong> nginx and the website take a whole
+upload before the website looks at the token. Without <code>allow</code>
+and <code>deny</code>, a stranger can fill the disk with large uploads
+and never needs the token. In the sample, replace
+<code>203.0.113.10</code> in all three places with the address that the
+city’s computer has on the internet. Add a second <code>allow</code>
+line if it also uses IPv6. If a load balancer or a content network
+stands in front of nginx, nginx sees only the address of that one: set
+the rule there. The other pages still take up to 16 MB from anybody.</p>
+<p>If the address of the city’s computer changes, ask the internet
+provider for a fixed one. If that is not possible, limit the uploads
+that run at the same time from one address. Put this in the
+<code>http</code> block:</p>
+<pre class="nginx"><code>limit_conn_zone $binary_remote_addr zone=uploads:10m;</code></pre>
+<p>Then put <code>limit_conn uploads 4;</code> in the three locations in
+place of <code>allow</code> and <code>deny</code>. This is weaker. It
+does not stop a stranger with many addresses, and one address can still
+send 4 uploads of 8 GB at the same time. So also set the 8194m to a
+little more than your largest recording, and keep the temporary
+directories on another disk than the database. Set the nginx one with
+<code>client_body_temp_path</code>, and the one of the website with the
+environment variable <code>TMPDIR</code>.</p>
 <p>Keep the release directory outside every public static or media
 alias. Test the deployed HTTPS origin, admin, archive, range playback
 and explicit withdrawal using an approved synthetic record before
@@ -355,6 +503,214 @@ Do not alias the entire media root: Wagtail document downloads may have
 their own access restrictions, and private releases must never be placed
 there. Back up the full media root privately, including originals, with
 the database.</p>
+<h3 id="public-records-requests-what-city-it-must-set">Public records
+requests: what city IT must set</h3>
+<p><em>Available in Townlight for Windows 1.13.0.3 and the matching
+portal at the 1.13.0.3 tag.</em></p>
+<p>The page shows only after the city’s computer has sent its first
+records state. Before that, there is no link to it and it takes no
+request. The website stops taking new requests when the town turns them
+off, or when the city’s computer has not been in contact for 14 days.
+Links that people already have still open.</p>
+<p><strong>1. Set these before you use it.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TOWNLIGHT_PORTAL_RESIDENT_KEY_FILE</code></td>
+<td>The key file that encrypts requests, answers and files on this
+server. The 311 forms use the same file.</td>
+</tr>
+<tr>
+<td><code>TOWNLIGHT_PORTAL_PUBLISHER_TOKEN_SHA256_FILE</code></td>
+<td>The digest of the token of the city’s computer, as for the 311
+forms.</td>
+</tr>
+<tr>
+<td><code>TOWNLIGHT_DISPLAY_TIMEZONE</code></td>
+<td>The town’s time zone, for example <code>America/Denver</code>.
+Without it, times show in UTC and say so.</td>
+</tr>
+<tr>
+<td><code>TOWNLIGHT_BASE_URL</code>,
+<code>TOWNLIGHT_ALLOWED_HOSTS</code></td>
+<td>The HTTPS address of the site. The private link is made from the
+host name of the visit.</td>
+</tr>
+<tr>
+<td><code>TOWNLIGHT_PORTAL_RESIDENT_COMMANDS_PER_HOUR</code></td>
+<td>How many new requests one browser can send in one hour, the same
+number as for the 311 forms.</td>
+</tr>
+</tbody>
+</table>
+<p>Run <code>python manage.py migrate</code>. This version has migration
+0014.</p>
+<p><strong>2. Keep private links out of every log.</strong> The link
+holds a secret in its address. The website hides it in its own log, but
+it cannot change the logs of nginx, a load balancer, a web firewall or a
+content network. Turn off logging of
+<code>/records-requests/private</code> in each of them. For nginx:</p>
+<pre class="nginx"><code># In the http block, outside the server blocks:
+limit_req_zone $binary_remote_addr zone=records:10m rate=60r/m;
+
+# The server on port 80 sees the address too.
+server {
+    listen 80;
+    server_name town.example.gov;
+    access_log off;
+    error_log /dev/null;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name town.example.gov;
+    ssl_certificate /etc/ssl/town/fullchain.pem;
+    ssl_certificate_key /etc/ssl/town/privkey.pem;
+
+    # A location that sets no header of its own takes these.
+    proxy_set_header Host town.example.gov;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-For &quot;&quot;;
+    proxy_set_header X-Forwarded-Host &quot;&quot;;
+    proxy_set_header Forwarded &quot;&quot;;
+
+    location /static/ { alias /srv/townlight/static/; }
+    location /media/images/ { alias /srv/townlight/media/images/; }
+
+    # The private link. nginx writes the address into the error log too,
+    # for example when it slows a visitor down, so both logs are off.
+    location ~* ^/records-requests/private {
+        access_log off;
+        error_log /dev/null;
+        limit_req zone=records burst=30 nodelay;
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location /records-requests/ {
+        limit_req zone=records burst=30 nodelay;
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:8000;
+    }
+
+    # Without these, nginx refuses all that is larger than 1 MB: photos in the
+    # 311 forms, file parts, and what the city&#39;s computer publishes.
+    client_max_body_size 16m;
+    location /townlight/v1/ {
+        # Only the city&#39;s computer. Put its public address here.
+        allow 203.0.113.10;
+        deny all;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location /townlight/v1/publications/ {
+        allow 203.0.113.10;
+        deny all;
+        client_max_body_size 8194m;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location /townlight/v1/resident/ {
+        allow 203.0.113.10;
+        deny all;
+        client_max_body_size 64m;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location / { proxy_pass http://127.0.0.1:8000; }
+}</code></pre>
+<p>One link can send 20 answers in one hour and 200 in all. The rate
+limit of nginx counts by network address. Many people behind one
+address, for example in a library, share it. Raise the numbers if that
+is a problem.</p>
+<p><strong>3. Back up the key file.</strong> Keep a copy of the key file
+apart from the database backup. Without the key, waiting requests, saved
+statuses and the links in open sessions cannot be read. The database
+backup holds encrypted requests of people, so protect it too. If you
+must use a new key file, the website goes on. Rows that it cannot read
+step aside, and the city’s computer is told how many there are. If the
+old key comes back, they are tried again within an hour.</p>
+<p><strong>4. Know what stays on this server, and for how
+long.</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>What</th>
+<th>How long</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A new request, encrypted</td>
+<td>Until the city’s computer has it, and then at most 30 days for
+repair. Above 20,000 copies or 2 GB, the oldest copies go first. A
+request that still waits is never removed for this.</td>
+</tr>
+<tr>
+<td>A question to the city’s computer about one link</td>
+<td>Until it is answered, at most 24 hours</td>
+</tr>
+<tr>
+<td>An answer from the requester</td>
+<td>Until the city’s computer has it. If that computer refuses it, its
+time stays 14 days and its text does not. If it takes it, its time stays
+one hour, to count the answers.</td>
+</tr>
+<tr>
+<td>The page with messages, answer and file list</td>
+<td>15 minutes, and only the newest one for each link. Above 2 GB for
+all links together, the oldest go first.</td>
+</tr>
+<tr>
+<td>The last status: number, status word and dates</td>
+<td>14 days, and never after 90 days from the closing of the
+request</td>
+</tr>
+<tr>
+<td>The parts of a file</td>
+<td>15 minutes after the last part arrived</td>
+</tr>
+<tr>
+<td>A replaced link, only its SHA-256</td>
+<td>60 days</td>
+</tr>
+</tbody>
+</table>
+<p>On a shared computer, a person can choose <strong>Close this request
+on this computer</strong>. That browser then forgets the link, and forms
+that it loaded before stop working. The link itself still works.</p>
+<p>The website checks the time at each reading, and removes old rows a
+few at a time while it runs. During a download, one file passes through
+an unnamed temporary file of the operating system without encryption.
+Use an encrypted disk.</p>
+<p><strong>5. After the city’s computer was restored from a
+backup,</strong> offer it the requests again that it got after the
+backup. Use the day of the backup, or a day before it:</p>
+<pre class="text"><code>python manage.py requeue_records_requests --since 2026-12-20</code></pre>
+<p>The day is a day on the town’s clock. It counts requests that were
+sent, or were picked up by the city’s computer, on that day or later.
+The command prints only counts. It reaches back 30 days, or less when
+there were more copies than the table above allows. A request that the
+city’s computer still has stays one request. If the town made a new link
+after the backup, make a new link for that request again: the city’s
+computer has forgotten the new one, and the old one stays closed
+here.</p>
+<p><strong>6. Limits.</strong> At most 2,000 new requests wait for the
+city’s computer. After that the page says that it did not get the
+request. A released file can be 100 MB at most (25 parts of 4 MiB). One
+link gets one file at a time, and this server holds at most 20 files at
+the same time, so keep about 4 GB free for the database.</p>
 <h2 id="architecture-and-api">Architecture and API</h2>
 <figure>
 <img src="../assets/portal-architecture.svg"
@@ -464,6 +820,30 @@ private or external search</td>
 <td>Wagtail-published guidance and any configured service handoff</td>
 </tr>
 <tr>
+<td><code>/records-requests/</code></td>
+<td>Send a records request, or open one with its private link or code.
+Available in Windows 1.13.0.3 and the matching portal at the 1.13.0.3
+tag</td>
+</tr>
+<tr>
+<td><code>GET /records-requests/private/&lt;code&gt;/</code></td>
+<td>Keeps the code in the encrypted session and redirects; it shows no
+page. Available in Windows 1.13.0.3 and the matching portal at the
+1.13.0.3 tag</td>
+</tr>
+<tr>
+<td><code>/records-requests/mine/&lt;id&gt;/</code></td>
+<td>One request. The ID means something only in the browser that opened
+the link. Available in Windows 1.13.0.3 and the matching portal at the
+1.13.0.3 tag</td>
+</tr>
+<tr>
+<td><code>POST /townlight/v1/resident/records-state/</code></td>
+<td>For the city’s computer only: intake on or off, the contact line and
+the replaced links. Available in Windows 1.13.0.3 and the matching
+portal at the 1.13.0.3 tag</td>
+</tr>
+<tr>
 <td><code>GET /source/</code></td>
 <td>Allowlisted corresponding portal source, including deployed CSS,
 JavaScript, SVG illustrations, templates and native bridge source when
@@ -569,8 +949,8 @@ connectivity issue before retrying. Do not publish error logs containing
 proof or private source details.</p>
 <h2 id="source-license-and-demonstration-data">Source, license and
 demonstration data</h2>
-<p>The sample PrimeGov connection is for demonstration. It does not contact
-a real PrimeGov site. Townlight-owned portal code is Apache-2.0;
+<p>The sample PrimeGov connection is for demonstration. It does not
+contact a real PrimeGov site. Townlight-owned portal code is Apache-2.0;
 vendored CivicCast code retains its Apache-2.0 notices.
 <code>/source/</code> offers allowlisted portal source and the native
 bridge from a repository checkout. Operators must provide the exact
@@ -623,6 +1003,5 @@ href="https://github.com/townlight/townlight/blob/1bc45be5a14aa969e53b87b1cef1f2
 staff guide at the signed source commit</a></p>
 <h3 id="windows-1.9.1.1-acceptance">Windows 1.9.1.1 acceptance</h3>
 <p>Windows 1.9.1.1 was an earlier signed public beta; see its release
-and acceptance for its original scope.</p>
-</main><aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> Townlight for Windows 1.13.0.2. <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.2/Townlight-Windows-x64-1.13.0.2.msi">Download signed Windows 1.13.0.2 MSI</a> · <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2">Release catalog</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.2/SHA256SUMS-Windows-1.13.0.2.txt">SHA-256 checksums</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.2/ACCEPTANCE-Windows-1.13.0.2.md">Acceptance and limits</a>.</p></aside><footer><span>Townlight Beta 1 · Public beta documentation · Code: Apache-2.0 · Documents: CC BY 4.0</span><span><a href="../versions.html">Exact versions and release</a> · CivicCast remains separate</span><span><a href="../brand/">Brand package</a></span><span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support and feedback</a></span></footer>
+and acceptance for its original scope.</p></main><aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> Townlight for Windows 1.13.0.3. <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/Townlight-Windows-x64-1.13.0.3.msi">Download signed Windows 1.13.0.3 MSI</a> · <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3">Release catalog</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/SHA256SUMS-Windows-1.13.0.3.txt">SHA-256 checksums</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/ACCEPTANCE-Windows-1.13.0.3.md">Acceptance and limits</a>.</p></aside><footer><span>Townlight Beta 1 · Public beta documentation · Code: Apache-2.0 · Documents: CC BY 4.0</span><span><a href="../versions.html">Exact versions and release</a> · CivicCast remains separate</span><span><a href="../brand/">Brand package</a></span><span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support and feedback</a></span></footer>
 <script>const search=document.getElementById('find-section');if(search)search.addEventListener('input',()=>{const q=search.value.toLowerCase();let n=0;document.querySelectorAll('.toc li').forEach(li=>{const match=li.textContent.toLowerCase().includes(q);li.hidden=!match;if(match)n++;});document.querySelector('.search-status').textContent=q?n+' matching entries':'';});</script></body></html>

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Townlight Safety (parked foundation)</title>
-  <meta name="description" content="A parked foundation that helps administrative staff answer procedure questions with citations and prepare training checklists.">
+  <title>Townlight Safety</title>
+  <meta name="description" content="Townlight Safety 0.1.1 is an unpublished inspections-preview candidate in the Windows beta. It stores approved public information, training records and aggregate statistics, excludes criminal-justice information, and is not police records.">
   <link rel="canonical" href="https://townlight.github.io/products/safety/">
-  <meta property="og:title" content="Townlight Safety (parked foundation)">
-  <meta property="og:description" content="A parked foundation that helps administrative staff answer procedure questions with citations and prepare training checklists.">
+  <meta property="og:title" content="Townlight Safety">
+  <meta property="og:description" content="Townlight Safety 0.1.1 is an unpublished inspections-preview candidate in the Windows beta. It stores approved public information, training records and aggregate statistics, excludes criminal-justice information, and is not police records.">
   <meta property="og:image" content="https://townlight.github.io/brand/png/townlight-hall-social-preview.png">
   <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/brand/png/townlight-hall-app-icon-180.png">
@@ -23,7 +23,8 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="/#products">Products</a>
-        <a href="/versions.html">Released suite</a>
+        <a href="https://github.com/townlight/townlight/blob/main/docs/windows-safety.md">Guide</a>
+        <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/Townlight-Windows-x64-1.13.0.3.msi">Download</a>
         <a href="https://github.com/townlight/safety">Source</a>
       </nav>
     </div>
@@ -33,56 +34,68 @@
     <div class="landing-wrap hero-layout">
       <div>
         <div class="eyebrow">Townlight Safety / Public safety administration</div>
-        <h1 id="title">Public-safety admin support that stays outside criminal justice information (CJI).</h1>
-        <p class="hero-copy">A parked foundation that helps administrative staff answer procedure questions with citations and prepare training checklists.</p>
-        <div class="actions"><a href="https://github.com/townlight/safety" class="button primary">View the source</a><a href="/versions.html" class="button">See the released Windows suite</a></div>
-        <p class="release-line">Parked foundation · Not in the Windows release · Code: Apache-2.0 · Documents: CC BY 4.0</p>
+        <h1 id="title">Public-safety administration that stays outside criminal justice information.</h1>
+        <p class="hero-copy">Townlight Safety 0.1.1 is an unpublished inspections-preview candidate in the Windows beta. It stores approved public information, training records and aggregate statistics, excludes criminal-justice information, and is not police records.</p>
+        <div class="actions"><a href="https://github.com/townlight/townlight/blob/main/docs/windows-safety.md" class="button primary">Read the candidate guide</a><a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3" class="button">View Windows release</a></div>
+        <p class="release-line">Unpublished candidate · Townlight 1.13.0.3 · Code: Apache-2.0 · Documents: CC BY 4.0</p>
       </div>
       <figure class="workflow-sheet">
-      <figcaption><span class="eyebrow">Status</span>Parked foundation</figcaption>
+      <figcaption><span class="eyebrow">Workflow guide</span>From draft workpaper to approved public snapshot</figcaption>
       <ol>
-        <li><strong>Not a completed product</strong><span>The repository holds exploratory and support code.</span></li>
-        <li><strong>Outside the Windows suite</strong><span>The Townlight Windows installer does not install or support it.</span></li>
-        <li><strong>Open for review</strong><span>The source stays public under its open source license.</span></li>
+        <li><strong>Save a workpaper</strong><span>Record approved public information, a training record or aggregate statistics, keeping internal notes private.</span></li>
+        <li><strong>Approve the exact revision</strong><span>A different named approver confirms the revision and its SHA-256 digest.</span></li>
+        <li><strong>Publish or retract</strong><span>Publish the approved snapshot inside the Safety store, or retract it with a reason.</span></li>
       </ol>
-      <p class="sheet-note">Status taken from the notice in the repository README</p>
+      <p class="sheet-note">Workflow · staff review at each decision</p>
     </figure>
+    </div>
+  </section>
+  <section class="landing-section landing-band" aria-labelledby="candidate-safety">
+    <div class="landing-wrap">
+      <div class="eyebrow">Unpublished candidate · Windows 1.13.0.3</div>
+      <h2 id="candidate-safety">Windows 1.13.0.3</h2>
+      <p class="component-version">Townlight Safety v0.1.1 is an unpublished <code>inspections-preview</code> candidate packaged with Windows beta 1.13.0.3. It has no standalone release.</p>
+      <p class="section-intro">Townlight for Windows 1.13.0.3 includes Townlight Safety 0.1.1 as an unpublished <code>inspections-preview</code> candidate. It stores approved public information, training records, and aggregate statistics, excludes criminal-justice information, and is not police records. It has no standalone release, and Safety backup and restore proof on the installed product is pending. Townlight for Windows 1.13.0.3 was tested on the exact signed installer: a fresh installation and an upgrade from 1.13.0.2 passed in strict mode, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.</p>
+      <ul class="landing-link-list"><li><a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/Townlight-Windows-x64-1.13.0.3.msi">Windows 1.13.0.3 installer</a></li><li><a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3">Release catalog</a></li><li><a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/SHA256SUMS-Windows-1.13.0.3.txt">SHA-256 checksums</a></li><li><a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/ACCEPTANCE-Windows-1.13.0.3.md">Acceptance and limits</a></li></ul>
     </div>
   </section>
   <section class="landing-section" aria-labelledby="capabilities">
     <div class="landing-wrap">
-      <div class="eyebrow">Inside the repository</div>
-      <h2 id="capabilities">What the Safety foundation contains</h2>
+      <div class="eyebrow">Inside the workflow</div>
+      <h2 id="capabilities">What Safety supports</h2>
       <div class="capability-columns">
-        <article><h3>Administrative drafts</h3><p>Draft cited procedure answers, training checklists and public information updates for supervisor review.</p></article>
-        <article><h3>Aggregate statistics</h3><p>Summarize aggregate public statistics.</p></article>
-        <article><h3>Criminal justice information blocked</h3><p>Inputs marked as criminal justice information (CJI) are blocked.</p></article>
+        <article><h3>Public information</h3><p>Keep a topic and plain facts with a generated draft sentence, citation and public-information-officer review flag.</p></article>
+        <article><h3>Training records</h3><p>Record staff identifiers, training topics and supervisor review flags without exposing them in the public projection.</p></article>
+        <article><h3>Aggregate statistics</h3><p>Store reviewed label-and-count aggregate statistics marked aggregate-only and CJI-excluded.</p></article>
       </div>
     </div>
   </section>
-  <section class="landing-section landing-band" aria-labelledby="status">
+  <section class="landing-section landing-band" aria-labelledby="getting-started">
     <div class="landing-wrap landing-split">
       <div>
-        <div class="eyebrow">Current status</div>
-        <h2 id="status">Parked, and outside the released suite.</h2>
-        <p>Townlight Safety is a parked foundation. It is not a completed Townlight product, and the Townlight Windows release does not install or support it. Examples and package names in the repository describe the foundation. Do not use them as suite installation instructions.</p>
-        <ul class="landing-link-list"><li><a href="/versions.html">Released Windows suite, current modules and limits</a></li><li><a href="/#products">Current Townlight products</a></li></ul>
+        <div class="eyebrow">Evaluate locally</div>
+        <h2 id="getting-started">Start with one synthetic workflow.</h2>
+        <p>Choose the profile labeled Townlight Inspections candidate (it installs all 23 modules) in Townlight for Windows, prepare Records, and open Safety as an authorized staff member. Use made-up, non-CJI data only.</p>
+        <ul class="landing-link-list"><li><a href="https://github.com/townlight/townlight/blob/main/docs/windows-safety.md">Candidate guide</a></li><li><a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3">Release and checksums</a></li></ul>
       </div>
       <div class="landing-panel">
-        <h3>What it does not do</h3>
-        <p>It does not ingest criminal justice information, integrate with dispatch or records management systems, support dispatch, drive enforcement, investigate cases, manage evidence, provide legal advice or call live language models.</p>
+        <h3>Scope of this beta</h3>
+        <p>It is not a police records system: it excludes CJI, CAD/RMS, dispatch, case management and Maps, and makes no live AI or LLM calls. It has no standalone release, and Safety backup and restore proof on the installed product is pending.</p>
+        <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/ACCEPTANCE-Windows-1.13.0.3.md">Read the installed acceptance</a>
       </div>
     </div>
   </section>
   <section class="landing-section" aria-labelledby="technical">
     <div class="landing-wrap">
       <div class="eyebrow">For technical teams</div>
-      <h2 id="technical">Inspect the foundation.</h2>
-      <p class="section-intro">Read the source and the parked notice in the repository. Code is Apache-2.0. Documentation is CC BY 4.0.</p>
-      <ul class="landing-link-list"><li><a href="https://github.com/townlight/safety">Repository</a></li><li><a href="https://github.com/townlight/safety#readme">README and parked notice</a></li></ul>
+      <h2 id="technical">Inspect the implementation.</h2>
+      <p class="section-intro">Trace the workflow to the component source pinned by the Windows release. Use the reference for integration details and the repository to report an issue or contribute a change.</p>
+      <ul class="landing-link-list"><li><a href="https://github.com/townlight/safety/tree/ddd525604f1a345eeb11911f142894b25efb62fd">Pinned candidate source</a></li><li><a href="https://github.com/townlight/safety/blob/main/USER-MANUAL.md">Owner manual (Markdown)</a></li><li><a href="https://github.com/townlight/safety">Repository and contributions</a></li></ul>
+
     </div>
   </section>
   </main>
+<aside class="release-note" aria-label="Current release"><p><strong>Current release:</strong> Townlight for Windows 1.13.0.3 is a signed public beta. The release acceptance identifies tested workflows and limits. <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/Townlight-Windows-x64-1.13.0.3.msi">Download MSI</a> · <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3">Release catalog</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/SHA256SUMS-Windows-1.13.0.3.txt">SHA-256 checksums</a> · <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/ACCEPTANCE-Windows-1.13.0.3.md">Acceptance and limits</a> · <a href="/versions.html">Versions</a></p></aside>
   <footer class="landing-footer">
     <div class="landing-wrap">
       <span>Townlight · Open source municipal software</span>
