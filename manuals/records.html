@@ -453,6 +453,85 @@ publication are separate operations. A Townlight workpaper does not
 itself adopt law, issue a permit, impose a fine or release a records
 response. The responsible staff member records the applicable
 decision.</p>
+<h3 id="request-pile-windows-1.13.0.3">Request pile (Windows
+1.13.0.3)</h3>
+<p>In Windows 1.13.0.3, desktop build 1.13.0-3. Not in Windows 1.13.0.2.
+No real Microsoft 365 or Google mailbox has been tried for mailbox
+sign-in yet.</p>
+<p>Townlight Records adds a <strong>Request pile</strong> tab under
+<strong>Records Requests</strong>. It puts many open-records requests in
+one list, shows what is due first, and suggests repeats and marks for a
+person to decide. It uses no AI unless an administrator turns on the
+optional local AI that finds more repeats.</p>
+<ul>
+<li><strong>State law and due dates.</strong> On the first visit, choose
+the law your town follows: <strong>Colorado Open Records Act</strong> (3
+working days, C.R.S. 24-72-203(3)(b)) or <strong>Massachusetts public
+records</strong> (10 business days, M.G.L. c. 66 s. 10), or choose
+<strong>My state is not in this list</strong> and set each due date by
+hand. Townlight counts a due date from the date the request arrived and
+shows the count; it does not make an extension. You can change the law
+later in <strong>Settings</strong>.</li>
+<li><strong>Add requests.</strong> Choose <strong>Add requests</strong>
+and bring in requests from saved email files (<code>.eml</code>), lists
+(<code>.csv</code>, <code>.xlsx</code>), text (<code>.txt</code>),
+pictures (<code>.png</code>, <code>.jpg</code>, <code>.tif</code>) or
+PDF (<code>.pdf</code>) files, up to 200 files or 24 MB at a time, or
+choose <strong>Read the mailbox</strong> to read new messages from a
+read-only mailbox. The Microsoft 365 and Google mailbox sign-in screens
+are in this release; no real Microsoft 365 or Google mailbox has been
+tried yet. Townlight never moves, marks, answers or deletes mail, and
+sends nothing during an import.</li>
+<li><strong>Repeats and marks.</strong> Townlight suggests piles labeled
+<strong>Same request</strong> or <strong>Same subject</strong>, and
+marks for <strong>Too vague</strong>, <strong>We do not keep
+this</strong> (from the town’s own list in <strong>Settings</strong>)
+and <strong>A person must read this</strong>. Townlight only suggests; a
+person confirms or dismisses each pile and mark. It finds many repeats,
+but not all; use search to look for more.</li>
+<li><strong>Optional local AI.</strong> <strong>Find repeats with a
+local AI</strong> is off until a Townlight administrator turns it on in
+<strong>Settings</strong>. It runs on the city computer and only
+suggests piles, which a person still confirms or dismisses. There is no
+switch for one single request.</li>
+<li><strong>Copies released before.</strong> After a request is answered
+with a copy, a named person can say whether anyone who asks may have
+that copy. A released copy is offered for a later request only after a
+person decides it fits that requester today; Townlight attaches,
+approves and closes nothing by itself.</li>
+<li><strong>Requests from the town website.</strong> When the town takes
+requests on its website, a clerk can put the answer and ticked released
+copies on the requester’s private page for 7, 14, 30, 60 or 90 days,
+take them back, or make a new private link. Townlight sends no email;
+tell the requester in your usual way. If the requester already saved a
+file, Townlight cannot remove it.</li>
+<li><strong>After a restore from a backup.</strong> Townlight does not
+turn the connection to the town website off by itself; there is no
+in-app off-switch (<strong>Turn off</strong> in
+<strong>Settings</strong>, <strong>Town website</strong> closes new
+requests only). After restoring an older backup, check each request that
+has a private page before using the website pages again: an answer or
+file taken back after the backup can return on a private page, and a
+private link made after the backup stops opening (an old private link
+that was replaced after the backup stays closed). Read each private
+page, take back anything that came back, and make a new private link for
+each request whose link stopped opening. Ask city IT to run
+<code>python manage.py requeue_records_requests --since &lt;day&gt;</code>
+on the town website server and wait for the next records state.</li>
+<li><strong>Two clerks at the same time.</strong> Two clerks can use the
+pile at the same time. If someone else saved a change first, the screen
+keeps your typing or choices and asks you to reload; it does not
+overwrite the other person’s work.</li>
+<li><strong>What it does not do.</strong> It sends no letter and no
+email, answers nothing by itself, closes nothing by itself, deletes
+nothing, and does not change the mailbox. It uses no AI unless your town
+turns it on. It does not find all repeats, cannot know that a record
+does not exist, and does not know your state’s rules for a letter or who
+a released copy is about. The law can change; check the rule.</li>
+</ul>
+<p>Read the <a
+href="https://github.com/townlight/townlight/blob/main/docs/windows-records-request-pile.md">request
+pile guide</a> for the buttons, due dates and limits.</p>
 <h2 id="connected-workflows">Connected workflows</h2>
 <p>Receives selected evidence from Meetings, Code, Zoning, Planning,
 Permitting, Inspections and Station. Station originals are locked
@@ -1187,6 +1266,9 @@ href="https://townlight.org/manuals/records.html#troubleshooting">Troubleshootin
 </ul>
 <h3 id="operating-subject-links">Operating subject links</h3>
 <ul>
+<li><strong>Request pile</strong> — <a
+href="https://townlight.org/manuals/records.html#daily-workflow">Daily
+workflow</a>.</li>
 <li><strong>Configure templates and inspect the outbox</strong> — <a
 href="https://townlight.org/manuals/records.html#configure-templates-and-inspect-the-outbox">Configure
 templates and inspect the outbox</a>.</li>
