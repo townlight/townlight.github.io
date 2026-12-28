@@ -51,6 +51,37 @@ def actions(primary, secondary):
     return '<div class="actions">' + link(*primary, "button primary") + link(*secondary, "button") + "</div>"
 
 
+FORK_COMMONS = {
+    "/products/311/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/access/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/boards/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/budget/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/code/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/comms/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/contracts/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/core/": "https://forkcommons.org/core.html#components",
+    "/products/court/": "https://forkcommons.org/townlight.html#parked-prototypes-not-in-the-windows-release",
+    "/products/data/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/elections/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/grants/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/hr/": "https://forkcommons.org/townlight.html#parked-prototypes-not-in-the-windows-release",
+    "/products/inspections/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/legal/": "https://forkcommons.org/townlight.html#parked-prototypes-not-in-the-windows-release",
+    "/products/library/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/meetings/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/notice/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/parks/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/permitting/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/planning/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/procurement/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/records/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/safety/": "https://forkcommons.org/townlight.html#parked-prototypes-not-in-the-windows-release",
+    "/products/station/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/utility/": "https://forkcommons.org/townlight.html#shipping-now",
+    "/products/zoning/": "https://forkcommons.org/townlight.html#shipping-now",
+}
+
+
 def page(title, description, route, guide, repository, main, nav=None):
     nav = nav or [("Products", "/#products"), ("Guide", guide), ("Download", MSI), ("Source", repository)]
     nav_html = "\n        ".join(link(label, url) for label, url in nav)
@@ -70,6 +101,10 @@ def page(title, description, route, guide, repository, main, nav=None):
             f'{link("Download MSI", MSI)} · {link("Release catalog", RELEASE)} · {link("SHA-256 checksums", CHECKSUMS)} · '
             f'{link("Acceptance and limits", ACCEPTANCE)} · {link("Versions", "/versions.html")}</p></aside>\n'
         )
+    fork_commons = (
+        f'<br><a href="{FORK_COMMONS[route]}" style="color:inherit;text-decoration:underline">A Fork Commons project</a>'
+        if route in FORK_COMMONS else ""
+    )
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -103,7 +138,7 @@ def page(title, description, route, guide, repository, main, nav=None):
   </main>
 {release_notice}  <footer class="landing-footer">
     <div class="landing-wrap">
-      <span>Townlight · Open source municipal software</span>
+      <span>Townlight · Open source municipal software{fork_commons}</span>
       {links([("Support", "/support.html"), ("Versions", "/versions.html"), ("Brand", "/brand/"), ("Terms and license", "/terms.html")])}
     </div>
   </footer>
