@@ -23,8 +23,8 @@ Private notes belong in the staff workpaper. The official source, version and ap
 
 Recovery uses the host backup for Data and config. Reopen the same source and article after recovery and verify each archived publication separately.
 
-[Communications user manual](https://townlight.github.io/manuals/communications.html) · [Records user manual](https://townlight.github.io/manuals/records.html) · [Elections source documentation](https://github.com/townlight/elections/blob/main/USER-MANUAL.md)
+[Communications user manual](https://townlight.org/manuals/communications.html) · [Records user manual](https://townlight.org/manuals/records.html) · [Elections source documentation](https://github.com/townlight/elections/blob/main/USER-MANUAL.md)
 
 ## Related guides
 
-[Combined department operating guide](https://townlight.github.io/manuals/windows-utilities-library-elections.html) · [Suite manual](https://townlight.github.io/manuals/suite.html) · [First run](https://townlight.github.io/manuals/suite.html#first-run) · [Help and feedback](https://townlight.github.io/support.html)
+[Combined department operating guide](https://townlight.org/manuals/windows-utilities-library-elections.html) · [Suite manual](https://townlight.org/manuals/suite.html) · [First run](https://townlight.org/manuals/suite.html#first-run) · [Help and feedback](https://townlight.org/support.html)

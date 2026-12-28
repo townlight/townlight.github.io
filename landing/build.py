@@ -17,7 +17,7 @@ MSI = f"{ASSETS}/Townlight-Windows-x64-{VERSION}.msi"
 ACCEPTANCE = f"{ASSETS}/ACCEPTANCE-Windows-{VERSION}.md"
 CHECKSUMS = f"{ASSETS}/SHA256SUMS-Windows-{VERSION}.txt"
 PINS = json.loads((SITE / f"reference/windows-{VERSION}-source-pins.json").read_text(encoding="utf-8"))
-PUBLIC_SITE = "https://townlight.github.io"
+PUBLIC_SITE = "https://townlight.org"
 RELEASE_GUIDE = ACCEPTANCE
 FEATURE_SUMMARY = (
     f"Townlight for Windows {VERSION} is a feature update. It adds the Request pile and draft answers to Townlight Records on Windows: "

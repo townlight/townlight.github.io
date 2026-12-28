@@ -24,7 +24,7 @@ Records staff can attach the host's private Station recording to the shared requ
 
 The Windows host can deliver an explicitly approved council packet or eligible Records release copy to a separately deployed Townlight resident portal. Staff select the public revision or release copy and explicitly approve publication. Approved jobs can finish after staff sign out and resume after an outage or host restart. Retries are idempotent. A corrected packet uses the same meeting identity after the revised content is reviewed and approved. Withdrawing a recording removes that recording; a packet remains public until it is separately withdrawn.
 
-This does not make the Townlight documentation website the resident portal. The portal is separately deployed and configured. See the [portal guide](https://townlight.github.io/manuals/portal.html) and the maintained [portal source guide at the signed commit](https://github.com/townlight/townlight/blob/1bc45be5a14aa969e53b87b1cef1f278dadc79a4/docs/portal/guide.md).
+This does not make the Townlight documentation website the resident portal. The portal is separately deployed and configured. See the [portal guide](https://townlight.org/manuals/portal.html) and the maintained [portal source guide at the signed commit](https://github.com/townlight/townlight/blob/1bc45be5a14aa969e53b87b1cef1f278dadc79a4/docs/portal/guide.md).
 
 <a id="for-the-candidate-implementation"></a>
 <a id="setup-and-technical-references"></a>
