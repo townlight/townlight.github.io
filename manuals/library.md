@@ -23,8 +23,8 @@ Library staff draft programs. The authorized administrator approves the Library 
 
 Use the host-managed backup and restore steps with the full Data and config directories. After recovery reopen the original entry, approved revision, article and archive. The city’s resident portal and SMTP are configured separately.
 
-[Communications user manual](https://townlight.github.io/manuals/communications.html) · [Records user manual](https://townlight.github.io/manuals/records.html) · [Library source documentation](https://github.com/townlight/library/blob/main/USER-MANUAL.md)
+[Communications user manual](https://townlight.org/manuals/communications.html) · [Records user manual](https://townlight.org/manuals/records.html) · [Library source documentation](https://github.com/townlight/library/blob/main/USER-MANUAL.md)
 
 ## Related guides
 
-[Combined department operating guide](https://townlight.github.io/manuals/windows-utilities-library-elections.html) · [Suite manual](https://townlight.github.io/manuals/suite.html) · [First run](https://townlight.github.io/manuals/suite.html#first-run) · [Help and feedback](https://townlight.github.io/support.html)
+[Combined department operating guide](https://townlight.org/manuals/windows-utilities-library-elections.html) · [Suite manual](https://townlight.org/manuals/suite.html) · [First run](https://townlight.org/manuals/suite.html#first-run) · [Help and feedback](https://townlight.org/support.html)

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Installation help, recovery guidance and product issue routes for Townlight for Windows 1.13.0.3."><title>Townlight for Windows 1.13.0.3 beta support | Townlight</title><link rel="stylesheet" href="./assets/site.css"><link rel="icon" href="./brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="./brand/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="./brand/png/townlight-hall-app-icon-180.png"><meta property="og:image" content="https://townlight.github.io/brand/png/townlight-hall-social-preview.png"><meta name="twitter:card" content="summary_large_image"></head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="./index.html"><img src="./brand/svg/townlight-hall-lockup.svg" alt="Townlight" width="217" height="45"></a><span class="edition">Townlight Beta 1</span><nav aria-label="Main"><a href="./index.html#products">Products</a><a href="./manuals/suite.html">Suite manual</a><a href="./reference/index.html">Technical reference</a><a href="./terms.html">Terms and license</a></nav></header><main id="main" class="reading wrap"><article class="docbody"><h1 id="townlight-windows-beta-support">Townlight Windows beta
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Installation help, recovery guidance and product issue routes for Townlight for Windows 1.13.0.3."><title>Townlight for Windows 1.13.0.3 beta support | Townlight</title><link rel="stylesheet" href="./assets/site.css"><link rel="icon" href="./brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="./brand/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="./brand/png/townlight-hall-app-icon-180.png"><meta property="og:image" content="https://townlight.org/brand/png/townlight-hall-social-preview.png"><meta name="twitter:card" content="summary_large_image"></head><body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="./index.html"><img src="./brand/svg/townlight-hall-lockup.svg" alt="Townlight" width="217" height="45"></a><span class="edition">Townlight Beta 1</span><nav aria-label="Main"><a href="./index.html#products">Products</a><a href="./manuals/suite.html">Suite manual</a><a href="./reference/index.html">Technical reference</a><a href="./terms.html">Terms and license</a></nav></header><main id="main" class="reading wrap"><article class="docbody"><h1 id="townlight-windows-beta-support">Townlight Windows beta
 support</h1>
 <p><strong>Current Windows release: 1.13.0.3.</strong> <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/Townlight-Windows-x64-1.13.0.3.msi">Download the signed Windows 1.13.0.3 installer</a>. Back up and verify city data and settings before upgrading, close Townlight, then reopen under the same Windows account after installation. Townlight for Windows 1.13.0.3 was tested on the exact signed installer: a fresh installation and an upgrade from 1.13.0.2 passed in strict mode, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.</p>
 <p><strong>Station needs a fast PC:</strong> it records 1080p at 30 frames per second on the processor only (no graphics-card encoder). Make a test recording of a few minutes before relying on it.</p>
@@ -7,18 +7,18 @@ support</h1>
 <p>Windows 1.9.1.1 was an earlier signed public beta. Its <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.1.1">release</a> and <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.1.1/ACCEPTANCE-Windows-1.9.1.1.md">acceptance results</a> remain version-specific.</p>
 <p><strong>Historical Windows 1.9.1.1 upgrade note (from 1.9.0.1).</strong> Back up your city data and settings in Townlight and close the app before running the signed MSI. Reopen Townlight under the same Windows account with your existing profile. If Station shows as unconfigured, open Settings → Modules → Townlight Station and select <strong>Set up meeting recording</strong>. After restoring a backup, start the services before checking your records. The <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.1.1/ACCEPTANCE-Windows-1.9.1.1.md">acceptance summary</a> identifies the 1.9.0.1 upgrade run on the earlier signed candidate. The <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.8.2.1/ACCEPTANCE-Windows-1.8.2.1.md">Windows 1.8.2.1 acceptance record</a> records a separate verified upgrade that ended at 1.9.0.1. A direct upgrade from 1.8.2.1 or older to 1.9.1.1 has no test result; Windows 1.9.2.1 has no direct-upgrade acceptance from any earlier MSI.</p>
 <p>Follow the <a
-href="https://townlight.github.io/manuals/suite.html#backup-recovery-and-maintenance">backup,
+href="https://townlight.org/manuals/suite.html#backup-recovery-and-maintenance">backup,
 recovery and maintenance guidance</a>. Preserve existing data and
 backups. Do not rename or delete the compatibility profile directory
 <code>%LOCALAPPDATA%\CivicSuite</code> to work around a setup
 problem.</p>
 <p>Verify the downloaded MSI against the <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/SHA256SUMS-Windows-1.13.0.3.txt">Windows 1.13.0.3 release checksums</a> and the <a href="https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/ACCEPTANCE-Windows-1.13.0.3.md">GitHub release acceptance</a>. Use the <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3">exact release link</a>. The GitHub release acceptance defines installed checks and limits.</p>
 <p>For setup problems, consult <a
-href="https://townlight.github.io/manuals/suite.html#troubleshooting">troubleshooting</a>
+href="https://townlight.org/manuals/suite.html#troubleshooting">troubleshooting</a>
 before filing an installer issue. Do not remove a database or existing
 profile as a troubleshooting shortcut.</p>
 <p>See the <a
-href="https://townlight.github.io/manuals/windows-staff-workflows.html">Windows
+href="https://townlight.org/manuals/windows-staff-workflows.html">Windows
 staff workflow guide</a> for roles and cross-module staff workflows.</p>
 <h2 id="where-to-report-a-problem">Where to report a problem</h2>
 <table>
@@ -113,7 +113,7 @@ policy</a> and report privately to the affected repository.</p>
 <h2 id="separate-deployments-and-evidence">Separate deployments and
 evidence</h2>
 <p>The <a
-href="https://townlight.github.io/manuals/portal.html">resident
+href="https://townlight.org/manuals/portal.html">resident
 portal</a> requires separate deployment. The Windows installer does not
 provision a public website. Standalone CivicCast remains a separate
 product. The current Windows acceptance uses synthetic data and does not

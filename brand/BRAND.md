@@ -52,7 +52,7 @@ Standalone CivicCast keeps its separate identity and palette.
 ## Documentation integration and maintenance
 
 This directory is the canonical package in `townlight/townlight`. The public
-documentation mirrors it at `https://townlight.github.io/brand/`; the Suite
+documentation mirrors it at `https://townlight.org/brand/`; the Suite
 documentation snapshot mirrors it in `docs/beta-1/brand/`. Keep these copies
 and their downloadable ZIP identical when updating the package. GitHub READMEs
 use the light and reversed lockups through a `picture` element.

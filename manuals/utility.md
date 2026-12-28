@@ -22,8 +22,8 @@
 
 This workflow covers staff review of responses to existing 311 requests. Billing, payment processing, account changes, shutoff and reconnect decisions remain in the relevant city systems.
 
-[311 user manual](https://townlight.github.io/manuals/311.html) · [Utilities source documentation](https://github.com/townlight/utility/blob/main/USER-MANUAL.md)
+[311 user manual](https://townlight.org/manuals/311.html) · [Utilities source documentation](https://github.com/townlight/utility/blob/main/USER-MANUAL.md)
 
 ## Related guides
 
-[Combined department operating guide](https://townlight.github.io/manuals/windows-utilities-library-elections.html) · [Suite manual](https://townlight.github.io/manuals/suite.html) · [First run](https://townlight.github.io/manuals/suite.html#first-run) · [Help and feedback](https://townlight.github.io/support.html)
+[Combined department operating guide](https://townlight.org/manuals/windows-utilities-library-elections.html) · [Suite manual](https://townlight.org/manuals/suite.html) · [First run](https://townlight.org/manuals/suite.html#first-run) · [Help and feedback](https://townlight.org/support.html)

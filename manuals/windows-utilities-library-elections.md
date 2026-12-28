@@ -8,15 +8,15 @@
 
 ## Before using the workflows
 
-Install the signed Windows MSI and finish the [Suite first-run steps](https://townlight.github.io/manuals/suite.html#first-run) on a test profile. Confirm the necessary staff access on the authoritative host. Configure a compatible city-facing portal and SMTP before evaluating resident delivery. Use synthetic cases to practice the procedures.
+Install the signed Windows MSI and finish the [Suite first-run steps](https://townlight.org/manuals/suite.html#first-run) on a test profile. Confirm the necessary staff access on the authoritative host. Configure a compatible city-facing portal and SMTP before evaluating resident delivery. Use synthetic cases to practice the procedures.
 
 ## Workspaces and connected records
 
 | Workspace | Staff decision | Readback |
 |---|---|---|
-| [Utilities](https://townlight.github.io/manuals/utility.html) | Select an approved city policy version and approve a reply on the original 311 case. | On the same tracker verify approved text, citation and matching notification. On retry keep the existing case and durable key. |
-| [Library](https://townlight.github.io/manuals/library.html) | Review a saved program revision, approve it as authorized administrator and review it again in Communications before scheduling. | Verify the published article, SMTP receipt, Records archive and source-to-article link. |
-| [Elections](https://townlight.github.io/manuals/elections.html) | A separate designated election official approves the exact cited revision. Communications reviews it before publishing or correcting. | Keep the correction on the same article URL and verify both archived versions independently. |
+| [Utilities](https://townlight.org/manuals/utility.html) | Select an approved city policy version and approve a reply on the original 311 case. | On the same tracker verify approved text, citation and matching notification. On retry keep the existing case and durable key. |
+| [Library](https://townlight.org/manuals/library.html) | Review a saved program revision, approve it as authorized administrator and review it again in Communications before scheduling. | Verify the published article, SMTP receipt, Records archive and source-to-article link. |
+| [Elections](https://townlight.org/manuals/elections.html) | A separate designated election official approves the exact cited revision. Communications reviews it before publishing or correcting. | Keep the correction on the same article URL and verify both archived versions independently. |
 
 ## Administration, privacy and recovery
 
@@ -32,4 +32,4 @@ Historical Windows 1.11.0.1 evidence: hosted fresh Windows testing verified Util
 
 ## Integration references
 
-[311 tracker guide](https://townlight.github.io/manuals/311.html) · [Communications publishing](https://townlight.github.io/manuals/communications.html) · [Records archives](https://townlight.github.io/manuals/records.html) · [Resident portal](https://townlight.github.io/manuals/portal.html) · [Staff access](https://townlight.github.io/manuals/windows-staff-workflows.html) · [Release source and API reference](https://townlight.github.io/reference/index.html#release-11303)
+[311 tracker guide](https://townlight.org/manuals/311.html) · [Communications publishing](https://townlight.org/manuals/communications.html) · [Records archives](https://townlight.org/manuals/records.html) · [Resident portal](https://townlight.org/manuals/portal.html) · [Staff access](https://townlight.org/manuals/windows-staff-workflows.html) · [Release source and API reference](https://townlight.org/reference/index.html#release-11303)
