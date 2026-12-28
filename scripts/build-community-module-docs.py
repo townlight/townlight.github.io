@@ -64,6 +64,7 @@ def render_html(pandoc: str, source: Path, title: str, edition: str,
     destination.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | Townlight</title>
+<link rel="canonical" href="https://townlight.org/manuals/{slug}.html">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../brand/favicon.ico" sizes="16x16 32x32 48x48">
@@ -76,7 +77,7 @@ def render_html(pandoc: str, source: Path, title: str, edition: str,
 <main id="main" class="reading wrap"><p class="edition">{html.escape(edition)}</p>
 <p class="docmeta"><a href="../pdf/{pdf_name}">Printable PDF</a> · <a href="../docx/{docx_name}">Editable Word</a></p>
 <article class="docbody">{body}</article></main>
-<footer>Townlight · Acceptance evidence applies only to its identified artifacts.<span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support</a></span></footer>
+<footer>Townlight · Acceptance evidence applies only to its identified artifacts.<span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support</a></span><span style="display:block"><a href="https://forkcommons.org/townlight.html" style="color:inherit;text-decoration:underline">A Fork Commons project</a></span></footer>
 </body></html>''', encoding="utf-8", newline="\n")
     if not destination.is_file() or not destination.stat().st_size:
         raise RuntimeError(f"HTML output is empty: {destination}")

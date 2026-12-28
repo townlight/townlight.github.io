@@ -56,6 +56,7 @@ def build_html(pandoc: str) -> None:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Windows 1.9.2.1 signed public beta guide, acceptance scope and release links.">
 <title>{html.escape(TITLE)} | Townlight</title>
+<link rel="canonical" href="https://townlight.org/manuals/windows-1.9.2.1-candidate.html">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../brand/favicon.ico" sizes="16x16 32x32 48x48">
@@ -71,7 +72,7 @@ def build_html(pandoc: str) -> None:
 <p class="docmeta"><a href="{MSI_URL}">Download signed MSI</a> · <a href="{RELEASE_URL}">Release catalog and source</a> · <a href="{CHECKSUMS_URL}">SHA-256 checksums</a> · <a href="{ACCEPTANCE_URL}">Acceptance and limits</a></p>
 <article class="docbody">{body}</article></main>
 <aside class="release-note" aria-label="Historical release"><p><strong>Historical release:</strong> Townlight for Windows 1.9.2.1. The acceptance used synthetic data on a physical Windows host and clean Sandbox guest on the same machine; direct upgrades were not tested. <a href="{MSI_URL}">Download MSI</a> · <a href="{RELEASE_URL}">Release catalog</a> · <a href="{ACCEPTANCE_URL}">Acceptance</a>. The current release is Windows 1.13.0.3; see the <a href="https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3">current release page</a>.</p></aside>
-<footer>Townlight · Acceptance evidence applies only to its identified artifacts.<span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support</a></span></footer>
+<footer>Townlight · Acceptance evidence applies only to its identified artifacts.<span><a href="../announcement.html">Announcement</a> · <a href="../support.html">Support</a></span><span style="display:block"><a href="https://forkcommons.org/townlight.html" style="color:inherit;text-decoration:underline">A Fork Commons project</a></span></footer>
 </body></html>'''
     HTML.write_text(document, encoding="utf-8", newline="\n")
 

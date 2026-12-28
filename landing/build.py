@@ -52,6 +52,7 @@ def actions(primary, secondary):
 
 
 FORK_COMMONS = {
+    "/": "https://forkcommons.org/townlight.html",
     "/products/311/": "https://forkcommons.org/townlight.html#shipping-now",
     "/products/access/": "https://forkcommons.org/townlight.html#shipping-now",
     "/products/boards/": "https://forkcommons.org/townlight.html#shipping-now",
@@ -514,6 +515,15 @@ def home_page():
     return page("Townlight | Municipal software cities can own", intro, "/", guide, repository, body)
 
 
+def sitemap():
+    pages = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
+    urls = [PUBLIC_SITE + "/" + (p[:-len("index.html")] if p.endswith("index.html") else p)
+            for p in pages if not p.startswith("history/") and p != "products/utilities/index.html"]
+    body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pages", nargs="*", help="home or product slugs. Default: all.")
@@ -535,6 +545,8 @@ def main():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(html, encoding="utf-8", newline="\n")
         print(path.relative_to(SITE))
+    if not args.pages and not args.check:
+        (SITE / "sitemap.xml").write_text(sitemap(), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

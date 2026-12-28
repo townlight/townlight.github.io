@@ -1,3 +1,5 @@
+Townlight is open source municipal software for towns. [A Fork Commons project](https://forkcommons.org/townlight.html).
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="brand/svg/townlight-hall-lockup-tagline-reversed.svg">
