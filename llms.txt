@@ -1,0 +1,64 @@
+# Townlight
+
+> Open source municipal software (Apache-2.0) that runs on a Windows installation the city controls. A Fork Commons project. Current release: Townlight for Windows 1.13.0.3, a signed public beta.
+
+## Install
+
+- Operating system: Windows
+- Price: free
+- [Download the signed installer](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/Townlight-Windows-x64-1.13.0.3.msi)
+- [SHA-256 checksums](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/SHA256SUMS-Windows-1.13.0.3.txt)
+- [Acceptance and limits: read before use](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.3/ACCEPTANCE-Windows-1.13.0.3.md)
+- [Release page](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3)
+- [Operating guide](https://townlight.org/manuals/suite.html)
+
+## Clerk and records
+
+- [Records](https://townlight.org/products/records/): Request intake, cited search, review and fulfillment. | Code: https://github.com/townlight/sunshine
+- [Meetings](https://townlight.org/products/meetings/): Agendas, packets, motions, votes and public proceedings. | Code: https://github.com/townlight/meetings
+- [Code](https://townlight.org/products/code/): Dated section lookup and ordinance adoption history. | Code: https://github.com/townlight/ordinances
+- [Notice](https://townlight.org/products/notice/): Draft, approve and retain proof of public notices. | Code: https://github.com/townlight/notice
+
+## Planning and development
+
+- [Zoning](https://townlight.org/products/zoning/): Parcel lookup, district rules and cited staff workpapers. | Code: https://github.com/townlight/zone
+- [Planning](https://townlight.org/products/planning/): Adopted policy search, cited analysis and initiative tracking. | Code: https://github.com/townlight/plan
+- [Permitting](https://townlight.org/products/permitting/): Cited pre-application intake and review packets. | Code: https://github.com/townlight/permit
+- [Inspections](https://townlight.org/products/inspections/): Evidence retention and cited inspection workpapers. | Code: https://github.com/townlight/inspect
+
+## Publication and media
+
+- [Access](https://townlight.org/products/access/): Accessibility checks, draft support and review records. | Code: https://github.com/townlight/access
+- [Station](https://townlight.org/products/station/) (Integrated setup): Recording processing, media provenance and Records handoff. | Code: https://github.com/townlight/station
+
+## City administration
+
+- [Boards & Commissions](https://townlight.org/products/boards/): Rosters, vacancies, terms and meeting-linked attendance. | Code: https://github.com/townlight/boards
+- [Contracts](https://townlight.org/products/contracts/): Signed agreements, renewals and linked procurement records. | Code: https://github.com/townlight/contracts
+- [Procurement](https://townlight.org/products/procurement/): RFP drafts, proposal comparison and award-to-contract handoff. | Code: https://github.com/townlight/procure
+
+## Platform
+
+- [Core](https://townlight.org/products/core/): Shared identity, audit, ingestion and catalog services. | Code: https://github.com/townlight/core
+
+## Data, Budget and Grants
+
+- [Data](https://townlight.org/products/data/) (Windows public beta): Signed Contracts datasets reviewed before release. | Code: https://github.com/townlight/data
+- [Budget](https://townlight.org/products/budget/) (Windows public beta): Budget review with a sealed hearing record. | Code: https://github.com/townlight/budget
+- [Grants](https://townlight.org/products/grants/) (Windows public beta): Award records linked to budget, contract and Records. | Code: https://github.com/townlight/grants
+
+## Department workflows
+
+- [Utilities](https://townlight.org/products/utility/): Choose the city policy version from the original 311 payment-options case. | Code: https://github.com/townlight/utility
+- [Library](https://townlight.org/products/library/): Save the title, date, time, location, and public description. Keep staff notes private. | Code: https://github.com/townlight/library
+- [Elections](https://townlight.org/products/elections/): The Elections clerk enters the jurisdiction, election, approved public text, official HTTPS citation and source version. | Code: https://github.com/townlight/elections
+
+## Public safety
+
+- [Safety](https://townlight.org/products/safety/) (Unpublished candidate): Unpublished inspections-preview candidate for approved public information, training records and aggregate statistics. | Code: https://github.com/townlight/safety
+
+## Community modules
+
+- [311](https://townlight.org/products/311/): Intake, status tracking and resident comments. | Code: https://github.com/townlight/311
+- [Communications](https://townlight.org/products/comms/): Scheduled public articles, email and Records archives. | Code: https://github.com/townlight/comms
+- [Parks](https://townlight.org/products/parks/): Reservations, enrollment and maintenance. | Code: https://github.com/townlight/parks
