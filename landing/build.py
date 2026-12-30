@@ -83,6 +83,49 @@ FORK_COMMONS = {
 }
 
 
+def structured_data(route, description, repository):
+    """Machine-readable facts for search engines and AI tools. Parked products get none."""
+    data = {"@context": "https://schema.org", "url": f"{PUBLIC_SITE}{route}", "description": description,
+            "license": "https://www.apache.org/licenses/LICENSE-2.0"}
+    slug = route.strip("/").removeprefix("products/")
+    if route == "/":
+        data |= {"@type": "SoftwareApplication", "name": "Townlight", "applicationCategory": "BusinessApplication",
+                 "operatingSystem": "Windows", "softwareVersion": VERSION, "downloadUrl": MSI,
+                 "releaseNotes": RELEASE, "isAccessibleForFree": True, "sameAs": [repository],
+                 "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+    elif slug in PRODUCTS:
+        data |= {"@type": "SoftwareSourceCode", "name": f"Townlight {PRODUCTS[slug]['name']}",
+                 "codeRepository": repository}
+    else:
+        return ""
+    body = json.dumps(data, indent=2).replace("<", "\\u003c")
+    return f'  <script type="application/ld+json">\n{body}\n  </script>\n'
+
+
+def llms_text():
+    """Plain summary for AI tools, built from the same product data as the pages."""
+    entries = {**PARKED, **COMMUNITY, **PRODUCTS}
+    groups = []
+    for label, slugs in GROUPS:
+        lines = []
+        for slug in slugs:
+            product = entries[slug]
+            status = f" ({product['status']})" if "status" in product else ""
+            code = f" | Code: https://github.com/townlight/{product['repo']}" if "repo" in product else ""
+            lines.append(f"- [{product['name']}]({PUBLIC_SITE}/products/{slug}/){status}: {product['short']}{code}")
+        groups.append(f"## {label}\n\n" + "\n".join(lines) + "\n")
+    return (
+        "# Townlight\n\n"
+        "> Open source municipal software (Apache-2.0) that runs on a Windows installation the city controls. "
+        f"A Fork Commons project. Current release: Townlight for Windows {VERSION}, a signed public beta.\n\n"
+        "## Install\n\n"
+        "- Operating system: Windows\n- Price: free\n"
+        f"- [Download the signed installer]({MSI})\n- [SHA-256 checksums]({CHECKSUMS})\n"
+        f"- [Acceptance and limits: read before use]({ACCEPTANCE})\n- [Release page]({RELEASE})\n"
+        f"- [Operating guide]({PUBLIC_SITE}/manuals/suite.html)\n\n" + "\n".join(groups)
+    )
+
+
 def page(title, description, route, guide, repository, main, nav=None):
     nav = nav or [("Products", "/#products"), ("Guide", guide), ("Download", MSI), ("Source", repository)]
     nav_html = "\n        ".join(link(label, url) for label, url in nav)
@@ -121,7 +164,7 @@ def page(title, description, route, guide, repository, main, nav=None):
   <link rel="apple-touch-icon" href="/brand/png/townlight-hall-app-icon-180.png">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/landing.css">
-</head>
+{structured_data(route, description, repository)}</head>
 <body class="landing">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
@@ -545,8 +588,14 @@ def main():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(html, encoding="utf-8", newline="\n")
         print(path.relative_to(SITE))
-    if not args.pages and not args.check:
-        (SITE / "sitemap.xml").write_text(sitemap(), encoding="utf-8", newline="\n")
+    if not args.pages:
+        llms = SITE / "llms.txt"
+        if args.check:
+            if not llms.exists() or llms.read_text(encoding="utf-8") != llms_text():
+                raise SystemExit("Regenerate llms.txt")
+        else:
+            llms.write_text(llms_text(), encoding="utf-8", newline="\n")
+            (SITE / "sitemap.xml").write_text(sitemap(), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
