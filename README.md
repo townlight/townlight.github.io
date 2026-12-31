@@ -19,6 +19,10 @@ Townlight for Windows 1.13.0.3 was tested on the exact signed installer: a fresh
 
 [Tested installer and component source pins](https://townlight.org/reference/windows-1.13.0.3-source-pins.json). Configure the city portal and SMTP separately.
 
+## Agent-Ready Standard
+
+Townlight products follow the [ForkCommons Agent-Ready Standard v1.0](https://github.com/forkcommons/.github/blob/main/docs/AGENT-READY-STANDARD.md). Each product publishes `install-manifest.json`, `docs/AGENT-API.md`, and `docs/llms.txt`; running services expose `/robots.txt`, `/llms.txt`, a filtered public-only `/api/v1/public/openapi.json`, operator policy/token/audit controls, a scoped-bearer `/api/v1/agent/mcp` endpoint, and human-only gates on staff decisions. See [agent-ready.html](https://townlight.org/agent-ready.html) for the overview and per-product links. The site publishes [robots.txt](robots.txt) with `Content-Signal: search=yes, ai-input=yes, ai-train=no` and [llms.txt](llms.txt).
+
 ## Earlier Windows releases
 
 [Windows 1.13.0.2](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.2) (2026-12-22) was a repair release. If the PostgreSQL database cannot be opened for Utilities, Library or Elections, that department now says that it is unavailable and does not open its older local file, so new records are not split between two places. A slow page load in Library or Elections no longer replaces the draft or item that you selected. It included Townlight Core 1.3.0.dev4, Townlight Records 1.8.3, Townlight Meetings 1.0.9 and Townlight Code 1.0.11. No module version changed from 1.13.0.1.
@@ -36,7 +40,9 @@ Townlight for Windows 1.13.0.3 was tested on the exact signed installer: a fresh
 
 The accepted MSI was tested on a physical Windows host and a clean Windows Sandbox guest on the same computer using synthetic data and a test portal. This does not establish direct-upgrade or live city-network acceptance. Read the [release guide](https://townlight.org/manuals/windows-1.9.2.1-candidate.html), [acceptance summary](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.2.1/ACCEPTANCE-Windows-1.9.2.1.md) and [corresponding-source archive](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.2.1/Townlight-Windows-1.9.2.1-Corresponding-Source.zip).
 
-# Townlight — Townlight Beta 1
+### Windows 1.9.1.1
+
+Windows 1.9.1.1 improved the clerk workflows for Records, Meetings, and Code, added Open Hall icons, and fixed the ten-second Station preview. It remains available as a historical release; its acceptance and artifact identities remain scoped to that version. [Acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.1.1/ACCEPTANCE-Windows-1.9.1.1.md). It included Townlight Runtime 0.3.3; Windows 1.9.2.1 includes Runtime 0.3.4. The 1.9.2.1 release's exact component sources and archive hashes are listed in `reference/windows-1.9.2.1-source-pins.json`.
 
 ## Earlier release: shared meeting imports · Windows 1.8.1.1
 
@@ -44,48 +50,9 @@ Windows 1.8.1.1 added shared meeting imports for 31 source families, with 34 sup
 
 [All 31 sources, formats and handoffs](https://townlight.org/manuals/meeting-imports.html) · [Installed acceptance](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.8.1.1/ACCEPTANCE-Windows-1.8.1.1.md).
 
-Windows 1.9.1.1 was the previous signed public beta. Its release and version-specific acceptance remain available with the original artifact identities.
-
-Windows 1.9.1.1 included Townlight Runtime 0.3.3; Windows 1.9.2.1 includes Runtime 0.3.4. The 1.9.2.1 release's exact component sources and archive hashes are listed in `reference/windows-1.9.2.1-source-pins.json`.
-
-
-Kept municipal products: Core, Records, Meetings, Code, Access, Notice, Zoning,
-Planning, Permitting, Inspections, Station, Boards & Commissions, Contracts, and Procurement.
-
-[Townlight website](https://townlight.org/) · [Suite manual](https://townlight.org/manuals/suite.html) ·
-[Signed Windows x64 beta 1.9.1.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.1.1) ·
-[Versions, provenance and limits](https://townlight.org/versions.html)
-
-Windows 1.8.1.1 added shared meeting imports for 31 source families, with 34 supported source/format pairs. Installed Windows Sandbox checks exercised preview, save and durable readback using public captures and fixtures, plus the documented Townlight handoffs. These checks do not establish automatic discovery on every live portal or a complete retest of every module.
-
-| Product | Manual | Source |
-|---|---|---|
-| [Elections](https://townlight.org/products/elections/) | [Manual](https://townlight.org/manuals/elections.html) | [Repository](https://github.com/townlight/elections) |
-| [Library](https://townlight.org/products/library/) | [Manual](https://townlight.org/manuals/library.html) | [Repository](https://github.com/townlight/library) |
-| [Utilities](https://townlight.org/products/utility/) | [Manual](https://townlight.org/manuals/utility.html) | [Repository](https://github.com/townlight/utility) |
-| Core | [Manual](https://townlight.org/manuals/core.html) | [Repository](https://github.com/townlight/core) |
-| Records | [Manual](https://townlight.org/manuals/records.html) | [Repository](https://github.com/townlight/sunshine) |
-| Meetings | [Manual](https://townlight.org/manuals/meetings.html) | [Repository](https://github.com/townlight/meetings) |
-| Code | [Manual](https://townlight.org/manuals/code.html) | [Repository](https://github.com/townlight/ordinances) |
-| Access | [Manual](https://townlight.org/manuals/access.html) | [Repository](https://github.com/townlight/access) |
-| Notice | [Manual](https://townlight.org/manuals/notice.html) | [Repository](https://github.com/townlight/notice) |
-| Zoning | [Manual](https://townlight.org/manuals/zoning.html) | [Repository](https://github.com/townlight/zone) |
-| Planning | [Manual](https://townlight.org/manuals/planning.html) | [Repository](https://github.com/townlight/plan) |
-| Permitting | [Manual](https://townlight.org/manuals/permitting.html) | [Repository](https://github.com/townlight/permit) |
-| Inspections | [Manual](https://townlight.org/manuals/inspections.html) | [Repository](https://github.com/townlight/inspect) |
-| [Boards & Commissions](https://townlight.org/products/boards/) | [Guide](https://townlight.org/manuals/windows-staff-workflows.html#boards) | [Repository](https://github.com/townlight/boards) |
-| [Contracts](https://townlight.org/products/contracts/) | [Guide](https://townlight.org/manuals/windows-staff-workflows.html#contracts) | [Repository](https://github.com/townlight/contracts) |
-| [Procurement](https://townlight.org/products/procurement/) | [Guide](https://townlight.org/manuals/windows-staff-workflows.html#procurement) | [Repository](https://github.com/townlight/procure) |
-| Station | [Manual](https://townlight.org/manuals/station.html) | [Repository](https://github.com/townlight/station) |
-
-
-Windows 1.8.1.1 acceptance includes the configured Station worker processing a public Wistia MP4 and attaching its output to Records. Historical Station delivery evidence does not establish live broadcast, external upload or city deployment acceptance for this MSI.
-
-
 ## Separately deployed resident portal beta
 
 [Portal source for Windows 1.13.0.3](https://github.com/townlight/townlight/tree/townlight-windows-v1.13.0.3/portal) · [Portal guide](https://townlight.org/manuals/portal.html). Townlight sends staff-approved meeting packets and eligible Records releases to a separately deployed resident portal. The portal that matches Windows 1.13.0.3 is the `portal/` folder at the release tag; deploy it with the portal guide. Includes the approved city-facing website and the Meetings → Station → Records publication workflow. Deploy the portal and matching native bridge separately; the portal and bridge use their own release and deployment steps. Acceptance uses synthetic data; CivicCast remains separate. The [November 2026 portal prerelease](https://github.com/townlight/townlight/releases/tag/townlight-beta-1-resident-portal) is an older portal kept for history.
-
 
 [Open Hall brand package and usage guide](https://townlight.org/brand/).
 
@@ -120,9 +87,6 @@ HTML-only. The Portal Guide source is `Suite docs/portal/guide.md` and its
 standalone export flow remains separate. Versioned Windows Staff Workflows
 release files keep their original identities and contents.
 
-
-[Open Hall brand package and usage guide](https://townlight.org/brand/).
-
 ## Maintain the landing pages
 
 Edit the product copy in `landing/content.py` and the shared layout in
@@ -143,10 +107,4 @@ one page with `python -B landing/build.py records`. Commit source and generated
 HTML together. Merge to `main` to publish through the existing GitHub Pages
 deployment from the repository root.
 
-## Previous release · Windows 1.9.1.1 Station recorder
-
-Windows 1.9.1.1 improves the clerk workflows for Records, Meetings, and Code, adds Open Hall icons, and fixes the ten-second Station preview.
-
-Windows 1.9.1.1 remains available as a historical release. Its acceptance and artifact identities remain scoped to that version.
-
-[Acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.1.1/ACCEPTANCE-Windows-1.9.1.1.md).
+The Agent-Ready overview page (`agent-ready.html`), `llms.txt`, and `sitemap.xml` are generated by `landing/build.py`; `robots.txt` is maintained by hand with `Content-Signal: search=yes, ai-input=yes, ai-train=no`.

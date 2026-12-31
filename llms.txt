@@ -12,6 +12,13 @@
 - [Release page](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3)
 - [Operating guide](https://townlight.org/manuals/suite.html)
 
+## Agent-Ready
+
+- [Agent-Ready overview](https://townlight.org/agent-ready.html)
+- [ForkCommons Agent-Ready Standard v1.0](https://github.com/forkcommons/.github/blob/main/docs/AGENT-READY-STANDARD.md)
+- Each product repository publishes an install-manifest.json, docs/AGENT-API.md, and docs/llms.txt; running services expose /robots.txt, /llms.txt, /api/v1/public/openapi.json, /api/v1/agent/mcp, operator policy/token/audit controls, and human-only gates.
+- [Suite install manifest](https://github.com/townlight/townlight/blob/main/install-manifest.json) · [Core install manifest](https://github.com/townlight/core/blob/main/install-manifest.json)
+
 ## Clerk and records
 
 - [Records](https://townlight.org/products/records/): Request intake, cited search, review and fulfillment. | Code: https://github.com/townlight/sunshine
