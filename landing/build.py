@@ -116,6 +116,23 @@ def llms_text():
             code = f" | Code: https://github.com/townlight/{product['repo']}" if "repo" in product else ""
             lines.append(f"- [{product['name']}]({PUBLIC_SITE}/products/{slug}/){status}: {product['short']}{code}")
         groups.append(f"## {label}\n\n" + "\n".join(lines) + "\n")
+    pending = [repo for _, repo in AGENT_READY_PRODUCTS if repo in AGENT_READY_PENDING]
+    if pending:
+        pending_text = (", ".join(pending[:-1]) + " and " + pending[-1] if len(pending) > 1 else pending[0])
+        pending_sentence = (
+            "Repositories with merged Agent-Ready files publish install-manifest.json, docs/AGENT-API.md, and docs/llms.txt on their default branch "
+            f"(sunshine uses master). {pending_text} {'are' if len(pending) > 1 else 'is'} pending merge to main.\n"
+        )
+    else:
+        pending_sentence = (
+            "All product repositories publish install-manifest.json, docs/AGENT-API.md, and docs/llms.txt on their default branch "
+            "(sunshine uses master).\n"
+        )
+    suite_manifest = (
+        "Suite install manifest: pending merge to main\n\n"
+        if "townlight" in AGENT_READY_PENDING
+        else "- [Suite install manifest](https://github.com/townlight/townlight/blob/main/install-manifest.json)\n\n"
+    )
     return (
         "# Townlight\n\n"
         "> Open source municipal software (Apache-2.0) that runs on a Windows installation the city controls. "
@@ -129,15 +146,14 @@ def llms_text():
         f"- [Agent-Ready overview]({PUBLIC_SITE}/agent-ready.html)\n"
         f"- [ForkCommons Agent-Ready Standard v1.0]({AGENT_READY_STANDARD})\n"
         f"- Windows {VERSION} is declared Level 1 (install manifest and docs only) by the product manifests on their default branches. "
-        "Townlight Core 1.3.0.dev4 in the installer predates the Agent-Ready files; the Level 3 agent library is released in Core 1.3.0.dev5, "
+        "Townlight Core 1.3.0.dev4 in the installer predates the Agent-Ready files; the Level 3 agent library was first released in Core 1.3.0.dev5, "
         "and the product apps that use it are on unreleased `main`. The operator screen is pending and agent tokens are off by default.\n"
-        "- Repositories with merged Agent-Ready files publish install-manifest.json, docs/AGENT-API.md, and docs/llms.txt on their default branch "
-        "(sunshine uses master). townlight, station, quorumrelay, court, hr, legal and safety are pending merge to main.\n"
+        "- " + pending_sentence +
         "- Running services of merged products expose /robots.txt, /llms.txt, /api/v1/public/openapi.json, /api/v1/agent/mcp, "
         "operator policy/token/audit controls, and human-only gates. Core is a library and runs no service.\n"
         "- This website is static: it publishes /robots.txt and /llms.txt and has no /api/... or /health endpoints.\n"
         f"- [Core install manifest](https://github.com/townlight/core/blob/main/install-manifest.json) · "
-        "Suite install manifest: pending merge to main\n\n"
+        + suite_manifest
         + "\n".join(groups)
     )
 
@@ -608,7 +624,8 @@ AGENT_READY_PRODUCTS = [
 
 
 # Update this set as each pending repository merges its Agent-Ready PR to main, then rerun
-# `python -B landing/build.py` so llms.txt, agent-ready.html, and README.md stay truthful.
+# `python -B landing/build.py`. llms.txt and agent-ready.html are generated from this set;
+# update the README.md pending sentence too (--check verifies it matches this set).
 AGENT_READY_PENDING = {"townlight", "station", "quorumrelay", "court", "hr", "legal", "safety"}
 AGENT_READY_BRANCHES = {"sunshine": "master"}
 ROBOTS_TEXT = (
@@ -651,9 +668,9 @@ def agent_ready_page():
     <div class="landing-wrap">
       <div class="eyebrow">ForkCommons Agent-Ready Standard v1.0</div>
       <h1 id="agent-ready">Agent-Ready Townlight</h1>
-      <p class="section-intro">Townlight products follow the <a href="{AGENT_READY_STANDARD}">ForkCommons Agent-Ready Standard v1.0</a>. Windows {VERSION} is declared <strong>Level 1 (install manifest and docs only)</strong> by the product manifests on their default branches. Townlight Core 1.3.0.dev4 in the installer predates the Agent-Ready files; the Level 3 agent library is released in Core 1.3.0.dev5, and the product apps that use it are on unreleased <code>main</code> and are not in the {VERSION} installer. The operator screen is pending, and agent tokens are off by default.</p>
-      <h2 id="what-products-expose">What Townlight products expose on unreleased main</h2>
+      <p class="section-intro">Townlight products follow the <a href="{AGENT_READY_STANDARD}">ForkCommons Agent-Ready Standard v1.0</a>. Windows {VERSION} is declared <strong>Level 1 (install manifest and docs only)</strong> by the product manifests on their default branches. Townlight Core 1.3.0.dev4 in the installer predates the Agent-Ready files; the Level 3 agent library was first released in Core 1.3.0.dev5, and the product apps that use it are on unreleased <code>main</code> and are not in the {VERSION} installer. The operator screen is pending, and agent tokens are off by default.</p>
       <p>This website is static: it publishes <a href="/robots.txt">robots.txt</a> with <code>Content-Signal: search=yes, ai-input=yes, ai-train=no</code> and <a href="/llms.txt">llms.txt</a>, and it has no <code>/api/...</code> or <code>/health</code> endpoints.</p>
+      <h2 id="what-products-expose">What Townlight products expose on unreleased main</h2>
       {links([
           ("ForkCommons Agent-Ready Standard v1.0", AGENT_READY_STANDARD),
           ("Core install manifest", "https://github.com/townlight/core/blob/main/install-manifest.json"),
@@ -698,6 +715,13 @@ def sitemap():
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
 
 
+def readme_pending():
+    """Repositories listed as pending in the README.md Agent-Ready section."""
+    text = (SITE / "README.md").read_text(encoding="utf-8")
+    match = re.search(r";\s*([^;.]+?)\s+(?:are|is) pending merge to `main`", text)
+    return set(re.findall(r"`([^`]+)`", match.group(1))) if match else set()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pages", nargs="*", help="home or product slugs. Default: all.")
@@ -732,6 +756,8 @@ def main():
                 raise SystemExit("Regenerate sitemap.xml")
             if not rb.exists() or rb.read_text(encoding="utf-8").replace("\r\n", "\n") != ROBOTS_TEXT:
                 raise SystemExit("Update robots.txt")
+            if readme_pending() != set(AGENT_READY_PENDING):
+                raise SystemExit("Update README.md Agent-Ready pending list to match AGENT_READY_PENDING")
         else:
             llms.write_text(llms_text(), encoding="utf-8", newline="\n")
             sm.write_text(sitemap(), encoding="utf-8", newline="\n")
