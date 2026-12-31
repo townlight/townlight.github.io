@@ -16,8 +16,10 @@
 
 - [Agent-Ready overview](https://townlight.org/agent-ready.html)
 - [ForkCommons Agent-Ready Standard v1.0](https://github.com/forkcommons/.github/blob/main/docs/AGENT-READY-STANDARD.md)
-- Each product repository publishes an install-manifest.json, docs/AGENT-API.md, and docs/llms.txt; running services expose /robots.txt, /llms.txt, /api/v1/public/openapi.json, /api/v1/agent/mcp, operator policy/token/audit controls, and human-only gates.
-- [Suite install manifest](https://github.com/townlight/townlight/blob/main/install-manifest.json) · [Core install manifest](https://github.com/townlight/core/blob/main/install-manifest.json)
+- Windows 1.13.0.3 is Level 1 (install manifest and docs only). The Level 3 agent runtime surface is on unreleased `main`; the operator screen is pending and agent tokens are off by default.
+- On unreleased `main`, each product repository publishes an install-manifest.json, docs/AGENT-API.md, and docs/llms.txt; running services expose /robots.txt, /llms.txt, /api/v1/public/openapi.json, /api/v1/agent/mcp, operator policy/token/audit controls, and human-only gates.
+- This website is static: it publishes /robots.txt and /llms.txt and has no /api/... or /health endpoints.
+- [Core install manifest](https://github.com/townlight/core/blob/main/install-manifest.json) · Suite install manifest: pending merge to main
 
 ## Clerk and records
 

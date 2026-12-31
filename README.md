@@ -1,4 +1,8 @@
+# Townlight
+
 Townlight is open source municipal software for towns. [A Fork Commons project](https://forkcommons.org/townlight.html).
+
+[Products](https://townlight.org/#products) · [Suite manual](https://townlight.org/manuals/suite.html) · [Versions and release notes](https://townlight.org/versions.html)
 
 <p align="center">
   <picture>
@@ -21,7 +25,7 @@ Townlight for Windows 1.13.0.3 was tested on the exact signed installer: a fresh
 
 ## Agent-Ready Standard
 
-Townlight products follow the [ForkCommons Agent-Ready Standard v1.0](https://github.com/forkcommons/.github/blob/main/docs/AGENT-READY-STANDARD.md). Each product publishes `install-manifest.json`, `docs/AGENT-API.md`, and `docs/llms.txt`; running services expose `/robots.txt`, `/llms.txt`, a filtered public-only `/api/v1/public/openapi.json`, operator policy/token/audit controls, a scoped-bearer `/api/v1/agent/mcp` endpoint, and human-only gates on staff decisions. See [agent-ready.html](https://townlight.org/agent-ready.html) for the overview and per-product links. The site publishes [robots.txt](robots.txt) with `Content-Signal: search=yes, ai-input=yes, ai-train=no` and [llms.txt](llms.txt).
+Townlight products follow the [ForkCommons Agent-Ready Standard v1.0](https://github.com/forkcommons/.github/blob/main/docs/AGENT-READY-STANDARD.md). Windows 1.13.0.3 ships Core 1.3.0.dev4 with Level 1 (install manifest and docs) only; the Level 3 agent runtime surface is on unreleased `main` and is not in the 1.13.0.3 installer. The operator screen is pending, and agent tokens are off by default. On unreleased `main`, each product publishes `install-manifest.json`, `docs/AGENT-API.md`, and `docs/llms.txt`; running services expose `/robots.txt`, `/llms.txt`, a filtered public-only `/api/v1/public/openapi.json`, operator policy/token/audit controls, a scoped-bearer `/api/v1/agent/mcp` endpoint, and human-only gates on staff decisions. See [agent-ready.html](https://townlight.org/agent-ready.html) for the overview and per-product links. This website is static: it publishes [robots.txt](robots.txt) with `Content-Signal: search=yes, ai-input=yes, ai-train=no` and [llms.txt](llms.txt), and has no `/api/...` or `/health` endpoints.
 
 ## Earlier Windows releases
 
