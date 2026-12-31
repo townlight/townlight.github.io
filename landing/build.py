@@ -128,10 +128,13 @@ def llms_text():
         "## Agent-Ready\n\n"
         f"- [Agent-Ready overview]({PUBLIC_SITE}/agent-ready.html)\n"
         f"- [ForkCommons Agent-Ready Standard v1.0]({AGENT_READY_STANDARD})\n"
-        f"- Windows {VERSION} is Level 1 (install manifest and docs only). The Level 3 agent runtime surface is on unreleased `main`; the operator screen is pending and agent tokens are off by default.\n"
-        "- On unreleased `main`, each product repository publishes an install-manifest.json, docs/AGENT-API.md, and docs/llms.txt; "
-        "running services expose /robots.txt, /llms.txt, /api/v1/public/openapi.json, /api/v1/agent/mcp, "
-        "operator policy/token/audit controls, and human-only gates.\n"
+        f"- Windows {VERSION} is declared Level 1 (install manifest and docs only) by the product manifests on their default branches. "
+        "Townlight Core 1.3.0.dev4 in the installer predates the Agent-Ready files; the Level 3 agent library is released in Core 1.3.0.dev5, "
+        "and the product apps that use it are on unreleased `main`. The operator screen is pending and agent tokens are off by default.\n"
+        "- Repositories with merged Agent-Ready files publish install-manifest.json, docs/AGENT-API.md, and docs/llms.txt on their default branch "
+        "(sunshine uses master). townlight, station, quorumrelay, court, hr, legal and safety are pending merge to main.\n"
+        "- Running services of merged products expose /robots.txt, /llms.txt, /api/v1/public/openapi.json, /api/v1/agent/mcp, "
+        "operator policy/token/audit controls, and human-only gates. Core is a library and runs no service.\n"
         "- This website is static: it publishes /robots.txt and /llms.txt and has no /api/... or /health endpoints.\n"
         f"- [Core install manifest](https://github.com/townlight/core/blob/main/install-manifest.json) · "
         "Suite install manifest: pending merge to main\n\n"
@@ -604,6 +607,8 @@ AGENT_READY_PRODUCTS = [
 ]
 
 
+# Update this set as each pending repository merges its Agent-Ready PR to main, then rerun
+# `python -B landing/build.py` so llms.txt, agent-ready.html, and README.md stay truthful.
 AGENT_READY_PENDING = {"townlight", "station", "quorumrelay", "court", "hr", "legal", "safety"}
 AGENT_READY_BRANCHES = {"sunshine": "master"}
 ROBOTS_TEXT = (
@@ -646,8 +651,8 @@ def agent_ready_page():
     <div class="landing-wrap">
       <div class="eyebrow">ForkCommons Agent-Ready Standard v1.0</div>
       <h1 id="agent-ready">Agent-Ready Townlight</h1>
-      <p class="section-intro">Townlight products follow the <a href="{AGENT_READY_STANDARD}">ForkCommons Agent-Ready Standard v1.0</a>. Windows {VERSION} ships Townlight Core 1.3.0.dev4, which provides <strong>Level 1 (install manifest and docs) only</strong>. The Level 3 agent runtime surface is on unreleased <code>main</code> and is not in the {VERSION} installer. The operator screen is pending, and agent tokens are off by default.</p>
-      <h2 id="what-products-expose">What each product exposes on unreleased main</h2>
+      <p class="section-intro">Townlight products follow the <a href="{AGENT_READY_STANDARD}">ForkCommons Agent-Ready Standard v1.0</a>. Windows {VERSION} is declared <strong>Level 1 (install manifest and docs only)</strong> by the product manifests on their default branches. Townlight Core 1.3.0.dev4 in the installer predates the Agent-Ready files; the Level 3 agent library is released in Core 1.3.0.dev5, and the product apps that use it are on unreleased <code>main</code> and are not in the {VERSION} installer. The operator screen is pending, and agent tokens are off by default.</p>
+      <h2 id="what-products-expose">What Townlight products expose on unreleased main</h2>
       <p>This website is static: it publishes <a href="/robots.txt">robots.txt</a> with <code>Content-Signal: search=yes, ai-input=yes, ai-train=no</code> and <a href="/llms.txt">llms.txt</a>, and it has no <code>/api/...</code> or <code>/health</code> endpoints.</p>
       {links([
           ("ForkCommons Agent-Ready Standard v1.0", AGENT_READY_STANDARD),
@@ -665,7 +670,7 @@ def agent_ready_page():
   <section class="landing-section landing-band" aria-labelledby="manifests">
     <div class="landing-wrap">
       <h2 id="manifests">Product manifests and agent API guides</h2>
-      <p class="section-intro">Repositories with merged Agent-Ready files publish <code>install-manifest.json</code>, <code>docs/AGENT-API.md</code>, and <code>docs/llms.txt</code>. Rows marked pending merge to <code>main</code> will publish the same files once those repositories merge. Parked and unpublished-candidate products keep the same contract without being part of the installed public-beta suite.</p>
+      <p class="section-intro">Repositories with merged Agent-Ready files publish <code>install-manifest.json</code>, <code>docs/AGENT-API.md</code>, and <code>docs/llms.txt</code> on their default branch. Rows marked pending merge to <code>main</code> will publish the same files once those repositories merge. Safety 0.1.1 is in the Windows 1.13.0.3 installer as an unpublished <code>inspections-preview</code> candidate. Parked products (Courts, HR, Legal) and the remaining pending repositories will use the same contract once their Agent-Ready files merge to <code>main</code>.</p>
       {table}
       <h2 id="verify">Verify a manifest</h2>
       <pre><code>python &lt;forkcommons-.github&gt;/tools/forkcommons-agent-check/agent_check.py verify-manifest install-manifest.json
