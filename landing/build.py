@@ -544,7 +544,7 @@ def home_page():
       <div class="eyebrow">Agent-friendly</div>
       <h2 id="agent-home">Agent-friendly. Your city holds the switch.</h2>
       <p class="section-intro"><strong>Today:</strong> your AI agent can follow the published install files to set up Townlight. <strong>In a future release:</strong> it can work inside it through MCP (Model Context Protocol, the common plug between AI agents and software). That part is in the code now, not in the Windows {VERSION} installer.</p>
-      <p class="section-intro">Agent access stays off until your staff issue an access key. Publishing records stays with people.</p>
+      <p class="section-intro">An agent gets no access key until your staff issue one. Publishing records stays with people.</p>
       {links([("What agents can do", "/agent-ready.html")])}
     </div>
   </section>"""
