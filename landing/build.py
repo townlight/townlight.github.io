@@ -539,7 +539,17 @@ def home_page():
         ("Give staff the decision", "Use named staff actions, review steps and separate release copies to document what was approved."),
         ("Connect the record", "Carry meeting, ordinance and media context into the next workflow without losing its source."),
     ]
+    agent = f"""  <section class="landing-section landing-band" aria-labelledby="agent-home">
+    <div class="landing-wrap">
+      <div class="eyebrow">Agent-friendly</div>
+      <h2 id="agent-home">Agent-friendly. Your city holds the switch.</h2>
+      <p class="section-intro"><strong>Today:</strong> your AI agent can follow the published install files to set up Townlight. <strong>In a future release:</strong> it can work inside it through MCP (Model Context Protocol, the common plug between AI agents and software). That part is in the code now, not in the Windows {VERSION} installer.</p>
+      <p class="section-intro">Agent access stays off until your staff issue an access key. Publishing records stays with people.</p>
+      {links([("What agents can do", "/agent-ready.html")])}
+    </div>
+  </section>"""
     body = f"""{heading}
+{agent}
 {release}
   <section class="landing-section" aria-labelledby="inside">
     <div class="landing-wrap">
@@ -626,7 +636,7 @@ AGENT_READY_PRODUCTS = [
 # Update this set as each pending repository merges its Agent-Ready PR to main, then rerun
 # `python -B landing/build.py`. llms.txt and agent-ready.html are generated from this set;
 # update the README.md pending sentence too (--check verifies it matches this set).
-AGENT_READY_PENDING = {"townlight", "station", "quorumrelay", "court", "hr", "legal", "safety"}
+AGENT_READY_PENDING = set()
 AGENT_READY_BRANCHES = {"sunshine": "master"}
 ROBOTS_TEXT = (
     "User-agent: *\n"
@@ -687,7 +697,7 @@ def agent_ready_page():
   <section class="landing-section landing-band" aria-labelledby="manifests">
     <div class="landing-wrap">
       <h2 id="manifests">Product manifests and agent API guides</h2>
-      <p class="section-intro">Repositories with merged Agent-Ready files publish <code>install-manifest.json</code>, <code>docs/AGENT-API.md</code>, and <code>docs/llms.txt</code> on their default branch. Rows marked pending merge to <code>main</code> will publish the same files once those repositories merge. Safety 0.1.1 is in the Windows 1.13.0.3 installer as an unpublished <code>inspections-preview</code> candidate. Parked products (Courts, HR, Legal) and the remaining pending repositories will use the same contract once their Agent-Ready files merge to <code>main</code>.</p>
+      <p class="section-intro">Repositories with merged Agent-Ready files publish <code>install-manifest.json</code>, <code>docs/AGENT-API.md</code>, and <code>docs/llms.txt</code> on their default branch. Safety 0.1.1 is in the Windows 1.13.0.3 installer as an unpublished <code>inspections-preview</code> candidate. Parked products (Courts, HR, Legal) publish the same files.</p>
       {table}
       <h2 id="verify">Verify a manifest</h2>
       <pre><code>python &lt;forkcommons-.github&gt;/tools/forkcommons-agent-check/agent_check.py verify-manifest install-manifest.json
